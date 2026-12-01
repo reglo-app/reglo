@@ -25,6 +25,8 @@ async function DocumentsContent({
 }: {
     searchParams: SearchParams;
 }) {
+    // Today's date (validity of the documents): rendered for each request.
+    await connection();
     const [user, members, params] = await Promise.all([
         api.getCurrentUser(),
         api.getMembers(),
@@ -36,8 +38,6 @@ async function DocumentsContent({
     );
     const documents = await api.getDocuments(filters);
     const editable = canEdit(user.role);
-    // Today's date (validity of the documents): rendered for each request.
-    await connection();
     const today = todayInFrance();
     const filtered = hasDocumentFilters(filters);
 
