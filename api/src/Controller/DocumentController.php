@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\ActionPlan\ActionDueDates;
 use App\Diagnostic\Questionnaire;
 use App\Entity\Document;
 use App\Entity\DocumentAccess;
@@ -15,6 +16,7 @@ use App\Storage\DocumentStorage;
 use App\Storage\InvalidDocumentException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Exception\JsonException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,6 +36,8 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class DocumentController
 {
     public const DELETE_FORBIDDEN = 'Seuls l\'auteur du justificatif et les administrateurs peuvent le supprimer.';
+    public const UPDATE_FORBIDDEN = 'Seuls l\'auteur du justificatif et les administrateurs peuvent le modifier.';
+    public const INVALID_VALID_UNTIL = 'Indiquez une date de validité valide, ou aucune.';
     public const ACCESSES_FORBIDDEN = 'Seuls les administrateurs consultent l\'historique des accès.';
 
     /** Values of the "period" filter: how far back. */
@@ -61,13 +65,15 @@ final class DocumentController
         private readonly EntityManagerInterface $entityManager,
         private readonly DocumentAccessRepository $accesses,
         private readonly Questionnaire $questionnaire,
+        private readonly ActionDueDates $dueDates,
     ) {
     }
 
     /**
      * Latest first. Optional filters (US-12): q (part of the name), format
-     * (pdf, image, spreadsheet), domain, author (id), period (30d, 12m), and
-     * sort (recent, oldest, name).
+     * (pdf, image, spreadsheet), domain, author (id), period (30d, 12m),
+     * validity ("to_renew": expired or expiring within RENEWAL_DAYS, US-18)
+     * and sort (recent, oldest, name, validity: soonest expiry first).
      */
     #[Route('', name: 'list', methods: ['GET'])]
     public function list(Request $request): JsonResponse
@@ -79,6 +85,7 @@ final class DocumentController
         $author = $query->getString('author');
         $period = $query->getString('period');
         $sort = $query->getString('sort');
+        $validity = $query->getString('validity');
 
         if (
             mb_strlen($search) > self::SEARCH_MAX_LENGTH
@@ -87,6 +94,7 @@ final class DocumentController
             || ('' !== $author && !ctype_digit($author))
             || ('' !== $period && !isset(self::PERIODS[$period]))
             || ('' !== $sort && !\in_array($sort, DocumentRepository::SORTS, true))
+            || ('' !== $validity && 'to_renew' !== $validity)
         ) {
             return self::error('Ce filtre n\'existe pas.', 'invalid_filter');
         }
@@ -98,6 +106,7 @@ final class DocumentController
             '' === $author ? null : (int) $author,
             '' === $period ? null : new \DateTimeImmutable(self::PERIODS[$period]),
             '' === $sort ? 'recent' : $sort,
+            '' === $validity ? null : $this->dueDates->today()->modify(\sprintf('+%d days', Document::RENEWAL_DAYS)),
         );
 
         return new JsonResponse(array_map($this->view(...), $documents));
@@ -105,7 +114,8 @@ final class DocumentController
 
     /**
      * Multipart form with the file in the "file" field and, optionally, the
-     * QHSE pillar in "domain".
+     * QHSE pillar in "domain" and the last valid day in "validUntil"
+     * (YYYY-MM-DD, US-18).
      */
     #[Route('', name: 'upload', methods: ['POST'])]
     public function upload(Request $request, #[CurrentUser] User $user): JsonResponse
@@ -119,6 +129,11 @@ final class DocumentController
         $pillar = \is_string($domain) ? QhsePillar::tryFrom($domain) : null;
         if (null === $pillar && '' !== $domain) {
             return self::error('Choisissez un des quatre domaines QHSE, ou aucun.', 'invalid_domain');
+        }
+
+        $validUntil = self::validUntil($request->request->all()['validUntil'] ?? null);
+        if (false === $validUntil) {
+            return self::error(self::INVALID_VALID_UNTIL, 'invalid_valid_until');
         }
 
         $file = $request->files->get('file');
@@ -137,6 +152,7 @@ final class DocumentController
         }
 
         $document = new Document($organization, $name, $stored['storedName'], $stored['mimeType'], $stored['size'], $pillar, $user);
+        $document->setValidUntil($validUntil);
         try {
             $this->entityManager->persist($document);
             $this->entityManager->flush();
@@ -207,6 +223,38 @@ final class DocumentController
         ], $this->accesses->findForDocument($document)));
     }
 
+    /**
+     * Body: {"validUntil": "YYYY-MM-DD"} or {"validUntil": null} when the
+     * document does not expire (US-18). Its author or an administrator.
+     */
+    #[Route('/{id}', name: 'update', requirements: ['id' => '\d+'], methods: ['PATCH'])]
+    public function update(int $id, Request $request, #[CurrentUser] User $user): JsonResponse
+    {
+        $document = $this->findDocument($id, $user);
+        if (null === $document) {
+            return self::notFound();
+        }
+
+        if (OrganizationRole::Admin !== $user->getOrganizationRole() && $document->getUploadedBy()?->getId() !== $user->getId()) {
+            return self::error(self::UPDATE_FORBIDDEN, 'update_forbidden', Response::HTTP_FORBIDDEN);
+        }
+
+        try {
+            $body = $request->toArray();
+        } catch (JsonException) {
+            $body = [];
+        }
+        $validUntil = \array_key_exists('validUntil', $body) ? self::validUntil($body['validUntil']) : false;
+        if (false === $validUntil) {
+            return self::error(self::INVALID_VALID_UNTIL, 'invalid_valid_until');
+        }
+
+        $document->setValidUntil($validUntil);
+        $this->entityManager->flush();
+
+        return new JsonResponse($this->view($document));
+    }
+
     #[Route('/{id}', name: 'delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function delete(int $id, #[CurrentUser] User $user): Response
     {
@@ -263,6 +311,22 @@ final class DocumentController
     private function view(Document $document): array
     {
         return DocumentView::of($document, $this->questionnaire);
+    }
+
+    /**
+     * A last valid day: null or "" for none, false when not a real date.
+     */
+    private static function validUntil(mixed $value): \DateTimeImmutable|false|null
+    {
+        if (null === $value || '' === $value) {
+            return null;
+        }
+        if (!\is_string($value)) {
+            return false;
+        }
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+
+        return false !== $date && $date->format('Y-m-d') === $value ? $date : false;
     }
 
     private static function error(string $message, string $code, int $status = Response::HTTP_UNPROCESSABLE_ENTITY): JsonResponse
