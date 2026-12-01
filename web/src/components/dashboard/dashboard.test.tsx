@@ -6,7 +6,6 @@ import { ComingSoonCard } from "@/components/dashboard/block";
 import {
     ActionCountsCard,
     AlertsCard,
-    NewsCard,
     UpcomingActionsCard,
 } from "@/components/dashboard/dashboard-lists";
 import {
@@ -179,33 +178,6 @@ describe("UpcomingActionsCard", () => {
         expect(first).toHaveTextContent("Planifier l'audit interne ISO 9001");
         expect(first).toHaveTextContent("Qualité");
         expect(first).toHaveTextContent("Dans 4 jours");
-    });
-});
-
-describe("NewsCard", () => {
-    it("shows a domain-coloured cover when an article has no image", () => {
-        render(
-            <NewsCard news={[{ ...summary.latestNews[0], imageUrl: null }]} />,
-        );
-        const item = screen.getByRole("listitem");
-        expect(item.querySelector("img")).toBeNull();
-        expect(item).toHaveTextContent("Sécurité");
-    });
-
-    it("shows at most three news items with their date", () => {
-        render(<NewsCard news={summary.latestNews} />);
-        expect(screen.getAllByRole("listitem")).toHaveLength(3);
-        expect(screen.getByText("12 oct. 2026")).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /Tout voir/ })).toHaveAttribute(
-            "href",
-            "/news",
-        );
-        // Each article opens its own page.
-        expect(
-            screen.getByRole("link", {
-                name: /Tri à la source des biodéchets/,
-            }),
-        ).toHaveAttribute("href", "/news/news-2");
     });
 });
 

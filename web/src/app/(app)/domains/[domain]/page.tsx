@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { FileWarning, Newspaper } from "lucide-react";
+import { FileWarning } from "lucide-react";
 
 import { ComingSoonCard } from "@/components/dashboard/block";
 import {
     DomainActionsCard,
     DomainScoreCard,
 } from "@/components/domain/domain-blocks";
+import { RegulatoryNewsCard } from "@/components/news/regulatory-news";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { DOMAIN_KEYS, DOMAINS, isDomainKey } from "@/lib/domains";
+import { loadRegulatoryTexts } from "@/lib/news/load";
 
 type Params = PageProps<"/domains/[domain]">["params"];
 
@@ -28,8 +30,8 @@ export async function generateMetadata({
 
 /**
  * Same five blocks for the four pillars, from the real data of the
- * organization: score, score per theme and open actions. Documents to renew
- * and the pillar's regulatory news are not available yet.
+ * organization: score, score per theme, open actions and the latest
+ * official texts of the pillar. Documents to renew are not available yet.
  */
 async function DomainContent({ params }: { params: Params }) {
     const { domain } = await params;
@@ -37,7 +39,10 @@ async function DomainContent({ params }: { params: Params }) {
         notFound();
     }
 
-    const detail = await api.getDomainDetail(domain);
+    const [detail, news] = await Promise.all([
+        api.getDomainDetail(domain),
+        loadRegulatoryTexts({ domain }),
+    ]);
     const { label } = DOMAINS[domain];
 
     return (
@@ -62,10 +67,10 @@ async function DomainContent({ params }: { params: Params }) {
                         approche.
                     </ComingSoonCard>
                 </div>
-                {/* The regulatory news come with US-15. */}
-                <ComingSoonCard icon={Newspaper} title="Veille réglementaire">
-                    Les dernières évolutions réglementaires en {label}.
-                </ComingSoonCard>
+                <RegulatoryNewsCard
+                    texts={news?.items ?? null}
+                    seeAllHref={`/news?domain=${domain}`}
+                />
             </div>
         </>
     );

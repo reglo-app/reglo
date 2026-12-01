@@ -14,6 +14,11 @@ import { todayInFrance } from "@/lib/action-plan/labels";
 import { buildDomainDetail } from "@/lib/domain/detail";
 import type { DomainKey } from "@/lib/domains";
 import {
+    filterRegulatoryTexts,
+    newsFiltersQuery,
+    type NewsFilters,
+} from "@/lib/news/filters";
+import {
     filterTrainings,
     trainingFiltersQuery,
     type TrainingFilters,
@@ -39,7 +44,7 @@ import {
     mockDomainDetails,
     mockInvitations,
     mockMembers,
-    mockNewsArticles,
+    mockRegulatoryTexts,
     mockQuestionnaire,
     mockTrainingDetails,
     mockTrainings,
@@ -61,7 +66,6 @@ import type {
     EvidenceDocument,
     Invitation,
     Member,
-    NewsArticle,
     Questionnaire,
     TrainingDetail,
     TrainingSummary,
@@ -86,7 +90,7 @@ export type ApiFeature = (typeof API_FEATURES)[number];
  * Features whose API endpoints do not exist yet. Their blocks say "Bientôt
  * disponible" instead of showing this data (news, documents to renew).
  */
-const DEFAULT_MOCKS: readonly ApiFeature[] = ["dashboard", "news"];
+const DEFAULT_MOCKS: readonly ApiFeature[] = ["dashboard"];
 
 /**
  * Reads API_MOCKS: "all", "none" or a comma-separated list of features
@@ -117,8 +121,11 @@ export class ApiError extends Error {
 export type Api = {
     getCurrentUser(): Promise<CurrentUser>;
     getDashboardSummary(): Promise<DashboardSummary>;
-    /** null when the article does not exist (or is not visible). */
-    getNewsArticle(id: string): Promise<NewsArticle | null>;
+    /**
+     * Official texts of the regulatory watch (US-15), latest first. Fails
+     * with a 503 when the data service does not answer.
+     */
+    getRegulatoryTexts(filters?: NewsFilters): Promise<RegulatoryTextPage>;
     getDomainDetail(domain: DomainKey): Promise<DomainDetail>;
     /** Members of the organization of the signed-in user. */
     getMembers(): Promise<Member[]>;
@@ -397,15 +404,13 @@ export function createApi(overrides: Partial<ApiOptions> = {}): Api {
                     );
                 },
             ),
-        getNewsArticle: (id) =>
+        getRegulatoryTexts: (filters = {}) =>
             load(
                 "news",
-                () => mockNewsArticles.find((a) => a.id === id) ?? null,
+                () => filterRegulatoryTexts(mockRegulatoryTexts, filters),
                 () =>
-                    orNotFound(
-                        request<NewsArticle>(
-                            `/api/news/${encodeURIComponent(id)}`,
-                        ),
+                    request<RegulatoryTextPage>(
+                        `/api/news${newsFiltersQuery(filters)}`,
                     ),
             ),
     };

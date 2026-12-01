@@ -96,19 +96,17 @@ test("Diagnostic appears in the sidebar only in its branch", async ({
     ).toHaveAttribute("aria-current", "page");
 });
 
-test("does not show fictitious news before the regulatory watch exists", async ({
-    page,
-}) => {
+test("goes from the dashboard to the regulatory watch", async ({ page }) => {
     await page.goto("/dashboard");
-    const news = page.getByRole("heading", {
-        level: 2,
-        name: "Veille réglementaire",
-    });
-    await expect(news).toBeVisible();
-    await expect(page.getByText("Bientôt disponible")).toBeVisible();
+    const block = page
+        .getByRole("heading", { level: 2, name: "Veille réglementaire" })
+        .locator("xpath=ancestor::*[@data-slot='card'][1]");
+    // The texts open on their official source, in a new tab.
     await expect(
-        page.getByRole("link", { name: /Tri à la source des biodéchets/ }),
-    ).toHaveCount(0);
+        block.getByRole("link", { name: /exemple fictif.*nouvel onglet/ }),
+    ).toHaveCount(3);
+    await block.getByRole("link", { name: /Tout voir/ }).click();
+    await expect(page).toHaveURL(/\/news$/);
 });
 
 test("a pillar page shows its five blocks", async ({ page }) => {
@@ -127,6 +125,9 @@ test("a pillar page shows its five blocks", async ({ page }) => {
         ).toBeVisible();
     }
     await expect(page.getByText("Score par thème")).toBeVisible();
-    // Documents to renew and news: no data yet, never fictitious.
-    await expect(page.getByText("Bientôt disponible")).toHaveCount(2);
+    // Documents to renew: no data yet, never fictitious.
+    await expect(page.getByText("Bientôt disponible")).toHaveCount(1);
+    await expect(
+        page.getByRole("link", { name: /prévention des risques/ }),
+    ).toBeVisible();
 });
