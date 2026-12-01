@@ -46,10 +46,12 @@ test("turns a text of the watch into a prefilled action", async ({ page }) => {
         .click();
 
     await expect(page).toHaveURL(/\/actions\/nouvelle\?/, { timeout: 30_000 });
-    await expect(page.getByLabel("Titre")).toHaveValue(
+    await expect(page.locator("form").getByLabel("Titre")).toHaveValue(
         /^Analyser : Arrêté \(exemple fictif\) relatif au tri/,
     );
-    await expect(page.getByLabel("Domaine", { exact: true })).toHaveValue(
+    // In the form: Next.js keeps the watch page, hidden, with its own filter.
+    const form = page.locator("form");
+    await expect(form.getByLabel("Domaine", { exact: true })).toHaveValue(
         "environment",
     );
     await expect(page.getByLabel("Description (facultatif)")).toHaveValue(
