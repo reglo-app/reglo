@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { AdminUser } from "@/lib/api";
 import {
     mockAdminOrganizations,
+    mockAdminStatistics,
     mockAdminTeam,
     mockAdminUsers,
 } from "@/lib/api/mocks";
@@ -13,6 +14,7 @@ import { AccountDialog } from "./admin-form";
 import { AccountTable } from "./account-table";
 import { OrganizationActions } from "./organization-actions";
 import { OrganizationTable } from "./organization-table";
+import { AdoptionFunnel, ContentFigures, KeyFigures } from "./statistics";
 
 vi.mock("sonner", () => ({
     toast: { success: vi.fn(), warning: vi.fn(), error: vi.fn() },
@@ -516,5 +518,34 @@ describe("AccountTable", () => {
         );
 
         expect(remove).toHaveBeenCalledWith("22", "Noa Equipe", true);
+    });
+});
+
+describe("statistics", () => {
+    it("shows the key figures, the funnel and the content as tables", () => {
+        render(
+            <>
+                <KeyFigures statistics={mockAdminStatistics} />
+                <AdoptionFunnel statistics={mockAdminStatistics} />
+                <ContentFigures statistics={mockAdminStatistics} />
+            </>,
+        );
+
+        // 11 active accounts out of 20 activated.
+        expect(screen.getByText("55 %")).toBeInTheDocument();
+        const funnel = screen.getByRole("table", {
+            name: "Entonnoir d'adoption",
+        });
+        const team = within(funnel).getByRole("row", {
+            name: /Collègue invité ou ajouté/,
+        });
+        expect(team).toHaveTextContent("5");
+        expect(team).toHaveTextContent("63 %");
+        // 2 organizations lost since "Administrateur activé".
+        expect(within(team).getAllByRole("cell")[2]).toHaveTextContent("2");
+        expect(
+            screen.getByRole("table", { name: "Actions par statut" }),
+        ).toHaveTextContent("Terminée");
+        expect(screen.getByText("17,5 Mo")).toBeInTheDocument();
     });
 });
