@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 
 import { DocumentFilters } from "@/components/documents/document-filters";
 import { DocumentList } from "@/components/documents/document-list";
@@ -7,6 +8,7 @@ import { DocumentUploader } from "@/components/documents/document-uploader";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { todayInFrance } from "@/lib/action-plan/labels";
 import { api, canEdit } from "@/lib/api";
 import {
     hasDocumentFilters,
@@ -34,6 +36,9 @@ async function DocumentsContent({
     );
     const documents = await api.getDocuments(filters);
     const editable = canEdit(user.role);
+    // Today's date (validity of the documents): rendered for each request.
+    await connection();
+    const today = todayInFrance();
     const filtered = hasDocumentFilters(filters);
 
     return (
@@ -58,7 +63,11 @@ async function DocumentsContent({
                     </Card>
                 )}
                 {documents.length === 0 && !filtered ? (
-                    <DocumentList documents={documents} user={user} />
+                    <DocumentList
+                        documents={documents}
+                        user={user}
+                        today={today}
+                    />
                 ) : (
                     <section
                         aria-labelledby="documents-list-title"
@@ -87,7 +96,11 @@ async function DocumentsContent({
                                 </CardContent>
                             </Card>
                         ) : (
-                            <DocumentList documents={documents} user={user} />
+                            <DocumentList
+                                documents={documents}
+                                user={user}
+                                today={today}
+                            />
                         )}
                     </section>
                 )}

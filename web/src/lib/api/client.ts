@@ -379,21 +379,31 @@ export function createApi(overrides: Partial<ApiOptions> = {}): Api {
                 "domains",
                 () => mockDomainDetails[domain],
                 async () => {
-                    const [result, questionnaire, actions] = await Promise.all([
-                        request<DiagnosticResult | null>(
-                            "/api/diagnostics/latest/result",
-                        ),
-                        request<Questionnaire>("/api/questionnaire"),
-                        request<Action[]>(
-                            `/api/actions${actionFiltersQuery({ domain })}`,
-                        ),
-                    ]);
+                    const [result, questionnaire, actions, documents] =
+                        await Promise.all([
+                            request<DiagnosticResult | null>(
+                                "/api/diagnostics/latest/result",
+                            ),
+                            request<Questionnaire>("/api/questionnaire"),
+                            request<Action[]>(
+                                `/api/actions${actionFiltersQuery({ domain })}`,
+                            ),
+                            // Expired or expiring soon (US-18)
+                            request<EvidenceDocument[]>(
+                                `/api/documents${documentFiltersQuery({
+                                    domain,
+                                    validity: "to_renew",
+                                    sort: "validity",
+                                })}`,
+                            ),
+                        ]);
                     return buildDomainDetail(
                         domain,
                         result,
                         questionnaire,
                         actions,
                         todayInFrance(),
+                        documents,
                     );
                 },
             ),

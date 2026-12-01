@@ -11,9 +11,12 @@ export function uploadDocument(
     file: File,
     domain: string,
     onProgress: (percent: number) => void,
+    /** Last valid day "YYYY-MM-DD", or "" when it does not expire (US-18). */
+    validUntil = "",
 ): Promise<UploadResult> {
     const body = new FormData();
     body.set("domain", domain);
+    body.set("validUntil", validUntil);
     body.set("file", file);
 
     return new Promise((resolve) => {

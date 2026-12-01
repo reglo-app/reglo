@@ -166,3 +166,18 @@ test("goes from a document to the action it proves, and back", async ({
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
 });
+
+test("shows and filters the documents to renew", async ({ page }) => {
+    await page.goto("/documents");
+    await expect(page.getByText(/^Expiré le /).first()).toBeVisible();
+
+    await page.getByLabel("Validité").selectOption("to_renew");
+    await expect(page).toHaveURL(/validity=to_renew/);
+    // The mock documents with a past or close expiry only.
+    await expect(
+        page.getByRole("list", { name: "Justificatifs" }).getByRole("listitem"),
+    ).not.toHaveCount(4);
+    await expect(
+        page.getByLabel("Valable jusqu'au (facultatif)"),
+    ).toBeVisible();
+});

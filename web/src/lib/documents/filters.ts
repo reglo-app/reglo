@@ -1,5 +1,8 @@
+import { todayInFrance } from "@/lib/action-plan/labels";
 import type { EvidenceDocument } from "@/lib/api/types";
 import { DOMAIN_KEYS, type DomainKey } from "@/lib/domains";
+
+import { validityStatus } from "./validity";
 
 export const DOCUMENT_FORMATS = ["pdf", "image", "spreadsheet"] as const;
 export type DocumentFormat = (typeof DOCUMENT_FORMATS)[number];
@@ -28,13 +31,22 @@ export const DOCUMENT_PERIOD_LABELS: Record<DocumentPeriod, string> = {
     "12m": "12 derniers mois",
 };
 
-export const DOCUMENT_SORTS = ["recent", "oldest", "name"] as const;
+export const DOCUMENT_SORTS = ["recent", "oldest", "name", "validity"] as const;
 export type DocumentSort = (typeof DOCUMENT_SORTS)[number];
 
 export const DOCUMENT_SORT_LABELS: Record<DocumentSort, string> = {
     recent: "Plus récents",
     oldest: "Plus anciens",
     name: "Nom (A → Z)",
+    validity: "Expiration la plus proche",
+};
+
+/** "to_renew": expired or expiring within RENEWAL_DAYS (US-18). */
+export const DOCUMENT_VALIDITIES = ["to_renew"] as const;
+export type DocumentValidity = (typeof DOCUMENT_VALIDITIES)[number];
+
+export const DOCUMENT_VALIDITY_LABELS: Record<DocumentValidity, string> = {
+    to_renew: "À renouveler",
 };
 
 /** Longest text searched, as in the API. */
@@ -47,6 +59,7 @@ export type DocumentFilters = {
     domain?: DomainKey;
     author?: string;
     period?: DocumentPeriod;
+    validity?: DocumentValidity;
     sort?: DocumentSort;
 };
 
@@ -75,6 +88,7 @@ export function parseDocumentFilters(
         domain: oneOf(DOMAIN_KEYS, params.domain),
         author: oneOf(authorIds, params.author),
         period: oneOf(DOCUMENT_PERIODS, params.period),
+        validity: oneOf(DOCUMENT_VALIDITIES, params.validity),
         sort: oneOf(DOCUMENT_SORTS, params.sort),
     };
     return Object.fromEntries(
@@ -92,8 +106,8 @@ export function documentFiltersQuery(filters: DocumentFilters): string {
 
 /** Does it hide documents? The sort alone does not. */
 export function hasDocumentFilters(filters: DocumentFilters): boolean {
-    const { q, format, domain, author, period } = filters;
-    return Boolean(q || format || domain || author || period);
+    const { q, format, domain, author, period, validity } = filters;
+    return Boolean(q || format || domain || author || period || validity);
 }
 
 /** Earliest upload kept by the period, as a timestamp. */
@@ -113,10 +127,12 @@ export function filterDocuments(
     filters: DocumentFilters,
     now?: Date,
 ): EvidenceDocument[] {
-    // The clock only with a period: reading it would stop the prerendering.
+    // The clock only with a period or a validity: reading it would stop the
+    // prerendering.
     const since = filters.period
         ? periodStart(filters.period, now ?? new Date())
         : null;
+    const today = filters.validity ? todayInFrance(now) : null;
     const found = documents.filter(
         (document) =>
             (!filters.q ||
@@ -127,7 +143,11 @@ export function filterDocuments(
                 FORMAT_TYPES[filters.format].includes(document.mimeType)) &&
             (!filters.domain || document.domain === filters.domain) &&
             (!filters.author || document.uploadedBy?.id === filters.author) &&
-            (since === null || Date.parse(document.createdAt) >= since),
+            (since === null || Date.parse(document.createdAt) >= since) &&
+            (today === null ||
+                ["expired", "to_renew"].includes(
+                    validityStatus(document.validUntil, today) ?? "",
+                )),
     );
     const byDate = (a: EvidenceDocument, b: EvidenceDocument) =>
         Date.parse(a.createdAt) - Date.parse(b.createdAt);
@@ -138,6 +158,11 @@ export function filterDocuments(
         case "name":
             return found.sort((a, b) =>
                 a.name.toLowerCase().localeCompare(b.name.toLowerCase(), "fr"),
+            );
+        case "validity":
+            // Soonest expiry first, the documents that never expire last.
+            return found.sort((a, b) =>
+                (a.validUntil ?? "9999").localeCompare(b.validUntil ?? "9999"),
             );
         default:
             return found.sort((a, b) => byDate(b, a));

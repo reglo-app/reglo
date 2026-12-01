@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { DOMAIN_KEYS, DOMAINS } from "@/lib/domains";
 import { checkDocumentFile, DOCUMENT_ACCEPT } from "@/lib/documents/documents";
@@ -26,6 +27,7 @@ export function DocumentUploader({
     const router = useRouter();
     const inputRef = useRef<HTMLInputElement>(null);
     const [domain, setDomain] = useState("");
+    const [validUntil, setValidUntil] = useState("");
     const [isDragging, setIsDragging] = useState(false);
     const [uploading, setUploading] = useState<{
         name: string;
@@ -41,13 +43,17 @@ export function DocumentUploader({
         if (refusal) return;
 
         setUploading({ name: file.name, percent: 0 });
-        const result = await upload(file, domain, (percent) =>
-            setUploading({ name: file.name, percent }),
+        const result = await upload(
+            file,
+            domain,
+            (percent) => setUploading({ name: file.name, percent }),
+            validUntil,
         );
         setUploading(null);
 
         if ("ok" in result) {
             toast.success(`« ${file.name} » est déposé.`);
+            setValidUntil("");
             router.refresh();
         } else if (result.sessionExpired) {
             router.push("/session-expired");
@@ -58,26 +64,50 @@ export function DocumentUploader({
 
     return (
         <div className="flex flex-col gap-4">
-            <div className="flex max-w-sm flex-col gap-1.5">
-                <label
-                    htmlFor="document-domain"
-                    className="text-base font-medium"
-                >
-                    Domaine (facultatif)
-                </label>
-                <NativeSelect
-                    id="document-domain"
-                    value={domain}
-                    disabled={uploading !== null}
-                    onChange={(event) => setDomain(event.target.value)}
-                >
-                    <option value="">Aucun domaine</option>
-                    {DOMAIN_KEYS.map((key) => (
-                        <option key={key} value={key}>
-                            {DOMAINS[key].label}
-                        </option>
-                    ))}
-                </NativeSelect>
+            <div className="grid max-w-2xl gap-4 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                    <label
+                        htmlFor="document-domain"
+                        className="text-base font-medium"
+                    >
+                        Domaine (facultatif)
+                    </label>
+                    <NativeSelect
+                        id="document-domain"
+                        value={domain}
+                        disabled={uploading !== null}
+                        onChange={(event) => setDomain(event.target.value)}
+                    >
+                        <option value="">Aucun domaine</option>
+                        {DOMAIN_KEYS.map((key) => (
+                            <option key={key} value={key}>
+                                {DOMAINS[key].label}
+                            </option>
+                        ))}
+                    </NativeSelect>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                    <label
+                        htmlFor="document-valid-until"
+                        className="text-base font-medium"
+                    >
+                        Valable jusqu&apos;au (facultatif)
+                    </label>
+                    <Input
+                        id="document-valid-until"
+                        type="date"
+                        value={validUntil}
+                        disabled={uploading !== null}
+                        aria-describedby="document-valid-until-help"
+                        onChange={(event) => setValidUntil(event.target.value)}
+                    />
+                    <p
+                        id="document-valid-until-help"
+                        className="text-sm text-ink-muted"
+                    >
+                        Pour être prévenu avant qu&apos;il expire.
+                    </p>
+                </div>
             </div>
 
             <div

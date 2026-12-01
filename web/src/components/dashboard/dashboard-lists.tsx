@@ -14,6 +14,7 @@ import type {
     NewsSummary,
 } from "@/lib/api";
 import { DOMAIN_ICON_CLASSES, DOMAINS, type DomainKey } from "@/lib/domains";
+import { validityLabel } from "@/lib/documents/validity";
 import { daysUntil, formatDate, formatDueIn } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -132,7 +133,11 @@ export function AlertsCard({
                                     key={alert.id}
                                     className="flex items-center gap-3 py-2.5"
                                 >
-                                    <DomainIcon domain={alert.domain} />
+                                    {alert.domain ? (
+                                        <DomainIcon domain={alert.domain} />
+                                    ) : (
+                                        <span className="size-4 shrink-0" />
+                                    )}
                                     <p className="min-w-0 flex-1 truncate text-sm text-ink">
                                         <span className="sr-only">
                                             {ALERT_KIND_LABELS[alert.kind]}{" "}
@@ -145,7 +150,12 @@ export function AlertsCard({
                                             late ? "destructive" : "warning"
                                         }
                                     >
-                                        {formatDueIn(alert.dueDate, today)}
+                                        {alert.kind === "document_expiring"
+                                            ? validityLabel(
+                                                  alert.dueDate.slice(0, 10),
+                                                  today,
+                                              )
+                                            : formatDueIn(alert.dueDate, today)}
                                     </Badge>
                                 </li>
                             );

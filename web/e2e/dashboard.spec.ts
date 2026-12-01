@@ -127,6 +127,6 @@ test("a pillar page shows its five blocks", async ({ page }) => {
         ).toBeVisible();
     }
     await expect(page.getByText("Score par thème")).toBeVisible();
-    // Documents to renew and news: no data yet, never fictitious.
-    await expect(page.getByText("Bientôt disponible")).toHaveCount(2);
+    // News: no data yet, never fictitious (US-15).
+    await expect(page.getByText("Bientôt disponible")).toHaveCount(1);
 });

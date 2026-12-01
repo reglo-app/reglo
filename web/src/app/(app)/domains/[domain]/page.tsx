@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { FileWarning, Newspaper } from "lucide-react";
+import { Newspaper } from "lucide-react";
 
 import { ComingSoonCard } from "@/components/dashboard/block";
 import {
     DomainActionsCard,
     DomainScoreCard,
+    ExpiringDocumentsCard,
 } from "@/components/domain/domain-blocks";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -28,8 +29,8 @@ export async function generateMetadata({
 
 /**
  * Same five blocks for the four pillars, from the real data of the
- * organization: score, score per theme and open actions. Documents to renew
- * and the pillar's regulatory news are not available yet.
+ * organization: score, score per theme, open actions and documents to renew
+ * (US-18). The pillar's regulatory news are not available yet.
  */
 async function DomainContent({ params }: { params: Params }) {
     const { domain } = await params;
@@ -53,14 +54,11 @@ async function DomainContent({ params }: { params: Params }) {
                         actions={detail.actions}
                         today={detail.generatedAt}
                     />
-                    {/* Documents have no expiry date yet. */}
-                    <ComingSoonCard
-                        icon={FileWarning}
-                        title="Justificatifs à renouveler"
-                    >
-                        Les justificatifs de ce domaine dont la date de validité
-                        approche.
-                    </ComingSoonCard>
+                    <ExpiringDocumentsCard
+                        documents={detail.expiringDocuments}
+                        today={detail.generatedAt}
+                        seeAllHref={`/documents?validity=to_renew&domain=${domain}`}
+                    />
                 </div>
                 {/* The regulatory news come with US-15. */}
                 <ComingSoonCard icon={Newspaper} title="Veille réglementaire">
