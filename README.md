@@ -121,7 +121,7 @@ Every user, readers included, has a "Mes données" tab in "Mon profil" (US-04):
 These two processings belong in the processing register (CYB-05).
 
 ### Mock data
-Features whose API endpoints do not exist yet still use the data of `web/src/lib/api/mocks.ts`. `API_MOCKS` (see `.env.example`) lists them; by default `dashboard,news`, while the signed-in user (`me`) comes from the API. The dashboard only keeps the mock base of its summary: its score and actions are real, and the news block says "Bientôt disponible" until US-15. The QHSE pillar pages (`/domains/{key}`) are built from the real diagnostic and action plan; their "documents to renew" and news blocks also say "Bientôt disponible". It is read by the server at runtime. The Playwright tests start their own server with `API_MOCKS=all` on port 3100.
+Features whose API endpoints do not exist yet still use the data of `web/src/lib/api/mocks.ts`. `API_MOCKS` (see `.env.example`) lists them; by default `dashboard`, while the signed-in user (`me`) comes from the API. The dashboard only keeps the mock base of its summary: its score, actions and regulatory watch are real. The QHSE pillar pages (`/domains/{key}`) are built from the real diagnostic, action plan and regulatory watch; their "documents to renew" block says "Bientôt disponible" (documents have no expiry date yet). It is read by the server at runtime. The Playwright tests start their own server with `API_MOCKS=all` on port 3100.
 
 `make test-api` creates and migrates the test database (`reglo_test`) before running PHPUnit.
 
@@ -130,6 +130,13 @@ Features whose API endpoints do not exist yet still use the data of `web/src/lib
 The questionnaire of the diagnostic (US-05) is `api/config/questionnaire/qhse-v1.json`, in the format of the data service (`data-service/service/reglo_data/questionnaire_example.json`, checked by its `validate_questionnaire()`). The current one is **provisional**: replace the file with the one of DATA-01, no code change needed. Its `version` is stored on each diagnostic.
 
 Each organization has at most one draft, shared by its members and saved answer by answer (`PUT /api/diagnostics/current/answers`); `POST /api/diagnostics/current/submit` validates it once every mandatory question is answered. Readers only consult.
+
+## Regulatory watch
+
+The data service collects the new official texts of the Journal officiel and EUR-Lex every day (`data-service/docs/08-veille-reglementaire-produit.md`), metadata only. `GET /api/news?domain=&page=` (every role) reads them from the data service (`RegulatoryWatch`), 20 per page, latest first, and gives each text its QHSE pillars. The web app shows them on `/news` (filter by pillar), on the dashboard and on each pillar page; each title opens the official text in a new tab. When the data service does not answer, the API answers 503 and the blocks say the watch is unavailable.
+
+- **Provisional pillars**: the data service still classifies by the themes of the former RSE positioning. `RegulatoryWatch::THEME_PILLARS` maps them (Social to Safety and Hygiene-Health, Waste and Climate law to Environment, CSRD to Quality) until the data service classifies by QHSE pillar itself.
+- Local data: `docker compose exec data python -m reglo_data collect --days 30` (open data, no key). Servers: see "Scheduled tasks" in `CONTRIBUTING.md`.
 
 ## Trainings
 

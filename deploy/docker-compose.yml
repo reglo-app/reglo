@@ -56,6 +56,9 @@ services:
     restart: unless-stopped
     environment:
       SERVICE_TOKEN: ${DATA_SERVICE_TOKEN:?Set DATA_SERVICE_TOKEN in .env}
+    volumes:
+      # Texts of the regulatory watch (SQLite): kept across deployments
+      - regulatory_watch:/app/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
       interval: 10s
@@ -93,3 +96,4 @@ volumes:
   db_data:
   uploads:
   documents:
+  regulatory_watch:
