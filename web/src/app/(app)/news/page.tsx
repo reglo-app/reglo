@@ -17,6 +17,7 @@ import {
     pageCount,
     parseNewsFilters,
 } from "@/lib/news/filters";
+import { api, canEdit } from "@/lib/api";
 import { loadRegulatoryTexts } from "@/lib/news/load";
 
 export const metadata: Metadata = { title: "Veille réglementaire" };
@@ -26,7 +27,10 @@ type SearchParams = PageProps<"/news">["searchParams"];
 /** Official texts by QHSE pillar (US-15), latest first, 20 per page. */
 async function NewsContent({ searchParams }: { searchParams: SearchParams }) {
     const filters = parseNewsFilters(await searchParams);
-    const texts = await loadRegulatoryTexts(filters);
+    const [user, texts] = await Promise.all([
+        api.getCurrentUser(),
+        loadRegulatoryTexts(filters),
+    ]);
 
     if (texts === null) {
         return (
@@ -56,7 +60,11 @@ async function NewsContent({ searchParams }: { searchParams: SearchParams }) {
                             Aucune actualité pour ce thème pour le moment.
                         </p>
                     ) : (
-                        <RegulatoryTextList texts={texts.items} />
+                        <RegulatoryTextList
+                            texts={texts.items}
+                            canCreateAction={canEdit(user.role)}
+                            domain={filters.domain}
+                        />
                     )}
                 </CardContent>
             </Card>

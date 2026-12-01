@@ -28,3 +28,22 @@ test("opens a pillar's watch from its page", async ({ page }) => {
     await expect(page.getByLabel("Domaine")).toHaveValue("quality");
     await expect(page.getByRole("status")).toHaveText("1 texte officiel");
 });
+
+test("turns a text of the watch into a prefilled action", async ({ page }) => {
+    await page.goto("/news?domain=environment");
+
+    await page
+        .getByRole("link", {
+            name: /Créer une action à partir de : Arrêté \(exemple fictif\) relatif au tri/,
+        })
+        .click();
+
+    await expect(page).toHaveURL(/\/actions\/nouvelle\?/, { timeout: 30_000 });
+    await expect(page.getByLabel("Titre")).toHaveValue(
+        /^Analyser : Arrêté \(exemple fictif\) relatif au tri/,
+    );
+    await expect(page.getByLabel("Domaine")).toHaveValue("environment");
+    await expect(page.getByLabel("Description (facultatif)")).toHaveValue(
+        /Texte officiel : https:\/\//,
+    );
+});
