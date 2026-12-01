@@ -67,6 +67,7 @@ import type {
     Invitation,
     Member,
     Questionnaire,
+    RegulatoryTextPage,
     TrainingDetail,
     TrainingSummary,
 } from "./types";
