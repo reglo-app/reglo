@@ -171,7 +171,8 @@ test("shows and filters the documents to renew", async ({ page }) => {
     await page.goto("/documents");
     await expect(page.getByText(/^Expiré le /).first()).toBeVisible();
 
-    await page.getByLabel("Validité").selectOption("to_renew");
+    // Exact: the "Date de validité de …" buttons have "Validité" in their name.
+    await page.getByLabel("Validité", { exact: true }).selectOption("to_renew");
     await expect(page).toHaveURL(/validity=to_renew/);
     // The mock documents with a past or close expiry only.
     await expect(

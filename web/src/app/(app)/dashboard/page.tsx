@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowRight, Info, Newspaper, Plus } from "lucide-react";
 import { Suspense } from "react";
 
@@ -26,6 +27,8 @@ export const metadata: Metadata = { title: "Tableau de bord" };
  * action plan, alerts, next actions, regulatory news). Kept short on purpose.
  */
 async function DashboardContent() {
+    // Rendered for each request: the documents to renew depend on today.
+    await connection();
     const [user, mockedSummary, result, current, overview, documentsToRenew] =
         await Promise.all([
             api.getCurrentUser(),
