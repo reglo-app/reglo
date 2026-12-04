@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { Building2, ShieldUser, UsersRound } from "lucide-react";
+import { ChartColumn, Building2, ShieldUser, UsersRound } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ const LINKS = [
     { href: "/admin", label: "Organisations", icon: Building2 },
     { href: "/admin/utilisateurs", label: "Utilisateurs", icon: UsersRound },
     { href: "/admin/equipe", label: "Équipe Réglo", icon: ShieldUser },
+    { href: "/admin/statistiques", label: "Statistiques", icon: ChartColumn },
 ];
 
 /** The page of an organization belongs to "Organisations". */
@@ -24,8 +25,8 @@ function isCurrent(href: string, pathname: string | null): boolean {
 function AdminNavView({ pathname }: { pathname: string | null }) {
     return (
         <nav aria-label="Navigation du back office">
-            {/* On a phone, three columns with the icon above the name. */}
-            <ul className="grid grid-cols-3 gap-1 sm:flex sm:justify-center">
+            {/* On a phone, one column per link with the icon above the name. */}
+            <ul className="grid grid-cols-4 gap-1 sm:flex sm:justify-center">
                 {LINKS.map(({ href, label, icon: Icon }) => {
                     const current = isCurrent(href, pathname);
                     return (
@@ -34,7 +35,7 @@ function AdminNavView({ pathname }: { pathname: string | null }) {
                                 href={href}
                                 aria-current={current ? "page" : undefined}
                                 className={cn(
-                                    "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-md px-2 text-xs font-medium transition-colors sm:min-h-10 sm:flex-row sm:gap-2 sm:px-3 sm:text-base",
+                                    "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-md px-2 text-xs font-medium transition-colors sm:min-h-10 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm sm:whitespace-nowrap lg:text-base",
                                     current
                                         ? "bg-green-50 text-ink"
                                         : "text-ink-muted hover:bg-surface-subtle hover:text-ink",

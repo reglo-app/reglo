@@ -6,6 +6,7 @@ import type { DomainKey } from "@/lib/domains";
 
 import type {
     Action,
+    AdminStatistics,
     ActionDetail,
     ActionPerson,
     ActionsOverview,
@@ -99,6 +100,47 @@ export const mockAdminUsers: AdminUser[] = [
         organization: { id: "2", name: "Boulangerie Fictive" },
     },
 ];
+
+/** Back office statistics: fictitious totals for the demos and tests. */
+export const mockAdminStatistics: AdminStatistics = {
+    generatedAt: "2026-12-01T12:00:00+00:00",
+    accounts: {
+        total: 24,
+        activated: 20,
+        pending: 4,
+        active7Days: 11,
+        active30Days: 16,
+        inactive30Days: 4,
+        neverSeen: 0,
+        new30Days: 6,
+    },
+    organizations: { total: 8, new30Days: 2 },
+    funnel: [
+        { key: "created", label: "Organisation créée", count: 8 },
+        { key: "admin_activated", label: "Administrateur activé", count: 7 },
+        { key: "team", label: "Collègue invité ou ajouté", count: 5 },
+        { key: "diagnostic_submitted", label: "Diagnostic soumis", count: 4 },
+        { key: "first_action", label: "Première action", count: 4 },
+        { key: "first_document", label: "Premier justificatif", count: 2 },
+        { key: "first_lesson", label: "Première leçon terminée", count: 1 },
+    ],
+    content: {
+        documents: {
+            total: 37,
+            totalBytes: 18_350_000,
+            organizationsByCount: [
+                { label: "0", count: 4 },
+                { label: "1-2", count: 1 },
+                { label: "3-5", count: 1 },
+                { label: "6-10", count: 1 },
+                { label: "plus de 10", count: 1 },
+            ],
+        },
+        actionsByStatus: { todo: 12, in_progress: 7, in_review: 2, done: 9 },
+        diagnosticsSubmitted: 6,
+        lessonsCompleted: 14,
+    },
+};
 
 export const mockAdminTeam: AdminUser[] = [
     {
