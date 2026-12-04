@@ -20,8 +20,8 @@ function rounded(score: number | null | undefined): number | null {
 /**
  * The page of one QHSE pillar from the real data of the organization: the
  * latest diagnostic (US-06) for the scores, the questionnaire for the theme
- * names and the action plan (US-09). Documents have no expiry date and the
- * regulatory news do not exist yet (US-15): those blocks stay empty.
+ * names and the action plan (US-09). Documents have no expiry date yet: that
+ * block stays empty.
  *
  * @param actions actions of the pillar, soonest due first (API order)
  * @param today "YYYY-MM-DD" in France
@@ -79,6 +79,5 @@ export function buildDomainDetail(
                       },
                   ],
         ),
-        latestNews: [],
     };
 }

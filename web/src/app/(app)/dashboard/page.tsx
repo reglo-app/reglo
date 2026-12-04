@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { ArrowRight, Info, Newspaper, Plus } from "lucide-react";
+import { ArrowRight, Info, Plus } from "lucide-react";
 import { Suspense } from "react";
 
 import {
@@ -9,8 +9,8 @@ import {
     AlertsCard,
     UpcomingActionsCard,
 } from "@/components/dashboard/dashboard-lists";
-import { ComingSoonCard } from "@/components/dashboard/block";
 import { ScoreOverview } from "@/components/dashboard/score-overview";
+import { RegulatoryNewsCard } from "@/components/news/regulatory-news";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import { withActionsOverview } from "@/lib/action-plan/overview";
 import { api, canEdit } from "@/lib/api";
 import { withDiagnosticScore } from "@/lib/diagnostic/result";
 import { withDocumentAlerts } from "@/lib/documents/alerts";
+import { loadRegulatoryTexts } from "@/lib/news/load";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
 
@@ -29,17 +30,25 @@ export const metadata: Metadata = { title: "Tableau de bord" };
 async function DashboardContent() {
     // Rendered for each request: the documents to renew depend on today.
     await connection();
-    const [user, mockedSummary, result, current, overview, documentsToRenew] =
-        await Promise.all([
-            api.getCurrentUser(),
-            api.getDashboardSummary(),
-            api.getLatestResult(),
-            api.getCurrentDiagnostic(),
-            api.getActionsOverview(),
-            api.getDocuments({ validity: "to_renew", sort: "validity" }),
-        ]);
-    // Real score of the latest diagnostic (US-06), real actions (US-10) and
-    // documents to renew (US-18); the news are not shown until US-15.
+    const [
+        user,
+        mockedSummary,
+        result,
+        current,
+        overview,
+        documentsToRenew,
+        news,
+    ] = await Promise.all([
+        api.getCurrentUser(),
+        api.getDashboardSummary(),
+        api.getLatestResult(),
+        api.getCurrentDiagnostic(),
+        api.getActionsOverview(),
+        api.getDocuments({ validity: "to_renew", sort: "validity" }),
+        loadRegulatoryTexts(),
+    ]);
+    // Real score of the latest diagnostic (US-06), real actions (US-10),
+    // documents to renew (US-18) and regulatory watch (US-15).
     const summary = withDocumentAlerts(
         withActionsOverview(
             withDiagnosticScore(mockedSummary, result),
@@ -75,11 +84,10 @@ async function DashboardContent() {
                     today={today}
                 />
             </div>
-            {/* The regulatory news come with US-15. */}
-            <ComingSoonCard icon={Newspaper} title="Veille réglementaire">
-                Les dernières évolutions réglementaires qui concernent votre
-                organisation.
-            </ComingSoonCard>
+            <RegulatoryNewsCard
+                texts={news?.items ?? null}
+                seeAllHref="/news"
+            />
         </div>
     );
 }

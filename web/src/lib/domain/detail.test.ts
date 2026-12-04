@@ -55,7 +55,6 @@ describe("buildDomainDetail", () => {
             themes: [],
             actions: [],
             expiringDocuments: [],
-            latestNews: [],
         });
     });
 

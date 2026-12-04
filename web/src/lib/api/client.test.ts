@@ -25,7 +25,7 @@ function unauthorized(): ApiOptions["onUnauthorized"] {
 describe("parseMocks", () => {
     it("mocks the features without endpoints by default, not the user", () => {
         for (const value of [undefined, "", "  "]) {
-            expect([...parseMocks(value)]).toEqual(["dashboard", "news"]);
+            expect([...parseMocks(value)]).toEqual(["dashboard"]);
         }
     });
 
@@ -77,10 +77,12 @@ describe("mock api", () => {
         expect(await api.getAction("unknown")).toBeNull();
     });
 
-    it("returns a news article by id, or null", async () => {
-        const article = await api.getNewsArticle("news-1");
-        expect(article?.paragraphs.length).toBeGreaterThan(0);
-        expect(await api.getNewsArticle("unknown")).toBeNull();
+    it("returns the regulatory texts of a pillar", async () => {
+        const texts = await api.getRegulatoryTexts({ domain: "environment" });
+        expect(texts.total).toBeGreaterThan(0);
+        expect(
+            texts.items.every((text) => text.domains.includes("environment")),
+        ).toBe(true);
     });
 
     it("returns a pillar page with its own data only", async () => {
@@ -88,9 +90,6 @@ describe("mock api", () => {
         expect(detail.domain).toBe("environment");
         expect(detail.themes.length).toBeGreaterThan(0);
         expect(detail.actions.every((a) => a.domain === "environment")).toBe(
-            true,
-        );
-        expect(detail.latestNews.every((n) => n.domain === "environment")).toBe(
             true,
         );
     });
@@ -159,7 +158,6 @@ describe("http api", () => {
             themes: [],
             actions: [],
             expiringDocuments: [],
-            latestNews: [],
         });
     });
 
@@ -221,12 +219,19 @@ describe("http api", () => {
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it("returns null for an article the API does not know", async () => {
-        vi.stubGlobal(
-            "fetch",
-            vi.fn().mockResolvedValue(new Response(null, { status: 404 })),
+    it("asks the API for the regulatory texts with their filters", async () => {
+        const fetchMock = vi
+            .fn()
+            .mockResolvedValue(
+                Response.json({ total: 0, page: 2, pageSize: 20, items: [] }),
+            );
+        vi.stubGlobal("fetch", fetchMock);
+
+        await httpApi().getRegulatoryTexts({ domain: "safety", page: 2 });
+
+        expect(fetchMock.mock.calls[0][0]).toBe(
+            "http://api:8000/api/news?domain=safety&page=2",
         );
-        expect(await httpApi().getNewsArticle("news-9")).toBeNull();
     });
 
     it("returns null for an action of another organization", async () => {

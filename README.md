@@ -122,7 +122,7 @@ Every user, readers included, has a "Mes données" tab in "Mon profil" (US-04):
 These two processings belong in the processing register (CYB-05).
 
 ### Mock data
-Features whose API endpoints do not exist yet still use the data of `web/src/lib/api/mocks.ts`. `API_MOCKS` (see `.env.example`) lists them; by default `dashboard,news`, while the signed-in user (`me`) comes from the API. The dashboard only keeps the mock base of its summary: its score and actions are real, and the news block says "Bientôt disponible" until US-15. The QHSE pillar pages (`/domains/{key}`) are built from the real diagnostic, action plan and documents to renew; their news block also says "Bientôt disponible". It is read by the server at runtime. The Playwright tests start their own server with `API_MOCKS=all` on port 3100.
+Features whose API endpoints do not exist yet still use the data of `web/src/lib/api/mocks.ts`. `API_MOCKS` (see `.env.example`) lists them; by default `dashboard`, while the signed-in user (`me`) comes from the API. The dashboard only keeps the mock base of its summary: its score, actions, documents to renew and regulatory watch are real. The QHSE pillar pages (`/domains/{key}`) are built from the real diagnostic, action plan, documents to renew and regulatory watch. It is read by the server at runtime. The Playwright tests start their own server with `API_MOCKS=all` on port 3100.
 
 `make test-api` creates and migrates the test database (`reglo_test`) before running PHPUnit.
 
@@ -135,6 +135,13 @@ Each organization has at most one draft, shared by its members and saved answer 
 ## Documents to renew
 
 An evidence document can have a last valid day (`validUntil`, US-18): set at the upload (optional field "Valable jusqu'au") or later with `PATCH /api/documents/{id}` (body `{"validUntil": "YYYY-MM-DD"}` or `null`), by its author or an administrator. A document is **to renew** when it has expired or expires within 60 days (`Document::RENEWAL_DAYS`, same value in `web/src/lib/documents/validity.ts`): `GET /api/documents?validity=to_renew&sort=validity` lists them, soonest first. They show in the "Justificatifs à renouveler" block of each pillar page and in the alerts of the dashboard, with the late actions.
+
+## Regulatory watch
+
+The data service collects the new official texts of the Journal officiel and EUR-Lex every day (`data-service/docs/08-veille-reglementaire-produit.md`), metadata only. `GET /api/news?domain=&page=` (every role) reads them from the data service (`RegulatoryWatch`), 20 per page, latest first, and gives each text its QHSE pillars. The web app shows them on `/news` (filter by pillar), on the dashboard and on each pillar page; each title opens the official text in a new tab. When the data service does not answer, the API answers 503 and the blocks say the watch is unavailable.
+
+- **Provisional pillars**: the data service still classifies by the themes of the former RSE positioning. `RegulatoryWatch::THEME_PILLARS` maps them (Social to Safety and Hygiene-Health, Waste and Climate law to Environment, CSRD to Quality) until the data service classifies by QHSE pillar itself.
+- Local data: `docker compose exec data python -m reglo_data collect --days 30` (open data, no key). Servers: see "Scheduled tasks" in `CONTRIBUTING.md`.
 
 ## Trainings
 

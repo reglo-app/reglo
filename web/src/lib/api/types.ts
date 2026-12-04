@@ -200,26 +200,35 @@ export type DocumentAccess = {
     at: string;
 };
 
-/** Regulatory news item (US-15). */
-export type NewsSummary = {
+/**
+ * An official text of the regulatory watch (US-15), collected by the data
+ * service from the Journal officiel and EUR-Lex. Metadata only: no summary.
+ */
+export type RegulatoryText = {
     id: string;
     title: string;
-    domain: DomainKey;
-    /** ISO 8601 date. */
+    /** e.g. "DECRET", "ARRETE", "Règlement"; null if unknown. */
+    nature: string | null;
+    /** Ministry or institution. */
+    authority: string | null;
+    /** "JORF" or "EUR-Lex". */
+    source: string | null;
+    /** NOR or CELEX number. */
+    reference: string | null;
+    /** "YYYY-MM-DD". */
     publishedAt: string;
-    /** Cover image URL, or null (a domain-coloured cover is shown). */
-    imageUrl: string | null;
+    /** The text on Légifrance or EUR-Lex (https). */
+    url: string;
+    /** QHSE pillars concerned, never empty. */
+    domains: DomainKey[];
 };
 
-/** `GET /api/news/{id}`: one regulatory news article. */
-export type NewsArticle = NewsSummary & {
-    /** Short summary shown under the title. */
-    summary: string;
-    /** Body, one string per paragraph (plain text). */
-    paragraphs: string[];
-    /** Where the text comes from (official journal, ministry…). */
-    sourceName: string;
-    sourceUrl: string | null;
+/** `GET /api/news?domain=&page=`: latest first. */
+export type RegulatoryTextPage = {
+    total: number;
+    page: number;
+    pageSize: number;
+    items: RegulatoryText[];
 };
 
 /** Score of one diagnostic theme of a pillar (DATA-01). */
@@ -251,8 +260,6 @@ export type DomainDetail = {
     actions: ActionSummary[];
     /** Documents expiring in the next 60 days or already expired. */
     expiringDocuments: ExpiringDocument[];
-    /** Latest news of the pillar (at most 3). */
-    latestNews: NewsSummary[];
 };
 
 /** `GET /api/dashboard`: everything the home page shows. */
@@ -272,8 +279,6 @@ export type DashboardSummary = {
     upcomingActions: ActionSummary[];
     /** Share of actions closed on time over the last 12 months, 0 to 100. */
     actionsOnTimeRate: number | null;
-    /** Latest news relevant to the organization (at most 3). */
-    latestNews: NewsSummary[];
 };
 
 /** `GET /api/admin/organizations`: a client, for the REGLO team. */

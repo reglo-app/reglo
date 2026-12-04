@@ -105,8 +105,6 @@ describe("withActionsOverview", () => {
         expect(summary.upcomingActions[0].ownerName).toBe("Hugo Bernard");
         // Not computed yet: nothing rather than a made-up rate.
         expect(summary.actionsOnTimeRate).toBeNull();
-        // The other blocks keep their data.
-        expect(summary.latestNews).toBe(mockDashboardSummary.latestNews);
     });
 
     it("empties the blocks when there is no action", () => {

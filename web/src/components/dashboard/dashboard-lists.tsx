@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { BellRing, ListChecks, Newspaper } from "lucide-react";
+import { BellRing, ListChecks } from "lucide-react";
 
 import { BlockHeader, EmptyLine } from "@/components/dashboard/block";
-import { DomainBadge } from "@/components/domain-badge";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type {
@@ -11,11 +9,10 @@ import type {
     ActionSummary,
     AlertKind,
     DashboardAlert,
-    NewsSummary,
 } from "@/lib/api";
 import { DOMAIN_ICON_CLASSES, DOMAINS, type DomainKey } from "@/lib/domains";
 import { validityLabel } from "@/lib/documents/validity";
-import { daysUntil, formatDate, formatDueIn } from "@/lib/format";
+import { daysUntil, formatDueIn } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** Coloured domain icon; its name is read by screen readers only. */
@@ -211,90 +208,6 @@ export function UpcomingActionsCard({
                                 <span className="shrink-0 text-xs text-ink-muted">
                                     {formatDueIn(action.dueDate, today)}
                                 </span>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </CardContent>
-        </Card>
-    );
-}
-
-const COVER_TONES: Record<DomainKey, string> = {
-    quality: "bg-quality-50",
-    hygiene: "bg-hygiene-50",
-    safety: "bg-safety-50",
-    environment: "bg-environment-50",
-};
-
-/** Article cover: its image, or a domain-coloured block with the icon. */
-function NewsCover({ item }: { item: NewsSummary }) {
-    if (item.imageUrl) {
-        return (
-            <Image
-                src={item.imageUrl}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 33vw, 100vw"
-                className="object-cover"
-            />
-        );
-    }
-    const Icon = DOMAINS[item.domain].icon;
-    return (
-        <div
-            className={cn(
-                "flex size-full items-center justify-center",
-                COVER_TONES[item.domain],
-            )}
-        >
-            <Icon
-                aria-hidden="true"
-                className={cn("size-10", DOMAIN_ICON_CLASSES[item.domain])}
-            />
-        </div>
-    );
-}
-
-/** Block 4, "Qu'est-ce qui change pour moi ?": latest regulatory news. */
-export function NewsCard({ news }: { news: NewsSummary[] }) {
-    return (
-        <Card>
-            <BlockHeader
-                icon={Newspaper}
-                title="Veille réglementaire"
-                seeAll={{ href: "/news", label: "veille réglementaire" }}
-            />
-            <CardContent>
-                {news.length === 0 ? (
-                    <EmptyLine>Aucune nouveauté.</EmptyLine>
-                ) : (
-                    <ul className="grid gap-4 md:grid-cols-3">
-                        {news.slice(0, 3).map((item) => (
-                            <li key={item.id}>
-                                {/* The whole article opens its page. */}
-                                <Link
-                                    href={`/news/${item.id}`}
-                                    className="group flex flex-col gap-3 rounded-lg"
-                                >
-                                    <div className="relative aspect-video overflow-hidden rounded-lg bg-surface-subtle">
-                                        <div className="size-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none">
-                                            <NewsCover item={item} />
-                                        </div>
-                                        <DomainBadge
-                                            domain={item.domain}
-                                            className="absolute top-3 left-3 bg-white"
-                                        />
-                                    </div>
-                                    <div className="flex flex-col gap-1">
-                                        <h3 className="line-clamp-2 text-sm font-semibold text-ink group-hover:underline">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-xs text-ink-muted">
-                                            {formatDate(item.publishedAt)}
-                                        </p>
-                                    </div>
-                                </Link>
                             </li>
                         ))}
                     </ul>
