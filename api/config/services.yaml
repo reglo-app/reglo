@@ -11,6 +11,8 @@ parameters:
     app.access_token_ttl: 3600
     # Lifetime of an account activation link, in seconds (48 hours)
     app.activation_token_ttl: 172800
+    # Lifetime of the link to choose a new password, in seconds (1 hour, US-02)
+    app.password_reset_ttl: 3600
     # Lifetime of the link confirming a new e-mail address, in seconds (24 hours)
     app.email_change_ttl: 86400
     # Lifetime of the link inviting a collaborator, in seconds (7 days)
