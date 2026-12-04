@@ -3,28 +3,21 @@
 namespace App\Diagnostic;
 
 use App\Entity\Diagnostic;
-use Dompdf\Dompdf;
-use Dompdf\Options;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Twig\Environment;
+use App\Pdf\PdfRenderer;
 
 /**
  * The summary of a submitted diagnostic as a PDF (US-07), with the content
  * of the result page: organization, date, global score, scores by pillar
  * and by theme, priority gaps and a reminder of the method. Rendered on the
- * server with Dompdf from a Twig template; nothing is loaded from outside.
+ * server from a Twig template (PdfRenderer); nothing is loaded from outside.
  */
 final class DiagnosticReport
 {
     private const TIME_ZONE = 'Europe/Paris';
 
     public function __construct(
-        private readonly Environment $twig,
+        private readonly PdfRenderer $renderer,
         private readonly Questionnaire $questionnaire,
-        #[Autowire('%kernel.project_dir%')]
-        private readonly string $projectDir,
-        #[Autowire('%kernel.cache_dir%')]
-        private readonly string $cacheDir,
     ) {
     }
 
@@ -33,27 +26,7 @@ final class DiagnosticReport
      */
     public function render(Diagnostic $diagnostic): string
     {
-        $html = $this->twig->render('pdf/diagnostic.html.twig', $this->data($diagnostic));
-
-        $fontCache = $this->cacheDir.'/dompdf';
-        if (!is_dir($fontCache)) {
-            mkdir($fontCache, recursive: true);
-        }
-        $options = (new Options())
-            ->setDefaultFont('DejaVu Sans')
-            ->setIsRemoteEnabled(false)
-            ->setIsPhpEnabled(false)
-            ->setIsJavascriptEnabled(false)
-            ->setFontCache($fontCache)
-            ->setTempDir($fontCache)
-            ->setChroot([$this->projectDir.'/assets']);
-
-        $dompdf = new Dompdf($options);
-        $dompdf->setPaper('A4');
-        $dompdf->loadHtml($html, 'UTF-8');
-        $dompdf->render();
-
-        return (string) $dompdf->output();
+        return $this->renderer->render('pdf/diagnostic.html.twig', $this->data($diagnostic));
     }
 
     /**
@@ -105,13 +78,12 @@ final class DiagnosticReport
             ];
         }
 
-        $logo = $this->projectDir.'/assets/email/reglo-symbol.png';
         $submittedAt = ($diagnostic->getSubmittedAt() ?? $diagnostic->getUpdatedAt())->setTimezone(new \DateTimeZone(self::TIME_ZONE));
         $coverage = $score['coverage'] ?? null;
 
         return [
             'organization' => $diagnostic->getOrganization()?->getName() ?? '',
-            'date' => self::frenchDate($submittedAt),
+            'date' => PdfRenderer::frenchDate($submittedAt),
             'global' => self::round($score['global'] ?? null),
             'maturity' => \is_string($score['maturity'] ?? null) ? $score['maturity'] : null,
             'coverage' => is_numeric($coverage) ? (int) round((float) $coverage * 100) : null,
@@ -119,19 +91,12 @@ final class DiagnosticReport
             'gaps' => $gaps,
             'questionnaireVersion' => $diagnostic->getQuestionnaireVersion(),
             'algoVersion' => \is_string($score['algoVersion'] ?? null) ? $score['algoVersion'] : null,
-            'logo' => is_file($logo) ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($logo)) : null,
+            'logo' => $this->renderer->logo(),
         ];
     }
 
     private static function round(mixed $value): ?int
     {
         return is_numeric($value) ? (int) round((float) $value) : null;
-    }
-
-    private static function frenchDate(\DateTimeImmutable $date): string
-    {
-        $months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-
-        return \sprintf('%d %s %d', (int) $date->format('j'), $months[(int) $date->format('n') - 1], (int) $date->format('Y'));
     }
 }
