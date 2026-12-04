@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
+import { AuditDossier } from "@/components/documents/audit-dossier";
 import { DocumentFilters } from "@/components/documents/document-filters";
 import { DocumentList } from "@/components/documents/document-list";
 import { DocumentUploader } from "@/components/documents/document-uploader";
@@ -54,6 +55,16 @@ async function DocumentsContent({
                                 Déposer un justificatif
                             </h2>
                             <DocumentUploader />
+                        </CardContent>
+                    </Card>
+                )}
+                {editable && (
+                    <Card>
+                        <CardContent className="flex flex-col gap-4">
+                            <h2 className="text-lg font-semibold">
+                                Prêt pour le contrôle
+                            </h2>
+                            <AuditDossier />
                         </CardContent>
                     </Card>
                 )}
