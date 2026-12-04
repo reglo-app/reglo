@@ -34,6 +34,7 @@ final class AdminAccessTest extends AdminTestCase
             ['GET', '/api/admin/team'],
             ['POST', '/api/admin/team'],
             ['DELETE', '/api/admin/team/1'],
+            ['GET', '/api/admin/statistics'],
         ] as [$method, $uri]) {
             yield $method.' '.$uri => [$method, $uri];
         }
