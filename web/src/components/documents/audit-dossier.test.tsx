@@ -33,5 +33,6 @@ describe("AuditDossier", () => {
         expect(auditDossierHref("quality")).toBe(
             "/audit-dossier?domain=quality",
         );
+        expect(auditDossierHref("javascript:alert(1)")).toBe("/audit-dossier");
     });
 });
