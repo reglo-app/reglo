@@ -1,0 +1,30 @@
+import { expect, test } from "@playwright/test";
+
+// Pages use mock data here (see playwright.config.ts): fictitious examples.
+// The texts of the data service are covered by the API tests.
+test("filters the regulatory watch by pillar", async ({ page }) => {
+    await page.goto("/news");
+    await expect(
+        page.getByRole("heading", { level: 1, name: "Veille réglementaire" }),
+    ).toBeVisible();
+    await expect(page.getByRole("status")).toHaveText("4 textes officiels");
+
+    await page.getByLabel("Domaine").selectOption("environment");
+    await expect(page).toHaveURL(/domain=environment/);
+    await expect(page.getByRole("status")).toHaveText("2 textes officiels");
+
+    const text = page.getByRole("link", { name: /tri des déchets/ });
+    await expect(text).toHaveAttribute("target", "_blank");
+    await expect(text).toHaveAttribute("href", /^https:\/\//);
+});
+
+test("opens a pillar's watch from its page", async ({ page }) => {
+    await page.goto("/domains/quality");
+    await page
+        .getByRole("link", { name: "Tout voir : veille réglementaire" })
+        .click();
+
+    await expect(page).toHaveURL(/\/news\?domain=quality$/);
+    await expect(page.getByLabel("Domaine")).toHaveValue("quality");
+    await expect(page.getByRole("status")).toHaveText("1 texte officiel");
+});

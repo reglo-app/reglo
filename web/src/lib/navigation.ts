@@ -13,7 +13,7 @@ import { DOMAIN_KEYS, DOMAINS, type DomainKey } from "@/lib/domains";
 export type NavChild = {
     href: string;
     label: string;
-    /** Breadcrumb label of its detail pages (e.g. `/news/{id}`). */
+    /** Breadcrumb label of its detail pages (e.g. `/actions/{id}`). */
     detailLabel?: string;
     /** Breadcrumb labels of fixed sub-pages (e.g. `/actions/nouvelle`). */
     pageLabels?: Record<string, string>;
@@ -51,7 +51,6 @@ export const HOME_ITEM: NavItem = {
         {
             href: "/news",
             label: "Veille réglementaire",
-            detailLabel: "Article",
         },
     ],
 };

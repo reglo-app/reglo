@@ -85,14 +85,6 @@ describe("getBreadcrumb", () => {
         ]);
     });
 
-    it("names an article page instead of showing its id", () => {
-        expect(getBreadcrumb("/news/news-1").map((c) => c.label)).toEqual([
-            "Tableau de bord",
-            "Veille réglementaire",
-            "Article",
-        ]);
-    });
-
     it("names a training page instead of showing its id", () => {
         expect(
             getBreadcrumb("/trainings/initiation-duerp").map((c) => c.label),

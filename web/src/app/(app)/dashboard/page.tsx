@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Info, Newspaper, Plus } from "lucide-react";
+import { ArrowRight, Info, Plus } from "lucide-react";
 import { Suspense } from "react";
 
 import {
@@ -8,8 +8,8 @@ import {
     AlertsCard,
     UpcomingActionsCard,
 } from "@/components/dashboard/dashboard-lists";
-import { ComingSoonCard } from "@/components/dashboard/block";
 import { ScoreOverview } from "@/components/dashboard/score-overview";
+import { RegulatoryNewsCard } from "@/components/news/regulatory-news";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { withActionsOverview } from "@/lib/action-plan/overview";
 import { api, canEdit } from "@/lib/api";
 import { withDiagnosticScore } from "@/lib/diagnostic/result";
+import { loadRegulatoryTexts } from "@/lib/news/load";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
 
@@ -25,15 +26,17 @@ export const metadata: Metadata = { title: "Tableau de bord" };
  * action plan, alerts, next actions, regulatory news). Kept short on purpose.
  */
 async function DashboardContent() {
-    const [user, mockedSummary, result, current, overview] = await Promise.all([
-        api.getCurrentUser(),
-        api.getDashboardSummary(),
-        api.getLatestResult(),
-        api.getCurrentDiagnostic(),
-        api.getActionsOverview(),
-    ]);
+    const [user, mockedSummary, result, current, overview, news] =
+        await Promise.all([
+            api.getCurrentUser(),
+            api.getDashboardSummary(),
+            api.getLatestResult(),
+            api.getCurrentDiagnostic(),
+            api.getActionsOverview(),
+            loadRegulatoryTexts(),
+        ]);
     // Real score of the latest diagnostic (US-06) and real actions (US-10);
-    // the news are not shown until US-15.
+    // the regulatory watch comes from the data service (US-15).
     const summary = withActionsOverview(
         withDiagnosticScore(mockedSummary, result),
         overview,
@@ -66,11 +69,10 @@ async function DashboardContent() {
                     today={today}
                 />
             </div>
-            {/* The regulatory news come with US-15. */}
-            <ComingSoonCard icon={Newspaper} title="Veille réglementaire">
-                Les dernières évolutions réglementaires qui concernent votre
-                organisation.
-            </ComingSoonCard>
+            <RegulatoryNewsCard
+                texts={news?.items ?? null}
+                seeAllHref="/news"
+            />
         </div>
     );
 }

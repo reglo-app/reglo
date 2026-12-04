@@ -179,6 +179,16 @@ Secrets (SSH key, server address) are stored in GitHub Environments. Application
 ```
 The line runs every hour and only goes on when it is 07:00 in France, so it works in summer and winter, whatever the time zone of the server. The command can safely run again: nobody gets two e-mails on the same day, and an e-mail that failed is sent on the next run. A failure is written to `reminders.log`.
 
+The regulatory watch (US-15) collects the new official texts once a day, at 06:00 in France, in the `data` container. Its texts are kept in the `regulatory_watch` volume. After the first deployment of an environment, fill it once with the last 90 days, then add the daily line:
+```
+cd /srv/reglo-preprod && docker compose exec -T data python -m reglo_data collect --days 90
+```
+```
+0 * * * * [ "$(TZ=Europe/Paris date +\%H)" = "06" ] && cd /srv/reglo-preprod && docker compose exec -T data python -m reglo_data collect --days 2 >> regulatory-watch.log 2>&1
+0 * * * * [ "$(TZ=Europe/Paris date +\%H)" = "06" ] && cd /srv/reglo-prod && docker compose exec -T data python -m reglo_data collect --days 2 >> regulatory-watch.log 2>&1
+```
+Collecting the same days again changes nothing (each text is saved once). The collection reads the open data of the Journal officiel and EUR-Lex, without any key. A failure is written to `regulatory-watch.log`.
+
 ### Releasing to production
 1. Check that the last **Deploy** run on `develop` is green and that pre-production works.
 2. Open a PR `develop` > `main`, titled `chore: release vX.Y.Z`.
