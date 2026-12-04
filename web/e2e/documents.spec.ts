@@ -205,3 +205,15 @@ test("shows and filters the documents to renew", async ({ page }) => {
         page.getByLabel("Valable jusqu'au (facultatif)"),
     ).toBeVisible();
 });
+
+test("offers the dossier for an auditor, for one pillar", async ({ page }) => {
+    await page.goto("/documents");
+
+    await expect(
+        page.getByRole("heading", { level: 2, name: "Prêt pour le contrôle" }),
+    ).toBeVisible();
+    await page.getByLabel("Domaine du dossier").selectOption("environment");
+    await expect(
+        page.getByRole("link", { name: "Télécharger le dossier (ZIP)" }),
+    ).toHaveAttribute("href", "/audit-dossier?domain=environment");
+});

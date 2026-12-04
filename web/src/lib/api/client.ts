@@ -25,6 +25,7 @@ import {
     mockActionDetails,
     mockAdminOrganization,
     mockAdminOrganizations,
+    mockAdminStatistics,
     mockAdminTeam,
     mockAdminUsers,
     mockActionsOverview,
@@ -50,6 +51,7 @@ import type {
     ActionsOverview,
     AdminOrganization,
     AdminOrganizationDetail,
+    AdminStatistics,
     AdminUser,
     CurrentDiagnostic,
     CurrentUser,
@@ -154,6 +156,8 @@ export type Api = {
     getAdminUsers(): Promise<AdminUser[]>;
     /** The REGLO team. */
     getAdminTeam(): Promise<AdminUser[]>;
+    /** Usage statistics of the clients: totals only (BI admin). */
+    getAdminStatistics(): Promise<AdminStatistics>;
     /** Training catalog with the progress of the user (US-13). */
     getTrainings(filters?: TrainingFilters): Promise<TrainingSummary[]>;
     /** null when the course does not exist. */
@@ -347,6 +351,12 @@ export function createApi(overrides: Partial<ApiOptions> = {}): Api {
                 "admin",
                 () => mockAdminTeam,
                 () => request<AdminUser[]>("/api/admin/team"),
+            ),
+        getAdminStatistics: () =>
+            load(
+                "admin",
+                () => mockAdminStatistics,
+                () => request<AdminStatistics>("/api/admin/statistics"),
             ),
         getTrainings: (filters = {}) =>
             load(

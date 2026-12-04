@@ -518,3 +518,40 @@ export type TrainingProgress = {
     completedCount: number;
     lessonCount: number;
 };
+
+/** One step of the adoption funnel of the organizations (BI admin). */
+export type FunnelStep = {
+    key: string;
+    label: string;
+    /** Organizations that did this step and every step before. */
+    count: number;
+};
+
+/** `GET /api/admin/statistics`: totals only, for the REGLO team. */
+export type AdminStatistics = {
+    /** ISO 8601 date of the computation. */
+    generatedAt: string;
+    /** Client accounts (the REGLO team is not counted). */
+    accounts: {
+        total: number;
+        activated: number;
+        pending: number;
+        active7Days: number;
+        active30Days: number;
+        inactive30Days: number;
+        neverSeen: number;
+        new30Days: number;
+    };
+    organizations: { total: number; new30Days: number };
+    funnel: FunnelStep[];
+    content: {
+        documents: {
+            total: number;
+            totalBytes: number;
+            organizationsByCount: { label: string; count: number }[];
+        };
+        actionsByStatus: Record<ActionStatus, number>;
+        diagnosticsSubmitted: number;
+        lessonsCompleted: number;
+    };
+};

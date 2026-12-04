@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dossier de contrôle QHSE – {{ organization }}</title>
+    <style>
+        @page { margin: 22mm 18mm 20mm 18mm; }
+        body { font-family: "DejaVu Sans", sans-serif; font-size: 9.5pt; color: #1f2a28; line-height: 1.4; }
+        h1 { font-size: 18pt; margin: 0 0 2mm 0; color: #0f6b63; }
+        h2 { font-size: 12.5pt; margin: 8mm 0 3mm 0; color: #0f6b63; }
+        p { margin: 0 0 2mm 0; }
+        .muted { color: #5b6b67; }
+        .header { width: 100%; border-bottom: 1px solid #d5dedb; padding-bottom: 3mm; margin-bottom: 5mm; }
+        .brand { font-size: 15pt; font-weight: bold; color: #0f6b63; }
+        .summary { width: 100%; border-collapse: collapse; background: #f4f6f5; }
+        .summary td { padding: 4mm 5mm; vertical-align: middle; }
+        .global { font-size: 26pt; font-weight: bold; color: #0f6b63; }
+        table.list { width: 100%; border-collapse: collapse; }
+        table.list th, table.list td { padding: 1.6mm 2mm 1.6mm 0; border-bottom: 1px solid #e3e9e7; text-align: left; vertical-align: top; }
+        table.list th { font-size: 8.5pt; color: #5b6b67; font-weight: normal; }
+        .late { color: #b42318; font-weight: bold; }
+        .file { font-size: 8pt; color: #5b6b67; }
+        .note { margin-top: 8mm; padding: 4mm 5mm; background: #f4f6f5; font-size: 8.5pt; }
+        .footer { position: fixed; bottom: -12mm; left: 0; right: 0; font-size: 8pt; color: #5b6b67; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="footer">REGLO · Dossier de contrôle QHSE de {{ organization }} · {{ date }}</div>
+
+    <table class="header">
+        <tr>
+            <td>
+                {% if logo %}<img src="{{ logo }}" width="36" height="28" alt="" style="vertical-align: middle;">{% endif %}
+                <span class="brand" style="vertical-align: middle;">REGLO</span>
+            </td>
+            <td style="text-align: right;" class="muted">Dossier de contrôle QHSE</td>
+        </tr>
+    </table>
+
+    <h1>{{ organization }}</h1>
+    <p class="muted">{{ scope }} · préparé le {{ date }} par {{ preparedBy }}</p>
+
+    <h2>Dernier diagnostic</h2>
+    {% if diagnosticDate %}
+        <table class="summary">
+            <tr>
+                <td style="width: 32%;">
+                    {% if global is not null %}
+                        <span class="global">{{ global }}</span> <span class="muted">/ 100</span>
+                    {% else %}
+                        <span class="muted">Score du domaine ci-contre</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <p class="muted">Diagnostic validé le {{ diagnosticDate }}</p>
+                    {% for item in scores %}
+                        <p>{{ item.label }} : <strong>{{ item.score }} / 100</strong></p>
+                    {% else %}
+                        <p class="muted">Aucun score pour ce domaine.</p>
+                    {% endfor %}
+                </td>
+            </tr>
+        </table>
+    {% else %}
+        <p class="muted">Aucun diagnostic n'a encore été validé.</p>
+    {% endif %}
+
+    <h2>Actions en cours ({{ openActions|length }})</h2>
+    {% if openActions is empty %}
+        <p class="muted">Aucune action en cours.</p>
+    {% else %}
+        <table class="list">
+            <tr><th>Action</th><th>Domaine</th><th>Statut</th><th>Échéance</th><th>Responsable</th></tr>
+            {% for action in openActions %}
+                <tr>
+                    <td>{{ action.title }}</td>
+                    <td>{{ action.pillar }}</td>
+                    <td>{{ action.status }}</td>
+                    <td{% if action.late %} class="late"{% endif %}>{{ action.dueDate }}{% if action.late %} (en retard){% endif %}</td>
+                    <td>{{ action.assignee }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+    <h2>Actions terminées ({{ doneActions|length }})</h2>
+    {% if doneActions is empty %}
+        <p class="muted">Aucune action terminée.</p>
+    {% else %}
+        <table class="list">
+            <tr><th>Action</th><th>Domaine</th><th>Échéance</th><th>Responsable</th></tr>
+            {% for action in doneActions %}
+                <tr>
+                    <td>{{ action.title }}</td>
+                    <td>{{ action.pillar }}</td>
+                    <td>{{ action.dueDate }}</td>
+                    <td>{{ action.assignee }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+    <h2>Justificatifs ({{ documents|length }})</h2>
+    {% if documents is empty %}
+        <p class="muted">Aucun justificatif.</p>
+    {% else %}
+        <table class="list">
+            <tr><th>Justificatif</th><th>Domaine</th><th>Déposé le</th><th>Par</th></tr>
+            {% for document in documents %}
+                <tr>
+                    <td>{{ document.name }}<br><span class="file">{{ document.file }}</span></td>
+                    <td>{{ document.pillar }}</td>
+                    <td>{{ document.addedAt }}</td>
+                    <td>{{ document.addedBy }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+    {% if missing is not empty %}
+        <p class="late" style="margin-top: 3mm;">Fichiers introuvables, non inclus : {{ missing|join(', ') }}.</p>
+    {% endif %}
+
+    <div class="note">
+        Les fichiers des justificatifs sont dans le dossier « justificatifs » de cette archive, rangés par domaine.
+        Ce dossier reflète les données saisies dans REGLO le {{ date }} ; il ne remplace pas les documents officiels.
+    </div>
+</body>
+</html>

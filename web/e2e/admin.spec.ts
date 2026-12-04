@@ -116,3 +116,25 @@ test.describe("signed out", () => {
         await expect(page).toHaveURL(/\/login\?next=%2Fadmin$/);
     });
 });
+
+test("the REGLO team reads the usage statistics, also as tables", async ({
+    page,
+}) => {
+    await page.goto("/admin");
+    await page
+        .getByRole("navigation", { name: "Navigation du back office" })
+        .getByRole("link", { name: "Statistiques" })
+        .click();
+
+    await expect(page).toHaveURL(/\/admin\/statistiques$/, {
+        timeout: 30_000,
+    });
+    await expect(
+        page.getByRole("heading", { level: 1, name: "Statistiques" }),
+    ).toBeVisible();
+    const funnel = page.getByRole("table", { name: "Entonnoir d'adoption" });
+    await expect(funnel.getByRole("row")).toHaveCount(8);
+    await expect(
+        page.getByRole("table", { name: "Actions par statut" }),
+    ).toBeVisible();
+});
