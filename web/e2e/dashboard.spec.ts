@@ -128,6 +128,9 @@ test("a pillar page shows its five blocks", async ({ page }) => {
     // Documents to renew: no data yet, never fictitious.
     await expect(page.getByText("Bientôt disponible")).toHaveCount(1);
     await expect(
-        page.getByRole("link", { name: /prévention des risques/ }),
+        // The text itself, not its "Créer une action à partir de : …" link.
+        page.getByRole("link", {
+            name: /^Décret \(exemple fictif\) relatif à la prévention des risques/,
+        }),
     ).toBeVisible();
 });

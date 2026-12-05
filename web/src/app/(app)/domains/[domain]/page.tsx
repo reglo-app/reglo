@@ -11,7 +11,7 @@ import {
 import { RegulatoryNewsCard } from "@/components/news/regulatory-news";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
-import { api } from "@/lib/api";
+import { api, canEdit } from "@/lib/api";
 import { DOMAIN_KEYS, DOMAINS, isDomainKey } from "@/lib/domains";
 import { loadRegulatoryTexts } from "@/lib/news/load";
 
@@ -39,7 +39,8 @@ async function DomainContent({ params }: { params: Params }) {
         notFound();
     }
 
-    const [detail, news] = await Promise.all([
+    const [user, detail, news] = await Promise.all([
+        api.getCurrentUser(),
         api.getDomainDetail(domain),
         loadRegulatoryTexts({ domain }),
     ]);
@@ -70,6 +71,8 @@ async function DomainContent({ params }: { params: Params }) {
                 <RegulatoryNewsCard
                     texts={news?.items ?? null}
                     seeAllHref={`/news?domain=${domain}`}
+                    canCreateAction={canEdit(user.role)}
+                    domain={domain}
                 />
             </div>
         </>
