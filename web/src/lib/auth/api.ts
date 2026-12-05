@@ -187,3 +187,63 @@ export async function requestActivationLink(email: string): Promise<boolean> {
         return false;
     }
 }
+
+/**
+ * `POST /api/password/forgot` (US-02): the API always answers 202, whether
+ * the account exists or not, so false only means it could not be reached.
+ */
+export async function requestPasswordResetLink(
+    email: string,
+): Promise<boolean> {
+    try {
+        const response = await postJson("/api/password/forgot", { email });
+        return response.ok;
+    } catch {
+        return false;
+    }
+}
+
+export type PasswordResetCheckResult =
+    | { status: "valid"; email: string }
+    | { status: "invalid" }
+    | { status: "unavailable" };
+
+/** `POST /api/password/check`: is the link of the e-mail still valid? */
+export async function checkPasswordResetToken(
+    token: string,
+): Promise<PasswordResetCheckResult> {
+    let response: Response;
+    try {
+        response = await postJson("/api/password/check", { token });
+    } catch {
+        return { status: "unavailable" };
+    }
+
+    if (response.status === 410) return { status: "invalid" };
+    if (!response.ok) return { status: "unavailable" };
+
+    const body = (await response.json().catch(() => null)) as {
+        email?: unknown;
+    } | null;
+    return typeof body?.email === "string"
+        ? { status: "valid", email: body.email }
+        : { status: "unavailable" };
+}
+
+/** `POST /api/password/reset`: same answers as the activation. */
+export async function submitPasswordReset(
+    token: string,
+    password: string,
+): Promise<ActivationResult> {
+    let response: Response;
+    try {
+        response = await postJson("/api/password/reset", { token, password });
+    } catch {
+        return { status: "unavailable" };
+    }
+
+    if (response.status === 204) return { status: "success" };
+    if (response.status === 410) return { status: "invalid" };
+    if (response.status === 422) return { status: "weak_password" };
+    return { status: "unavailable" };
+}

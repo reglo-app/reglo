@@ -5,17 +5,18 @@ import { NextResponse, type NextRequest } from "next/server";
 const SESSION_COOKIE = "reglo_session";
 
 /** Pages reachable without being signed in. */
-const PUBLIC_PATHS = ["/login"];
+const PUBLIC_PATHS = ["/login", "/forgot-password"];
 
 /**
  * Pages reachable whether signed in or not: links of e-mails (activation,
- * new address, invitation) must work even if someone else is signed in on
+ * new address, invitation, new password) must work even if someone else is signed in on
  * this browser.
  */
 const ALWAYS_PUBLIC_PATHS = [
     "/activation",
     "/email-confirmation",
     "/invitation",
+    "/reset-password",
 ];
 
 /**
