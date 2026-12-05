@@ -8,7 +8,7 @@ import { ActionFormSkeleton } from "@/components/action-plan/skeletons";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { todayInFrance } from "@/lib/action-plan/labels";
-import { api, canEdit } from "@/lib/api";
+import { ACTION_TYPES, api, canEdit, type ActionType } from "@/lib/api";
 import { DOMAIN_KEYS, type DomainKey } from "@/lib/domains";
 
 export const metadata: Metadata = { title: "Nouvelle action" };
@@ -20,8 +20,9 @@ function single(value: string | string[] | undefined): string {
 }
 
 /**
- * New action. "?domaine=safety&titre=…" prefills it, e.g. from a priority
- * action of the diagnostic result.
+ * New action. "?domaine=safety&titre=…&type=…&description=…" prefills it,
+ * e.g. from a priority action of the diagnostic result or from a text of the
+ * regulatory watch (US-17).
  */
 async function NewActionContent({
     searchParams,
@@ -38,12 +39,17 @@ async function NewActionContent({
     await connection();
 
     const domain = single(params.domaine);
+    const type = single(params.type);
     return (
         <ActionForm
             members={members}
             today={todayInFrance()}
             defaults={{
                 title: single(params.titre).slice(0, 120),
+                description: single(params.description).slice(0, 2000),
+                type: ACTION_TYPES.includes(type as ActionType)
+                    ? (type as ActionType)
+                    : "",
                 domain: DOMAIN_KEYS.includes(domain as DomainKey)
                     ? (domain as DomainKey)
                     : "",

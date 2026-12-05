@@ -87,6 +87,7 @@ async function DashboardContent() {
             <RegulatoryNewsCard
                 texts={news?.items ?? null}
                 seeAllHref="/news"
+                canCreateAction={canEdit(user.role)}
             />
         </div>
     );
