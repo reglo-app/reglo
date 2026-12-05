@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Document;
 use App\Entity\QhsePillar;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -21,7 +22,7 @@ class DocumentRepository extends ServiceEntityRepository
         'spreadsheet' => ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv'],
     ];
 
-    public const SORTS = ['recent', 'oldest', 'name'];
+    public const SORTS = ['recent', 'oldest', 'name', 'validity'];
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -45,6 +46,7 @@ class DocumentRepository extends ServiceEntityRepository
         ?int $authorId = null,
         ?\DateTimeImmutable $since = null,
         string $sort = 'recent',
+        ?\DateTimeImmutable $validUntilAtMost = null,
     ): array {
         $query = $this->createQueryBuilder('d')
             ->leftJoin('d.uploadedBy', 'u')
@@ -70,8 +72,14 @@ class DocumentRepository extends ServiceEntityRepository
         if (null !== $since) {
             $query->andWhere('d.createdAt >= :since')->setParameter('since', $since);
         }
+        // To renew (US-18): expired or expiring by that day.
+        if (null !== $validUntilAtMost) {
+            $query->andWhere('d.validUntil IS NOT NULL AND d.validUntil <= :validUntil')
+                ->setParameter('validUntil', $validUntilAtMost, Types::DATE_IMMUTABLE);
+        }
 
         match ($sort) {
+            'validity' => $query->orderBy('d.validUntil', 'ASC')->addOrderBy('d.id', 'ASC'),
             'oldest' => $query->orderBy('d.createdAt', 'ASC')->addOrderBy('d.id', 'ASC'),
             'name' => $query->addSelect('LOWER(d.originalName) AS HIDDEN sortName')->orderBy('sortName', 'ASC')->addOrderBy('d.id', 'ASC'),
             default => $query->orderBy('d.createdAt', 'DESC')->addOrderBy('d.id', 'DESC'),

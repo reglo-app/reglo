@@ -125,8 +125,8 @@ test("a pillar page shows its five blocks", async ({ page }) => {
         ).toBeVisible();
     }
     await expect(page.getByText("Score par thème")).toBeVisible();
-    // Documents to renew: no data yet, never fictitious.
-    await expect(page.getByText("Bientôt disponible")).toHaveCount(1);
+    // Nothing fictitious: every block has its data.
+    await expect(page.getByText("Bientôt disponible")).toHaveCount(0);
     await expect(
         // The text itself, not its "Créer une action à partir de : …" link.
         page.getByRole("link", {

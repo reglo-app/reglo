@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { mockActions, mockQuestionnaire } from "@/lib/api/mocks";
+import { mockActions, mockDocuments, mockQuestionnaire } from "@/lib/api/mocks";
 import type { Action, DiagnosticResult } from "@/lib/api/types";
 
 import { buildDomainDetail, DOMAIN_ACTIONS_LIMIT } from "./detail";
@@ -123,5 +123,26 @@ describe("buildDomainDetail", () => {
             "7",
         ]);
         expect(detail.actions).toHaveLength(DOMAIN_ACTIONS_LIMIT);
+    });
+
+    it("lists the documents to renew given by the API", () => {
+        const toRenew = mockDocuments.filter((d) => d.validUntil !== null);
+
+        const detail = buildDomainDetail(
+            "safety",
+            null,
+            mockQuestionnaire,
+            [],
+            TODAY,
+            [...toRenew, { ...toRenew[0], id: "9", validUntil: null }],
+        );
+
+        expect(detail.expiringDocuments).toEqual(
+            toRenew.map((d) => ({
+                id: d.id,
+                title: d.name,
+                dueDate: d.validUntil,
+            })),
+        );
     });
 });

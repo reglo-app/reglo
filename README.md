@@ -122,7 +122,7 @@ Every user, readers included, has a "Mes données" tab in "Mon profil" (US-04):
 These two processings belong in the processing register (CYB-05).
 
 ### Mock data
-Features whose API endpoints do not exist yet still use the data of `web/src/lib/api/mocks.ts`. `API_MOCKS` (see `.env.example`) lists them; by default `dashboard`, while the signed-in user (`me`) comes from the API. The dashboard only keeps the mock base of its summary: its score, actions and regulatory watch are real. The QHSE pillar pages (`/domains/{key}`) are built from the real diagnostic, action plan and regulatory watch; their "documents to renew" block says "Bientôt disponible" (documents have no expiry date yet). It is read by the server at runtime. The Playwright tests start their own server with `API_MOCKS=all` on port 3100.
+Features whose API endpoints do not exist yet still use the data of `web/src/lib/api/mocks.ts`. `API_MOCKS` (see `.env.example`) lists them; by default `dashboard`, while the signed-in user (`me`) comes from the API. The dashboard only keeps the mock base of its summary: its score, actions, documents to renew and regulatory watch are real. The QHSE pillar pages (`/domains/{key}`) are built from the real diagnostic, action plan, documents to renew and regulatory watch. It is read by the server at runtime. The Playwright tests start their own server with `API_MOCKS=all` on port 3100.
 
 `make test-api` creates and migrates the test database (`reglo_test`) before running PHPUnit.
 
@@ -131,6 +131,10 @@ Features whose API endpoints do not exist yet still use the data of `web/src/lib
 The questionnaire of the diagnostic (US-05) is `api/config/questionnaire/qhse-v1.json`, in the format of the data service (`data-service/service/reglo_data/questionnaire_example.json`, checked by its `validate_questionnaire()`). The current one is **provisional**: replace the file with the one of DATA-01, no code change needed. Its `version` is stored on each diagnostic.
 
 Each organization has at most one draft, shared by its members and saved answer by answer (`PUT /api/diagnostics/current/answers`); `POST /api/diagnostics/current/submit` validates it once every mandatory question is answered. Readers only consult.
+
+## Documents to renew
+
+An evidence document can have a last valid day (`validUntil`, US-18): set at the upload (optional field "Valable jusqu'au") or later with `PATCH /api/documents/{id}` (body `{"validUntil": "YYYY-MM-DD"}` or `null`), by its author or an administrator. A document is **to renew** when it has expired or expires within 60 days (`Document::RENEWAL_DAYS`, same value in `web/src/lib/documents/validity.ts`): `GET /api/documents?validity=to_renew&sort=validity` lists them, soonest first. They show in the "Justificatifs à renouveler" block of each pillar page and in the alerts of the dashboard, with the late actions.
 
 ## Regulatory watch
 

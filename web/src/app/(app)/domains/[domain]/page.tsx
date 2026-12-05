@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { FileWarning } from "lucide-react";
 
-import { ComingSoonCard } from "@/components/dashboard/block";
 import {
     DomainActionsCard,
     DomainScoreCard,
+    ExpiringDocumentsCard,
 } from "@/components/domain/domain-blocks";
 import { RegulatoryNewsCard } from "@/components/news/regulatory-news";
 import { PageHeader } from "@/components/page-header";
@@ -30,8 +29,8 @@ export async function generateMetadata({
 
 /**
  * Same five blocks for the four pillars, from the real data of the
- * organization: score, score per theme, open actions and the latest
- * official texts of the pillar. Documents to renew are not available yet.
+ * organization: score, score per theme, open actions, documents to renew
+ * (US-18) and the latest official texts of the pillar (US-15).
  */
 async function DomainContent({ params }: { params: Params }) {
     const { domain } = await params;
@@ -59,14 +58,11 @@ async function DomainContent({ params }: { params: Params }) {
                         actions={detail.actions}
                         today={detail.generatedAt}
                     />
-                    {/* Documents have no expiry date yet. */}
-                    <ComingSoonCard
-                        icon={FileWarning}
-                        title="Justificatifs à renouveler"
-                    >
-                        Les justificatifs de ce domaine dont la date de validité
-                        approche.
-                    </ComingSoonCard>
+                    <ExpiringDocumentsCard
+                        documents={detail.expiringDocuments}
+                        today={detail.generatedAt}
+                        seeAllHref={`/documents?validity=to_renew&domain=${domain}`}
+                    />
                 </div>
                 <RegulatoryNewsCard
                     texts={news?.items ?? null}

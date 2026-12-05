@@ -5,11 +5,13 @@ import { FolderArchive } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
-import { DOMAIN_KEYS, DOMAINS } from "@/lib/domains";
+import { DOMAIN_KEYS, DOMAINS, isDomainKey } from "@/lib/domains";
 
 /** The address of the ZIP: the whole organization, or one pillar. */
 export function auditDossierHref(domain: string): string {
-    return domain ? `/audit-dossier?domain=${domain}` : "/audit-dossier";
+    return isDomainKey(domain)
+        ? `/audit-dossier?${new URLSearchParams({ domain })}`
+        : "/audit-dossier";
 }
 
 /**

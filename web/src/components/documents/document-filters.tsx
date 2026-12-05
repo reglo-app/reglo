@@ -25,6 +25,8 @@ import {
     DOCUMENT_SEARCH_MAX_LENGTH,
     DOCUMENT_SORT_LABELS,
     DOCUMENT_SORTS,
+    DOCUMENT_VALIDITIES,
+    DOCUMENT_VALIDITY_LABELS,
     documentFiltersQuery,
     type DocumentFilters as Filters,
     hasDocumentFilters,
@@ -96,8 +98,8 @@ export function DocumentFilters({
             aria-label="Filtrer les justificatifs"
             className="flex flex-col gap-3"
         >
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
-                <div className="col-span-2 flex min-w-0 flex-col gap-1.5 lg:col-span-3 xl:col-span-1">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-7">
+                <div className="col-span-2 flex min-w-0 flex-col gap-1.5 lg:col-span-4 xl:col-span-1">
                     <label htmlFor={searchId} className="text-sm font-medium">
                         Nom
                     </label>
@@ -156,6 +158,16 @@ export function DocumentFilters({
                     options={DOCUMENT_PERIODS.map((period) => ({
                         value: period,
                         label: DOCUMENT_PERIOD_LABELS[period],
+                    }))}
+                />
+                <Filter
+                    label="Validité"
+                    value={current.validity}
+                    onChange={(value) => change("validity", value)}
+                    allLabel="Toutes"
+                    options={DOCUMENT_VALIDITIES.map((validity) => ({
+                        value: validity,
+                        label: DOCUMENT_VALIDITY_LABELS[validity],
                     }))}
                 />
                 <Filter

@@ -126,3 +126,25 @@ export async function loadDocumentAccesses(
         };
     }
 }
+
+/**
+ * Sets the last valid day of a document ("YYYY-MM-DD"), or removes it with
+ * null (US-18): its author or an administrator.
+ */
+export async function updateDocumentValidity(
+    documentId: string,
+    validUntil: string | null,
+): Promise<DocumentActionResult> {
+    const result = await callApi(
+        "PATCH",
+        `/api/documents/${encodeURIComponent(documentId)}`,
+        { validUntil },
+    );
+
+    if (result.status === "success") {
+        revalidatePath("/documents");
+        revalidatePath("/dashboard");
+        revalidatePath("/domains", "layout");
+    }
+    return outcome(result);
+}
