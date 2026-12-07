@@ -259,9 +259,11 @@ final class DemoSeeder
         $created = $this->moment(DemoData::CREATED_DAY, 9);
         $update('UPDATE organization SET created_at = ? WHERE id = ?', [$created, $organization->getId()]);
         foreach (DemoData::TEAM as $key => [, , , , $seenDay]) {
+            // Every demo account is activated, so each role can be shown;
+            // "never seen" only leaves the last activity empty.
             $update('UPDATE app_user SET created_at = ?, activated_at = ?, last_seen_at = ? WHERE id = ?', [
                 $created,
-                null === $seenDay ? null : $created,
+                $created,
                 null === $seenDay ? null : $this->moment(-$seenDay, 16),
                 $users[$key]->getId(),
             ]);

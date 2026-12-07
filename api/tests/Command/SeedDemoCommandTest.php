@@ -69,6 +69,8 @@ final class SeedDemoCommandTest extends KernelTestCase
             self::assertTrue($hasher->isPasswordValid($user, $matches[1]));
         }
         self::assertSame('oceane.mercier@atelier-demo.test', DemoSeeder::email('Océane', 'Mercier'));
+        // The dates were moved afterwards: every account can still sign in.
+        self::assertSame(0, (int) $this->connection->fetchOne('SELECT COUNT(*) FROM app_user WHERE activated_at IS NULL'));
         // Nobody is told by e-mail about a demo account.
         self::assertEmailCount(0);
     }
