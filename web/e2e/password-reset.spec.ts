@@ -21,7 +21,7 @@ test.describe("forgotten password", () => {
                     name: "Mot de passe oublié",
                 }),
             ).toBeVisible();
-            await expect(page.getByLabel("Adresse e-mail")).toBeVisible();
+            await expect(page.locator("#forgot-email")).toBeVisible();
             await expect(
                 page.getByRole("button", { name: "Recevoir un lien" }),
             ).toBeVisible();
