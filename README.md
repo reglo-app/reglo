@@ -79,6 +79,14 @@ Accounts outside any organization (REGLO team, `--platform-admin` gives `ROLE_PL
 docker compose exec api php bin/console app:user:create team@reglo.site --platform-admin
 ```
 
+### Forgotten password
+
+"Mot de passe oublié ?" on the login page opens `/forgot-password`. The user types their e-mail and receives (in Mailpit locally) a link to `/reset-password`, valid 1 hour (`app.password_reset_ttl` in `api/config/services.yaml`) and usable once. Choosing a new password closes every session of the account and sends an e-mail telling that the password changed.
+
+- `POST /api/password/forgot` always answers `202`, whether the account exists or not: the page never tells which addresses have an account. Only activated accounts receive a link, at most one per minute.
+- Only a SHA-256 hash of the token is stored (`password_reset_token`). A new link replaces the previous one.
+- `POST /api/password/check` (`200` with the e-mail, or `410`) and `POST /api/password/reset` (`204`, `410` or `422` for a weak password) take the token of the link.
+
 ### Back office
 
 The REGLO team manages accesses at `/admin`: organizations (create with their first administrator, rename, delete), accounts of the clients (add, rename, change the role, send a new activation link, remove) and the team itself (invite, rename, remove). Every new account receives an activation link: nobody chooses a password for someone else.
@@ -109,7 +117,7 @@ curl -X POST http://localhost:8000/api/auth/logout -H 'Authorization: Bearer <to
 # 204: the token no longer works
 ```
 
-Every `/api` route requires a token, except `/api/auth/login`, `/api/activation/*`, `/api/email-change/*` and `/api/invitations/check|accept` (the token of the e-mail link is the proof) and `/api/docs`. A user who has not activated their account cannot log in. `/health` is public. The e-mail is case-insensitive. Wrong credentials always return the same generic message.
+Every `/api` route requires a token, except `/api/auth/login`, `/api/activation/*`, `/api/email-change/*`, `/api/password/forgot|check|reset` and `/api/invitations/check|accept` (the token of the e-mail link is the proof) and `/api/docs`. A user who has not activated their account cannot log in. `/health` is public. The e-mail is case-insensitive. Wrong credentials always return the same generic message.
 
 In the web app, only the Next.js server calls the API (server components and actions, through `API_INTERNAL_URL`): the browser never does. The token is kept in an `HttpOnly` cookie and sent by the server as `Authorization: Bearer`. When the API refuses it (expired or revoked), `/session-expired` deletes the cookie and opens the login page.
 

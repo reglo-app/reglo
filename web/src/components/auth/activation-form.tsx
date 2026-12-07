@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { CircleAlert, Eye, EyeOff, LoaderCircle } from "lucide-react";
 
 import { ResendActivationForm } from "@/components/auth/resend-activation-form";
@@ -21,12 +21,24 @@ export type ActivationFormProps = {
     email: string;
     /** Injected in tests; the server action by default. */
     action?: typeof activateAccount;
+    /** Also used to choose a new password (US-02): its own wording. */
+    submitLabel?: string;
+    pendingLabel?: string;
+    /** Shown under the error when the link expired meanwhile. */
+    expired?: ReactNode;
 };
 
+/**
+ * Chooses a password from the link of an e-mail: account activation
+ * (US-01), or a new password after "Mot de passe oublié" (US-02).
+ */
 export function ActivationForm({
     token,
     email,
     action = activateAccount,
+    submitLabel = "Activer mon compte",
+    pendingLabel = "Activation…",
+    expired,
 }: ActivationFormProps) {
     const [state, formAction, isPending] = useActionState<
         ActivationState,
@@ -47,7 +59,7 @@ export function ActivationForm({
                     <CircleAlert aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
-                <ResendActivationForm defaultEmail={email} />
+                {expired ?? <ResendActivationForm defaultEmail={email} />}
             </div>
         );
     }
@@ -154,7 +166,7 @@ export function ActivationForm({
                 {isPending && (
                     <LoaderCircle aria-hidden="true" className="animate-spin" />
                 )}
-                {isPending ? "Activation…" : "Activer mon compte"}
+                {isPending ? pendingLabel : submitLabel}
             </Button>
         </form>
     );

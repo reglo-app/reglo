@@ -7,6 +7,7 @@ import {
     DELETED_NOTICE,
     LoginForm,
     REMEMBERED_EMAIL_KEY,
+    RESET_NOTICE,
 } from "./login-form";
 import { ACTIVATED_EMAIL_KEY } from "@/lib/auth/activated-email";
 
@@ -284,5 +285,19 @@ describe("LoginForm", () => {
             const formData = action.mock.calls[0][1] as FormData;
             expect([...formData.keys()]).toEqual(["email", "password"]);
         });
+    });
+
+    it("opens the forgotten password page", () => {
+        render(<LoginForm action={vi.fn()} />);
+
+        expect(
+            screen.getByRole("link", { name: "Mot de passe oublié ?" }),
+        ).toHaveAttribute("href", "/forgot-password");
+    });
+
+    it("confirms a new password", () => {
+        render(<LoginForm reset action={vi.fn()} />);
+
+        expect(screen.getByText(RESET_NOTICE)).toBeInTheDocument();
     });
 });
