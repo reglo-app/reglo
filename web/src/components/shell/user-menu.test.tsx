@@ -60,6 +60,22 @@ describe("UserMenu", () => {
             screen.queryByRole("menuitem", { name: /back office|admin/i }),
         ).not.toBeInTheDocument();
     });
+    it("leads to the legal pages", async () => {
+        render(
+            <UserMenu
+                fullName="Camille Martin"
+                roleLabel="Membre"
+                organizationName="Atelier Démo"
+            />,
+        );
+        await userEvent.click(screen.getByRole("button"));
+
+        expect(
+            await screen.findByRole("menuitem", {
+                name: "Informations légales",
+            }),
+        ).toHaveAttribute("href", "/mentions-legales");
+    });
 });
 
 describe("InterfaceSwitch", () => {

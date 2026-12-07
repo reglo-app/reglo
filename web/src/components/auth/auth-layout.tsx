@@ -3,6 +3,8 @@ import Image from "next/image";
 import { cacheLife } from "next/cache";
 
 import { BrandCarousel } from "@/components/auth/brand-carousel";
+import { LegalLinks } from "@/components/legal/legal-links";
+import { CONTACT_EMAIL } from "@/lib/legal";
 
 /** Cached: reading the clock is not allowed in a prerendered page. */
 async function copyrightYear() {
@@ -55,15 +57,18 @@ export async function AuthLayout({ children }: { children: ReactNode }) {
 
                 {/* Same padding on both texts, so the separator sits in the
                     middle. */}
-                <footer className="flex items-center justify-center gap-px text-sm text-ink-muted">
-                    <span className="px-1">© {year} REGLO</span>
-                    <span aria-hidden="true">-</span>
-                    <a
-                        href="mailto:contact@reglo.site"
-                        className="rounded-md px-1 py-1 transition-all duration-200 hover:text-brand-teal"
-                    >
-                        Contact
-                    </a>
+                <footer className="flex flex-col items-center gap-1 text-sm text-ink-muted">
+                    <div className="flex items-center justify-center gap-px">
+                        <span className="px-1">© {year} REGLO</span>
+                        <span aria-hidden="true">-</span>
+                        <a
+                            href={`mailto:${CONTACT_EMAIL}`}
+                            className="rounded-md px-1 py-1 transition-all duration-200 hover:text-brand-teal"
+                        >
+                            Contact
+                        </a>
+                    </div>
+                    <LegalLinks />
                 </footer>
             </div>
         </main>
