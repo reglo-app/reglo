@@ -99,6 +99,7 @@ final class SeedDemoCommandTest extends KernelTestCase
         $late = $this->connection->fetchFirstColumn("SELECT title FROM qhse_action WHERE status <> 'done' AND due_date < '2026-12-07' ORDER BY due_date");
         self::assertSame(['Mettre à jour le DUERP', 'Afficher le protocole de nettoyage des vestiaires'], $late);
         self::assertSame(4, (int) $this->connection->fetchOne("SELECT COUNT(*) FROM qhse_action WHERE status = 'done'"));
+        self::assertSame(0, (int) $this->connection->fetchOne("SELECT COUNT(*) FROM qhse_action WHERE description = ''"));
         // A done action went through every step, before its due date.
         self::assertSame(['created-todo', 'todo-in_progress', 'in_progress-in_review', 'in_review-done'], $this->connection->fetchFirstColumn(
             "SELECT COALESCE(c.from_status, 'created') || '-' || c.to_status FROM action_status_change c JOIN qhse_action a ON a.id = c.action_id WHERE a.title = 'Organiser un exercice d''évacuation' ORDER BY c.changed_at",

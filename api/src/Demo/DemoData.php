@@ -118,6 +118,22 @@ final class DemoData
         'compteurs' => ["Relever les compteurs d'énergie chaque mois", QhsePillar::Environment, ActionType::Improvement, 60, 'julien', ActionStatus::Todo, -10],
     ];
 
+    /** @var array<string, string> description of each action */
+    public const ACTION_DESCRIPTIONS = [
+        'duerp' => 'Intégrer le nouveau magasin et les risques de manutention, puis faire valider la mise à jour par la direction.',
+        'extincteurs' => 'Contrôle annuel des 12 extincteurs par le prestataire, et remplacement de ceux qui sont signalés.',
+        'evacuation' => "Exercice avec toute l'équipe, chronométré, suivi d'un compte rendu et des points d'amélioration.",
+        'audit' => 'Choisir les processus audités, former deux auditeurs internes et fixer la date avec la direction.',
+        'reclamations' => 'Classer les réclamations par cause et décider des actions correctives pour les causes récurrentes.',
+        'non-conformites' => "Écrire la procédure : enregistrement du défaut, analyse des causes, correction et suivi jusqu'à la clôture.",
+        'vestiaires' => 'Afficher le protocole et la fréquence de nettoyage dans les vestiaires et les sanitaires.',
+        'sst' => 'Inscrire deux volontaires à la formation de sauveteur secouriste du travail, une personne par équipe.',
+        'postures' => "Demi-journée de formation pour l'atelier et le magasin, avec un kinésithérapeute.",
+        'tri-metaux' => "Mettre en place un bac dédié aux chutes de métal et l'ajouter au contrat d'enlèvement.",
+        'bordereaux' => 'Retrouver et classer les bordereaux de suivi des déchets dangereux de l\'année, puis les déposer comme justificatifs.',
+        'compteurs' => "Relever chaque début de mois les compteurs d'électricité et d'eau pour suivre les consommations.",
+    ];
+
     /**
      * file name => title, pillar, uploaded by, added day, valid until day
      * (null: no end), question it proves, action it belongs to, text.

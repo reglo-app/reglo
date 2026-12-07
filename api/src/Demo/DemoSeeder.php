@@ -154,7 +154,7 @@ final class DemoSeeder
     {
         $actions = [];
         foreach (DemoData::ACTIONS as $key => [$title, $pillar, $type, $dueDay, $assignee, $status]) {
-            $action = new Action($organization, $title, '', $pillar, $type, $this->day($dueDay), $users[$assignee], $users[DemoData::MAIN_USER]);
+            $action = new Action($organization, $title, DemoData::ACTION_DESCRIPTIONS[$key], $pillar, $type, $this->day($dueDay), $users[$assignee], $users[DemoData::MAIN_USER]);
             // Step by step, like on the board: the history keeps every move.
             foreach (ActionStatus::cases() as $step) {
                 if ($step === $action->getStatus() || array_search($step, ActionStatus::cases(), true) > array_search($status, ActionStatus::cases(), true)) {
