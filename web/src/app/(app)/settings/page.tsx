@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
     Building2,
     Download,
@@ -244,6 +245,17 @@ async function SettingsContent() {
                                     <DeleteAccountButton email={user.email} />
                                 </div>
                             )}
+                        </SettingsSection>
+                        <SettingsSection
+                            title="Vos droits"
+                            description="Ce que Réglo fait de vos données, et comment exercer vos autres droits."
+                        >
+                            <Link
+                                href="/confidentialite"
+                                className="font-medium text-brand-teal underline underline-offset-2"
+                            >
+                                Lire la politique de confidentialité
+                            </Link>
                         </SettingsSection>
                     </TabsContent>
                 </Tabs>

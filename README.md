@@ -121,6 +121,9 @@ Every user, readers included, has a "Mes données" tab in "Mon profil" (US-04):
 
 These two processings belong in the processing register (CYB-05).
 
+### Legal pages
+`/mentions-legales`, `/confidentialite` and `/charte-utilisation` are public, signed in or not (`LEGAL_PATHS` in `web/src/lib/legal.ts`). They are linked from the footer of the signed-out pages, the user menu ("Informations légales") and the "Mes données" tab. The texts are provisional: the privacy policy and the charter come from the drafts of the data team (`data-service/docs/10` and `11`), limited to what the application really does. What the team still has to give (hosting provider, e-mail provider, retention periods) is shown on the page as "À compléter". Change `LEGAL_VERSION_DATE` with the texts.
+
 ### Mock data
 Features whose API endpoints do not exist yet still use the data of `web/src/lib/api/mocks.ts`. `API_MOCKS` (see `.env.example`) lists them; by default `dashboard`, while the signed-in user (`me`) comes from the API. The dashboard only keeps the mock base of its summary: its score, actions, documents to renew and regulatory watch are real. The QHSE pillar pages (`/domains/{key}`) are built from the real diagnostic, action plan, documents to renew and regulatory watch. It is read by the server at runtime. The Playwright tests start their own server with `API_MOCKS=all` on port 3100.
 
