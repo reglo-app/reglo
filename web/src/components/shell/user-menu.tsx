@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 import Link from "next/link";
-import { ChevronDown, LogOut, UserRound } from "lucide-react";
+import { ChevronDown, LogOut, Scale, UserRound } from "lucide-react";
 
 import {
     DropdownMenu,
@@ -71,6 +71,12 @@ export function UserMenu({
                     <Link href="/settings">
                         <UserRound aria-hidden="true" />
                         Mon profil
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link href="/mentions-legales">
+                        <Scale aria-hidden="true" />
+                        Informations légales
                     </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem

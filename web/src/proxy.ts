@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { LEGAL_PATHS } from "@/lib/legal";
+
 // Same value as SESSION_COOKIE in lib/auth/session.ts (that module uses
 // next/headers, which the proxy cannot import).
 const SESSION_COOKIE = "reglo_session";
@@ -9,14 +11,15 @@ const PUBLIC_PATHS = ["/login", "/forgot-password"];
 
 /**
  * Pages reachable whether signed in or not: links of e-mails (activation,
- * new address, invitation, new password) must work even if someone else is signed in on
- * this browser.
+ * new address, invitation, new password) must work even if someone else is
+ * signed in on this browser. The legal pages are readable by anyone.
  */
 const ALWAYS_PUBLIC_PATHS = [
     "/activation",
     "/email-confirmation",
     "/invitation",
     "/reset-password",
+    ...LEGAL_PATHS,
 ];
 
 /**
