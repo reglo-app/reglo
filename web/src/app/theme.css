@@ -145,12 +145,14 @@
 }
 
 /* Brand gradient (teal to green, left to right): primary button and
-   teal/green highlight cards. Text on it: white, large or bold. */
+   teal/green highlight cards. Text on it: white. It ends on green-600, not
+   brand-green: white on brand-green is 3.4:1, under the 4.5:1 of WCAG AA
+   for the normal text of the buttons; on green-600 it is 4.7:1. */
 @utility bg-brand-gradient {
     background-image: linear-gradient(
         to right,
         var(--color-teal-700),
-        var(--color-brand-green)
+        var(--color-green-600)
     );
     /* Start under the border too, or a transparent border shows the
        gradient repeated (a dark line on the right edge). */
