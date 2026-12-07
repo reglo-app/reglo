@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 // Pages use mock data here (see playwright.config.ts): the answer of the web
 // server to the upload is simulated; the checks of the file are covered by
@@ -9,18 +9,37 @@ const PDF = {
     buffer: Buffer.from("%PDF-1.4\n"),
 };
 
+/**
+ * The page streams: a file chosen before the uploader is hydrated is
+ * ignored. Choose it again until the uploader reacts.
+ */
+async function untilTheUploaderReacts(
+    page: Page,
+    act: () => Promise<void>,
+    reaction: Locator,
+) {
+    await expect(async () => {
+        await act();
+        await expect(reaction).toBeVisible({ timeout: 1_000 });
+    }).toPass({ timeout: 15_000 });
+}
+
 test("deposits a document", async ({ page }) => {
     await page.route("**/document-files", (route) =>
         route.fulfill({ status: 201, json: { id: "9" } }),
     );
     await page.goto("/documents");
 
-    await page.getByLabel("Domaine (facultatif)").selectOption("safety");
-    await page.getByLabel("Fichier à déposer").setInputFiles(PDF);
-
-    await expect(
+    await untilTheUploaderReacts(
+        page,
+        async () => {
+            await page
+                .getByLabel("Domaine (facultatif)")
+                .selectOption("safety");
+            await page.getByLabel("Fichier à déposer").setInputFiles(PDF);
+        },
         page.getByText("« duerp-2026.pdf » est déposé."),
-    ).toBeVisible();
+    );
     await expect(
         page.getByRole("alert").filter({ hasText: "format" }),
     ).toHaveCount(0);
@@ -45,13 +64,17 @@ test("refuses a format, and shows why the server refused a file", async ({
     page.on("request", (request) => {
         if (request.url().endsWith("/document-files")) sent = true;
     });
-    await page.getByLabel("Fichier à déposer").setInputFiles({
-        name: "notes.docx",
-        mimeType: "application/msword",
-        buffer: Buffer.from("x"),
-    });
     const refusal = page.getByRole("alert").filter({ hasText: "format" });
-    await expect(refusal).toBeVisible();
+    await untilTheUploaderReacts(
+        page,
+        () =>
+            page.getByLabel("Fichier à déposer").setInputFiles({
+                name: "notes.docx",
+                mimeType: "application/msword",
+                buffer: Buffer.from("x"),
+            }),
+        refusal,
+    );
     expect(sent).toBe(false);
 
     // Refused by its content: a false PDF.
@@ -165,6 +188,22 @@ test("goes from a document to the action it proves, and back", async ({
     ).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
+});
+
+test("shows and filters the documents to renew", async ({ page }) => {
+    await page.goto("/documents");
+    await expect(page.getByText(/^Expiré le /).first()).toBeVisible();
+
+    // Exact: the "Date de validité de …" buttons have "Validité" in their name.
+    await page.getByLabel("Validité", { exact: true }).selectOption("to_renew");
+    await expect(page).toHaveURL(/validity=to_renew/);
+    // The mock documents with a past or close expiry only.
+    await expect(
+        page.getByRole("list", { name: "Justificatifs" }).getByRole("listitem"),
+    ).not.toHaveCount(4);
+    await expect(
+        page.getByLabel("Valable jusqu'au (facultatif)"),
+    ).toBeVisible();
 });
 
 test("offers the dossier for an auditor, for one pillar", async ({ page }) => {

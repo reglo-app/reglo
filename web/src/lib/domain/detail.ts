@@ -2,6 +2,7 @@ import { toSummary } from "@/lib/action-plan/overview";
 import type {
     Action,
     DiagnosticResult,
+    EvidenceDocument,
     DomainDetail,
     Questionnaire,
     ThemeScore,
@@ -24,6 +25,8 @@ function rounded(score: number | null | undefined): number | null {
  *
  * @param actions actions of the pillar, soonest due first (API order)
  * @param today "YYYY-MM-DD" in France
+ * @param documentsToRenew documents of the pillar to renew, soonest expiry
+ *        first (API order)
  */
 export function buildDomainDetail(
     domain: DomainKey,
@@ -31,6 +34,7 @@ export function buildDomainDetail(
     questionnaire: Questionnaire,
     actions: Action[],
     today: string,
+    documentsToRenew: EvidenceDocument[] = [],
 ): DomainDetail {
     const score = rounded(result?.score.pillars[domain]);
     const pillar = questionnaire.pillars.find((p) => p.id === domain);
@@ -64,6 +68,16 @@ export function buildDomainDetail(
             )
             .slice(0, DOMAIN_ACTIONS_LIMIT)
             .map(toSummary),
-        expiringDocuments: [],
+        expiringDocuments: documentsToRenew.flatMap((document) =>
+            document.validUntil === null
+                ? []
+                : [
+                      {
+                          id: document.id,
+                          title: document.name,
+                          dueDate: document.validUntil,
+                      },
+                  ],
+        ),
     };
 }

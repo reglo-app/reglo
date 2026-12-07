@@ -16,6 +16,7 @@ import { formatDate } from "@/lib/format";
 
 import { AccessHistoryButton } from "./access-history";
 import { DeleteDocumentButton } from "./delete-document-button";
+import { ValidityBadge, ValidityButton } from "./document-validity";
 import { DocumentViewer } from "./document-viewer";
 
 /**
@@ -25,9 +26,12 @@ import { DocumentViewer } from "./document-viewer";
 export function DocumentList({
     documents,
     user,
+    today,
 }: {
     documents: EvidenceDocument[];
     user: CurrentUser;
+    /** "YYYY-MM-DD" in France: the validity of each document (US-18). */
+    today?: string;
 }) {
     if (documents.length === 0) {
         return (
@@ -56,7 +60,7 @@ export function DocumentList({
                 {documents.map((document) => (
                     <li
                         key={document.id}
-                        className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:px-6"
+                        className="flex flex-col gap-3 px-4 py-3.5 sm:px-6 xl:flex-row xl:items-center"
                     >
                         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                             <DocumentViewer document={document} />
@@ -66,6 +70,12 @@ export function DocumentList({
                                 </Badge>
                                 {document.domain && (
                                     <DomainBadge domain={document.domain} />
+                                )}
+                                {today && (
+                                    <ValidityBadge
+                                        validUntil={document.validUntil}
+                                        today={today}
+                                    />
                                 )}
                                 <span>{formatFileSize(document.size)}</span>
                                 <span>{formatDate(document.createdAt)}</span>
@@ -92,6 +102,13 @@ export function DocumentList({
                                 <AccessHistoryButton
                                     documentId={document.id}
                                     name={document.name}
+                                />
+                            )}
+                            {canDeleteDocument(document, user) && (
+                                <ValidityButton
+                                    documentId={document.id}
+                                    name={document.name}
+                                    validUntil={document.validUntil}
                                 />
                             )}
                             {canDeleteDocument(document, user) && (

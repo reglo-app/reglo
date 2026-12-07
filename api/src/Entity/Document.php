@@ -7,6 +7,7 @@ use App\Tenant\OrganizationOwnedInterface;
 use App\Tenant\OrganizationOwnedTrait;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -22,6 +23,9 @@ class Document implements OrganizationOwnedInterface
     use OrganizationOwnedTrait;
 
     public const ORIGINAL_NAME_MAX_LENGTH = 255;
+
+    /** A document expiring within this many days is to renew (US-18). */
+    public const RENEWAL_DAYS = 60;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -53,6 +57,13 @@ class Document implements OrganizationOwnedInterface
 
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
+
+    /**
+     * Last day the document is valid (inspection report, certificate,
+     * contract…), US-18. Null: it does not expire.
+     */
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $validUntil = null;
 
     /**
      * Actions this document proves (US-12). Owned by Action.
@@ -145,5 +156,15 @@ class Document implements OrganizationOwnedInterface
     public function getQuestionLinks(): Collection
     {
         return $this->questionLinks;
+    }
+
+    public function getValidUntil(): ?\DateTimeImmutable
+    {
+        return $this->validUntil;
+    }
+
+    public function setValidUntil(?\DateTimeImmutable $validUntil): void
+    {
+        $this->validUntil = $validUntil;
     }
 }

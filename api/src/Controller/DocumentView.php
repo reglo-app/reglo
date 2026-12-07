@@ -27,6 +27,8 @@ final class DocumentView
             'domain' => $document->getPillar()?->value,
             'uploadedBy' => self::person($document->getUploadedBy()),
             'createdAt' => $document->getCreatedAt()->format(\DATE_ATOM),
+            // Last valid day, "YYYY-MM-DD" (US-18)
+            'validUntil' => $document->getValidUntil()?->format('Y-m-d'),
             // What the document proves (US-12)
             'actions' => array_map(static fn (Action $action): array => [
                 'id' => (string) $action->getId(),

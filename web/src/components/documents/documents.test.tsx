@@ -56,6 +56,11 @@ describe("DocumentUploader", () => {
             screen.getByLabelText("Domaine (facultatif)"),
             "safety",
         );
+        // The last valid day goes with the file (US-18).
+        fireEvent.change(
+            screen.getByLabelText("Valable jusqu'au (facultatif)"),
+            { target: { value: "2027-03-31" } },
+        );
         const file = pdf();
         await userEvent.upload(
             screen.getByLabelText("Fichier à déposer"),
@@ -66,6 +71,7 @@ describe("DocumentUploader", () => {
             file,
             "safety",
             expect.any(Function),
+            "2027-03-31",
         );
         await waitFor(() =>
             expect(toastSuccess).toHaveBeenCalledWith(
@@ -167,7 +173,7 @@ describe("DocumentUploader", () => {
             dataTransfer: { files: [file] },
         });
 
-        expect(upload).toHaveBeenCalledWith(file, "", expect.any(Function));
+        expect(upload).toHaveBeenCalledWith(file, "", expect.any(Function), "");
         expect(
             await screen.findByText("Choisir un fichier"),
         ).toBeInTheDocument();

@@ -138,6 +138,7 @@ describe("http api", () => {
                 return Response.json(mockQuestionnaire);
             }
             if (url.includes("/api/actions")) return Response.json([]);
+            if (url.includes("/api/documents")) return Response.json([]);
             return Response.json(null);
         });
         vi.stubGlobal("fetch", fetchMock);
@@ -147,6 +148,7 @@ describe("http api", () => {
         expect(fetchMock.mock.calls.map(([url]) => url).sort()).toEqual([
             "http://api:8000/api/actions?domain=safety",
             "http://api:8000/api/diagnostics/latest/result",
+            "http://api:8000/api/documents?domain=safety&validity=to_renew&sort=validity",
             "http://api:8000/api/questionnaire",
         ]);
         // No diagnostic yet: no score, nothing fictitious.

@@ -5,7 +5,11 @@ import { describe, expect, it, vi } from "vitest";
 import { mockRegulatoryTexts } from "@/lib/api/mocks";
 
 import { NewsFilter } from "./news-filter";
-import { NEWS_UNAVAILABLE, RegulatoryNewsCard } from "./regulatory-news";
+import {
+    NEWS_UNAVAILABLE,
+    RegulatoryNewsCard,
+    RegulatoryTextList,
+} from "./regulatory-news";
 
 const { routerReplace } = vi.hoisted(() => ({ routerReplace: vi.fn() }));
 vi.mock("next/navigation", () => ({
@@ -43,6 +47,33 @@ describe("RegulatoryNewsCard", () => {
 
         rerender(<RegulatoryNewsCard texts={null} seeAllHref="/news" />);
         expect(screen.getByText(NEWS_UNAVAILABLE)).toBeInTheDocument();
+    });
+});
+
+describe("creating an action from a text", () => {
+    it("is offered to members, with the text in its accessible name", () => {
+        render(
+            <RegulatoryTextList
+                texts={mockRegulatoryTexts}
+                canCreateAction
+                domain="environment"
+            />,
+        );
+
+        const link = screen.getByRole("link", {
+            name: "Créer une action à partir de : Arrêté (exemple fictif) relatif au tri des déchets des entreprises",
+        });
+        expect(link.getAttribute("href")).toMatch(
+            /^\/actions\/nouvelle\?.*domaine=environment/,
+        );
+    });
+
+    it("is not offered to readers", () => {
+        render(<RegulatoryTextList texts={mockRegulatoryTexts} />);
+
+        expect(
+            screen.queryByRole("link", { name: /Créer une action/ }),
+        ).toBeNull();
     });
 });
 

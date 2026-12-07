@@ -72,7 +72,8 @@ export type DashboardAlert = {
     id: string;
     kind: AlertKind;
     title: string;
-    domain: DomainKey;
+    /** null for a document filed under no pillar. */
+    domain: DomainKey | null;
     /** ISO 8601 date: deadline or expiry date. */
     dueDate: string;
 };
@@ -179,6 +180,8 @@ export type EvidenceDocument = {
     uploadedBy: ActionPerson | null;
     /** ISO 8601 date. */
     createdAt: string;
+    /** Last valid day, "YYYY-MM-DD"; null when it does not expire (US-18). */
+    validUntil: string | null;
     /** Actions it proves (US-12). */
     actions: DocumentLink[];
     /** Questions of the diagnostic it proves, for the organization. */

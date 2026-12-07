@@ -862,6 +862,7 @@ export const mockDocuments: EvidenceDocument[] = [
         domain: "safety",
         uploadedBy: person(camille),
         createdAt: "2026-10-12T09:30:00.000Z",
+        validUntil: null,
         actions: [{ id: "1", title: "Mettre à jour le DUERP" }],
         questions: [
             {
@@ -879,6 +880,7 @@ export const mockDocuments: EvidenceDocument[] = [
         domain: null,
         uploadedBy: person(hugo),
         createdAt: "2026-10-05T14:10:00.000Z",
+        validUntil: "2026-12-20",
         actions: [],
         questions: [],
     },
@@ -890,6 +892,7 @@ export const mockDocuments: EvidenceDocument[] = [
         domain: "environment",
         uploadedBy: null,
         createdAt: "2026-09-20T08:00:00.000Z",
+        validUntil: "2027-09-20",
         actions: [{ id: "4", title: "Mettre en place le tri des biodéchets" }],
         questions: [],
     },
@@ -901,6 +904,7 @@ export const mockDocuments: EvidenceDocument[] = [
         domain: "safety",
         uploadedBy: person(hugo),
         createdAt: "2026-09-15T10:00:00.000Z",
+        validUntil: "2026-11-15",
         actions: [{ id: "2", title: "Vérifier les extincteurs de l'atelier" }],
         questions: [],
     },
