@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
     useActionState,
     useEffect,
@@ -36,11 +37,17 @@ export type LoginFormProps = {
     activated?: boolean;
     /** Opened right after the account was deleted (US-04): notice. */
     deleted?: boolean;
+    /** Opened right after a new password was chosen (US-02): notice. */
+    reset?: boolean;
 };
 
 /** Shown after the activation page redirects here (`?activated=1`). */
 export const ACTIVATED_NOTICE =
     "Votre compte est activé. Connectez-vous avec votre nouveau mot de passe.";
+
+/** Shown after a new password was chosen (`?reset=1`). */
+export const RESET_NOTICE =
+    "Votre mot de passe est modifié. Connectez-vous avec le nouveau.";
 
 /** Shown after the deletion of the account (`?compte=supprime`). */
 export const DELETED_NOTICE =
@@ -84,6 +91,7 @@ export function LoginForm({
     action = login,
     activated = false,
     deleted = false,
+    reset = false,
 }: LoginFormProps) {
     const [state, formAction, isPending] = useActionState<LoginState, FormData>(
         action,
@@ -105,18 +113,20 @@ export function LoginForm({
     const showError =
         Boolean(state.error) &&
         (invalidFields.length === 0 || invalidFields.some(isInvalid));
-    // Right after an activation, the new account's e-mail, never the one
-    // remembered for another account. After a deletion, nothing.
+    // Right after an activation or a new password, the e-mail of that
+    // account, never the one remembered for another. After a deletion,
+    // nothing.
     const prefilledEmail = useSyncExternalStore(
         noSubscription,
-        activated
+        activated || reset
             ? readActivatedEmail
             : deleted
               ? readNothing
               : readRememberedEmail,
         () => null,
     );
-    const isRemembered = !activated && !deleted && prefilledEmail !== null;
+    const isRemembered =
+        !activated && !deleted && !reset && prefilledEmail !== null;
 
     // The deleted account must not stay suggested on this device (US-04).
     useEffect(() => {
@@ -161,6 +171,12 @@ export function LoginForm({
                 <Alert variant="success">
                     <CircleCheck aria-hidden="true" />
                     <AlertDescription>{ACTIVATED_NOTICE}</AlertDescription>
+                </Alert>
+            )}
+            {reset && !state.error && (
+                <Alert variant="success">
+                    <CircleCheck aria-hidden="true" />
+                    <AlertDescription>{RESET_NOTICE}</AlertDescription>
                 </Alert>
             )}
             {deleted && !state.error && (
@@ -238,14 +254,12 @@ export function LoginForm({
                     />
                     Se souvenir de moi
                 </label>
-                {/* TODO: password reset page (not in scope of US-02 yet). */}
-                <a
-                    href="#"
-                    onClick={(event) => event.preventDefault()}
+                <Link
+                    href="/forgot-password"
                     className="link-underline font-medium text-green-700"
                 >
                     Mot de passe oublié ?
-                </a>
+                </Link>
             </div>
 
             <Button
@@ -267,13 +281,21 @@ export function LoginForm({
 
 /**
  * Reads ?next= set by the proxy when a private page was requested,
- * ?activated=1 set by the activation page and ?compte=supprime set after
- * the deletion of the account.
+ * ?activated=1 set by the activation page, ?reset=1 set after a new
+ * password and ?compte=supprime set after the deletion of the account.
  */
 export function LoginFormWithRedirect() {
     const searchParams = useSearchParams();
     const next = searchParams.get("next") ?? undefined;
     const activated = searchParams.get("activated") === "1";
     const deleted = searchParams.get("compte") === "supprime";
-    return <LoginForm next={next} activated={activated} deleted={deleted} />;
+    const reset = searchParams.get("reset") === "1";
+    return (
+        <LoginForm
+            next={next}
+            activated={activated}
+            deleted={deleted}
+            reset={reset}
+        />
+    );
 }
