@@ -137,6 +137,17 @@ Features whose API endpoints do not exist yet still use the data of `web/src/lib
 
 `make test-api` creates and migrates the test database (`reglo_test`) before running PHPUnit.
 
+### Demo data
+`app:demo:seed` creates the fictive organization "Atelier Démo" (content in `api/src/Demo/DemoData.php`, same team as the web mocks): 8 accounts (2 administrators, 5 members, 1 reader), a first diagnostic 3 months ago and a better one last week (scores computed by the data service, so it must be up), 12 actions with their history (some late, one due soon), 9 documents with real files (one expired, two to renew) and trainings followed. Dates are relative to the day it runs. No e-mail is sent.
+
+```
+docker compose exec api php bin/console app:demo:seed            # password generated, shown once
+docker compose exec api php bin/console app:demo:seed --reset    # delete the demo and create it again
+docker compose exec api php bin/console app:demo:seed --ask-password
+```
+
+Every demo account has the same password. The command only touches "Atelier Démo", and refuses to run on the production site (`APP_WEB_URL` on `app.reglo.site`) without `--production`. Run it again with `--reset` before a demo, so the dates are current.
+
 ## QHSE diagnostic
 
 The questionnaire of the diagnostic (US-05) is `api/config/questionnaire/qhse-v1.json`, in the format of the data service (`data-service/service/reglo_data/questionnaire_example.json`, checked by its `validate_questionnaire()`). The current one is **provisional**: replace the file with the one of DATA-01, no code change needed. Its `version` is stored on each diagnostic.
