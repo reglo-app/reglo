@@ -109,7 +109,7 @@ export function ResultView({
                             />
                         )}
                         {score.maturity && (
-                            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">
+                            <span className="rounded-full bg-teal-900/30 px-3 py-1 text-sm font-semibold">
                                 {score.maturity}
                             </span>
                         )}
