@@ -85,12 +85,10 @@ describe("getBreadcrumb", () => {
         ]);
     });
 
-    it("names an article page instead of showing its id", () => {
-        expect(getBreadcrumb("/news/news-1").map((c) => c.label)).toEqual([
-            "Tableau de bord",
-            "Veille réglementaire",
-            "Article",
-        ]);
+    it("names a training page instead of showing its id", () => {
+        expect(
+            getBreadcrumb("/trainings/initiation-duerp").map((c) => c.label),
+        ).toEqual(["Formations", "Formation"]);
     });
 
     it("adds a detail crumb for a sub-page", () => {
@@ -99,6 +97,21 @@ describe("getBreadcrumb", () => {
             "/actions",
             "/actions/42",
         ]);
+    });
+
+    it("names the pages of the action plan", () => {
+        expect(getBreadcrumb("/actions/42").map((c) => c.label)).toEqual([
+            "Tableau de bord",
+            "Plan d'actions",
+            "Action",
+        ]);
+        expect(getBreadcrumb("/actions/nouvelle").at(-1)?.label).toBe(
+            "Nouvelle action",
+        );
+        // The change page stays under its action.
+        expect(getBreadcrumb("/actions/42/modifier").at(-1)?.href).toBe(
+            "/actions/42",
+        );
     });
 
     it("falls back to the home crumb for an unknown path", () => {

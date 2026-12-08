@@ -1,11 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { LEGAL_PATHS } from "@/lib/legal";
+
 // Same value as SESSION_COOKIE in lib/auth/session.ts (that module uses
 // next/headers, which the proxy cannot import).
 const SESSION_COOKIE = "reglo_session";
 
 /** Pages reachable without being signed in. */
-const PUBLIC_PATHS = ["/login"];
+const PUBLIC_PATHS = ["/login", "/forgot-password"];
+
+/**
+ * Pages reachable whether signed in or not: links of e-mails (activation,
+ * new address, invitation, new password) must work even if someone else is
+ * signed in on this browser. The legal pages are readable by anyone.
+ */
+const ALWAYS_PUBLIC_PATHS = [
+    "/activation",
+    "/email-confirmation",
+    "/invitation",
+    "/reset-password",
+    ...LEGAL_PATHS,
+];
 
 /**
  * Optimistic check on the cookie only: the API still checks the token on
@@ -13,6 +28,16 @@ const PUBLIC_PATHS = ["/login"];
  */
 export function proxy(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
+
+    // Deletes a refused session (app/session-expired/route.ts): it must run
+    // whether the cookie is there or not.
+    if (
+        pathname === "/session-expired" ||
+        ALWAYS_PUBLIC_PATHS.includes(pathname)
+    ) {
+        return NextResponse.next();
+    }
+
     const isSignedIn = request.cookies.has(SESSION_COOKIE);
     const isPublic = PUBLIC_PATHS.includes(pathname);
 
@@ -33,6 +58,10 @@ export function proxy(request: NextRequest) {
 
 export const config = {
     // Skip the API (served by Symfony behind Caddy), Next.js assets and
-    // files from public/ (anything with an extension).
-    matcher: ["/((?!api|bundles|_next/static|_next/image|.*\\.[\\w]+$).*)"],
+    // files from public/ (anything with an extension). Also document-files:
+    // through the proxy, the body of an upload would be held in memory and
+    // cut at 10 MB; these routes check the session themselves.
+    matcher: [
+        "/((?!api|bundles|document-files|_next/static|_next/image|.*\\.[\\w]+$).*)",
+    ],
 };

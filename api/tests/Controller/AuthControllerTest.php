@@ -3,11 +3,13 @@
 namespace App\Tests\Controller;
 
 use App\Entity\AccessToken;
+use App\Entity\Organization;
 use App\Entity\User;
 use App\Security\AccessTokenManager;
 use App\Security\LoginFailureHandler;
 use App\Tests\DatabaseResetTrait;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -37,9 +39,21 @@ final class AuthControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         $data = $this->responseData();
-        self::assertSame(['token'], array_keys($data));
+        self::assertSame(['token', 'platformAdmin'], array_keys($data));
         self::assertIsString($data['token']);
         self::assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $data['token']);
+        self::assertFalse($data['platformAdmin']);
+    }
+
+    public function testLoginTellsTheWebAppWhenTheAccountIsFromTheTeam(): void
+    {
+        $this->createUser()->setRoles([User::ROLE_PLATFORM_ADMIN]);
+        $this->entityManager->flush();
+
+        $this->login(self::EMAIL, self::PASSWORD);
+
+        self::assertResponseIsSuccessful();
+        self::assertTrue($this->responseData()['platformAdmin']);
     }
 
     public function testTokenIsStoredHashed(): void
@@ -86,6 +100,20 @@ final class AuthControllerTest extends WebTestCase
         self::assertSame($wrongPasswordBody, $this->client->getResponse()->getContent());
     }
 
+    public function testLoginOfANotActivatedUserReturnsTheSameError(): void
+    {
+        $user = new User(self::EMAIL);
+        $hasher = static::getContainer()->get(UserPasswordHasherInterface::class);
+        $user->setPassword($hasher->hashPassword($user, self::PASSWORD));
+        $this->entityManager->persist($user);
+        $this->entityManager->flush();
+
+        $this->login(self::EMAIL, self::PASSWORD);
+
+        self::assertResponseStatusCodeSame(401);
+        self::assertSame(['error' => LoginFailureHandler::MESSAGE], $this->responseData());
+    }
+
     public function testLoginWithMissingPasswordIsRejected(): void
     {
         $this->client->jsonRequest('POST', '/api/auth/login', ['email' => self::EMAIL]);
@@ -110,14 +138,68 @@ final class AuthControllerTest extends WebTestCase
 
     public function testMeReturnsTheCurrentUserWithAValidToken(): void
     {
-        $this->createUser();
+        $user = $this->createUser();
         $this->login(self::EMAIL, self::PASSWORD);
         $token = (string) $this->responseData()['token'];
 
         $this->client->request('GET', '/api/auth/me', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$token]);
 
         self::assertResponseIsSuccessful();
-        self::assertSame(['email' => self::EMAIL, 'roles' => ['ROLE_USER']], $this->responseData());
+        self::assertSame([
+            'id' => (string) $user->getId(),
+            'email' => self::EMAIL,
+            'firstName' => null,
+            'lastName' => null,
+            'jobTitle' => null,
+            'avatarVersion' => null,
+            // No organization: nothing to change, as a reader
+            'role' => 'reader',
+            'platformAdmin' => false,
+            'organization' => null,
+        ], $this->responseData());
+    }
+
+    public function testMeReturnsTheNamesAndTheOrganization(): void
+    {
+        $organization = new Organization('Acme');
+        $user = $this->createUser();
+        $user->setName('Jeanne', 'Martin')->setOrganization($organization);
+        $this->entityManager->persist($organization);
+        $this->entityManager->flush();
+
+        $this->client->request('GET', '/api/auth/me', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$this->loginToken()]);
+
+        $data = $this->responseData();
+        self::assertSame('Jeanne', $data['firstName']);
+        self::assertSame('Martin', $data['lastName']);
+        self::assertSame(['id' => (string) $organization->getId(), 'name' => 'Acme'], $data['organization']);
+    }
+
+    /**
+     * @return iterable<string, array{list<string>, string}>
+     */
+    public static function roleKeys(): iterable
+    {
+        yield 'administrator' => [['ROLE_ADMIN'], 'admin'];
+        yield 'reader' => [['ROLE_READER'], 'reader'];
+        yield 'no role: member' => [[], 'member'];
+    }
+
+    /**
+     * @param list<string> $roles
+     */
+    #[DataProvider('roleKeys')]
+    public function testMeReturnsTheRoleKeyOfTheWebApp(array $roles, string $expected): void
+    {
+        $organization = new Organization('Acme');
+        $this->entityManager->persist($organization);
+        $user = $this->createUser();
+        $user->setRoles($roles)->setOrganization($organization);
+        $this->entityManager->flush();
+
+        $this->client->request('GET', '/api/auth/me', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$this->loginToken()]);
+
+        self::assertSame($expected, $this->responseData()['role']);
     }
 
     public function testMeWithoutTokenIsUnauthorized(): void
@@ -219,7 +301,7 @@ final class AuthControllerTest extends WebTestCase
     {
         $user = new User(self::EMAIL);
         $hasher = static::getContainer()->get(UserPasswordHasherInterface::class);
-        $user->setPassword($hasher->hashPassword($user, self::PASSWORD));
+        $user->activate($hasher->hashPassword($user, self::PASSWORD));
 
         $this->entityManager->persist($user);
         $this->entityManager->flush();

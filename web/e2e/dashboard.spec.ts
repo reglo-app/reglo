@@ -44,6 +44,7 @@ test("home page shows the four blocks", async ({ page }) => {
     await page.goto("/dashboard");
     for (const title of [
         "Score QHSE",
+        "Suivi des actions",
         "Alertes",
         "Prochaines actions",
         "Veille réglementaire",
@@ -58,6 +59,22 @@ test("home page shows the four blocks", async ({ page }) => {
         .getByRole("link", { name: /^Environnement \d+ sur 100/ })
         .click();
     await expect(page).toHaveURL(/\/domains\/environment$/);
+});
+
+test("home page counts the late actions and opens them", async ({ page }) => {
+    await page.goto("/dashboard");
+    await page
+        .getByRole("main")
+        .getByRole("link", { name: "1 En retard" })
+        .click();
+
+    await expect(page).toHaveURL(/\/actions\?due=overdue$/);
+    await expect(page.getByLabel("Échéance", { exact: true })).toHaveValue(
+        "overdue",
+    );
+    await expect(
+        page.getByRole("link", { name: /Mettre à jour le DUERP/ }),
+    ).toBeVisible();
 });
 
 test("Diagnostic appears in the sidebar only in its branch", async ({
@@ -79,21 +96,17 @@ test("Diagnostic appears in the sidebar only in its branch", async ({
     ).toHaveAttribute("aria-current", "page");
 });
 
-test("opens a news article from the dashboard", async ({ page }) => {
+test("goes from the dashboard to the regulatory watch", async ({ page }) => {
     await page.goto("/dashboard");
-    await page
-        .getByRole("link", { name: /Tri à la source des biodéchets/ })
-        .click();
-    await expect(page).toHaveURL(/\/news\/news-2$/);
+    const block = page
+        .getByRole("heading", { level: 2, name: "Veille réglementaire" })
+        .locator("xpath=ancestor::*[@data-slot='card'][1]");
+    // The texts open on their official source, in a new tab.
     await expect(
-        page.getByRole("heading", {
-            level: 1,
-            name: /Tri à la source des biodéchets/,
-        }),
-    ).toBeVisible();
-    await expect(
-        page.getByRole("navigation", { name: "Fil d'Ariane" }),
-    ).toContainText("Article");
+        block.getByRole("link", { name: /exemple fictif.*nouvel onglet/ }),
+    ).toHaveCount(3);
+    await block.getByRole("link", { name: /Tout voir/ }).click();
+    await expect(page).toHaveURL(/\/news$/);
 });
 
 test("a pillar page shows its five blocks", async ({ page }) => {
@@ -112,4 +125,12 @@ test("a pillar page shows its five blocks", async ({ page }) => {
         ).toBeVisible();
     }
     await expect(page.getByText("Score par thème")).toBeVisible();
+    // Nothing fictitious: every block has its data.
+    await expect(page.getByText("Bientôt disponible")).toHaveCount(0);
+    await expect(
+        // The text itself, not its "Créer une action à partir de : …" link.
+        page.getByRole("link", {
+            name: /^Décret \(exemple fictif\) relatif à la prévention des risques/,
+        }),
+    ).toBeVisible();
 });

@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Security\AccessTokenManager;
+use App\Security\BearerToken;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -32,10 +33,10 @@ final class AuthController
     public function logout(Request $request, AccessTokenManager $tokenManager): Response
     {
         // The firewall already authenticated the request with this header
-        $authorization = (string) $request->headers->get('Authorization');
+        $token = BearerToken::fromRequest($request);
 
-        if (1 === preg_match('/^Bearer\s+(\S+)$/i', $authorization, $matches)) {
-            $tokenManager->revoke($matches[1]);
+        if (null !== $token) {
+            $tokenManager->revoke($token);
         }
 
         return new Response(status: Response::HTTP_NO_CONTENT);
@@ -44,9 +45,6 @@ final class AuthController
     #[Route('/me', name: 'me', methods: ['GET'])]
     public function me(#[CurrentUser] User $user): JsonResponse
     {
-        return new JsonResponse([
-            'email' => $user->getEmail(),
-            'roles' => $user->getRoles(),
-        ]);
+        return new JsonResponse(CurrentUserView::of($user));
     }
 }

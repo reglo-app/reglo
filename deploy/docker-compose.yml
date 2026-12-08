@@ -24,6 +24,18 @@ services:
       APP_ENV: prod
       APP_SECRET: ${APP_SECRET}
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?serverVersion=16&charset=utf8
+      MAILER_DSN: ${MAILER_DSN}
+      MAILER_FROM: ${MAILER_FROM}
+      APP_WEB_URL: ${APP_WEB_URL}
+      # Score of the diagnostic (US-06): the data service of this environment
+      DATA_SERVICE_URL: http://data:8000
+      DATA_SERVICE_TOKEN: ${DATA_SERVICE_TOKEN:?Set DATA_SERVICE_TOKEN in .env}
+      DOCUMENTS_DIR: /app/var/documents
+    volumes:
+      # Uploaded files (profile photos...): kept across deployments
+      - uploads:/app/var/uploads
+      # Evidence documents (US-11): to include in the backups (TECH-04)
+      - documents:/app/var/documents
     depends_on:
       db:
         condition: service_healthy
@@ -37,14 +49,35 @@ services:
       - internal
       - proxy
 
+  # Service data (score of the diagnostic). Internal network only: never
+  # reachable from the proxy nor from outside.
+  data:
+    image: ghcr.io/${GHCR_OWNER}/reglo-data:${IMAGE_TAG}
+    restart: unless-stopped
+    environment:
+      SERVICE_TOKEN: ${DATA_SERVICE_TOKEN:?Set DATA_SERVICE_TOKEN in .env}
+    volumes:
+      # Texts of the regulatory watch (SQLite): kept across deployments
+      - regulatory_watch:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - internal
+
   web:
     image: ghcr.io/${GHCR_OWNER}/reglo-web:${IMAGE_TAG}
     container_name: ${ENV_NAME}-web
     restart: unless-stopped
     environment:
-      # Login is done by the Next.js server: it calls the API container of the
-      # same environment (both are on the "proxy" network).
+      # Only the Next.js server calls the API: the API container of the same
+      # environment (both are on the "proxy" network).
       API_INTERNAL_URL: http://${ENV_NAME}-api
+      # Features still on mock data (see .env.example). Empty: the default list
+      API_MOCKS: ${API_MOCKS:-}
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000 || exit 1"]
       interval: 10s
@@ -61,3 +94,6 @@ networks:
 
 volumes:
   db_data:
+  uploads:
+  documents:
+  regulatory_watch:

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ClipboardCheck, FileWarning, Gauge, ListChecks } from "lucide-react";
 
 import { BlockHeader, EmptyLine } from "@/components/dashboard/block";
+import { ValidityBadge } from "@/components/documents/document-validity";
 import { ScoreRing, Trend, scoreLevel } from "@/components/score";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -181,20 +182,29 @@ export function DomainActionsCard({
     );
 }
 
-/** Block 4: evidence documents of the pillar that expire soon or have. */
+/**
+ * Block 4: evidence documents of the pillar that have expired or expire
+ * within 60 days (US-18), soonest first.
+ */
 export function ExpiringDocumentsCard({
     documents,
     today,
+    seeAllHref = "/documents?validity=to_renew",
 }: {
     documents: ExpiringDocument[];
     today: string;
+    /** The documents to renew, of the pillar on its page (US-18). */
+    seeAllHref?: string;
 }) {
     return (
         <Card>
             <BlockHeader
                 icon={FileWarning}
                 title="Justificatifs à renouveler"
-                seeAll={{ href: "/documents", label: "justificatifs" }}
+                seeAll={{
+                    href: seeAllHref,
+                    label: "justificatifs à renouveler",
+                }}
             />
             <CardContent>
                 {documents.length === 0 ? (
@@ -209,8 +219,8 @@ export function ExpiringDocumentsCard({
                                 <p className="min-w-0 flex-1 truncate text-sm text-ink">
                                     {document.title}
                                 </p>
-                                <DueBadge
-                                    date={document.dueDate}
+                                <ValidityBadge
+                                    validUntil={document.dueDate}
                                     today={today}
                                 />
                             </li>

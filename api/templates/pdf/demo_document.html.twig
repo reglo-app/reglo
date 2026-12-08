@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }} – {{ organization }}</title>
+    <style>
+        @page { margin: 22mm 18mm 20mm 18mm; }
+        body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; color: #1f2a28; line-height: 1.5; }
+        h1 { font-size: 17pt; margin: 0 0 2mm 0; color: #0f6b63; }
+        p { margin: 0 0 3mm 0; }
+        .muted { color: #5b6b67; }
+        .demo { margin-bottom: 8mm; padding: 3mm 4mm; background: #fdfbd9; border: 1px solid #e9e09a; font-size: 9pt; }
+    </style>
+</head>
+<body>
+    <p class="demo">Document fictif, créé pour la démonstration de Réglo. Il ne décrit aucune entreprise réelle.</p>
+    <h1>{{ title }}</h1>
+    <p class="muted">{{ organization }} · {{ pillar }}</p>
+    {% for paragraph in paragraphs %}
+        <p>{{ paragraph }}</p>
+    {% endfor %}
+</body>
+</html>

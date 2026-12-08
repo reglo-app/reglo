@@ -126,6 +126,18 @@ Optional scope: `feat(api): add organization endpoint`, `fix(web): correct score
 - Lint and tests must pass locally before pushing.
 - Never commit secrets, passwords, tokens or `.env` files. Use `.env.example` for variable names only.
 - Database changes go through Doctrine migrations (see section 7).
+- Data of an organization is isolated and tested (see below).
+
+### Tenant isolation
+One organization = one client company. A user must never read or write the data of another organization. The API enforces it centrally (`api/src/Tenant/`), so you do not filter by hand, but you must plug every new entity into it:
+
+1. **An entity that belongs to an organization** implements `OrganizationOwnedInterface` and uses `OrganizationOwnedTrait` (a non-nullable `organization` relation, never read nor written through the API).
+   - Reading: every ORM query on it (API Platform, repositories, `find()`, relations) only returns rows of the logged-in user's organization. Another organization's item answers **404**. A user without organization (REGLO team) sees nothing.
+   - Writing: a new item always gets the logged-in user's organization, whatever the request sent, and an item never moves to another organization.
+   - Console commands are not filtered: they set the organization themselves.
+   - Native SQL (`$connection->executeQuery()`) is **not** filtered: avoid it, or filter by organization yourself.
+2. **An API resource of that entity** is added to `TenantIsolationTest::organizationOwnedResources()` (`api/tests/Tenant/TenantIsolationTest.php`). This runs the generic isolation tests on it: list, read, update, delete and create across two organizations.
+3. `OrganizationOwnershipTest` fails if an entity linked to an organization skips step 1, or an API resource skips step 2.
 
 ## 6. Continuous integration
 
@@ -158,6 +170,24 @@ Secrets (SSH key, server address) are stored in GitHub Environments. Application
 - Migrations run automatically at each deployment.
 - Never edit a migration that has already been merged: create a new one.
 - Make migrations safe to run on existing data.
+
+### Scheduled tasks
+`app:send-action-reminders` e-mails each assignee their late and soon due actions, at 07:00 in France. It is planned once on the server, in the crontab of the `deploy` user (`sudo crontab -u deploy -e`), with one line per environment. Add the line of an environment once the command is deployed there:
+```
+0 * * * * [ "$(TZ=Europe/Paris date +\%H)" = "07" ] && cd /srv/reglo-preprod && docker compose exec -T api php bin/console app:send-action-reminders >> reminders.log 2>&1
+0 * * * * [ "$(TZ=Europe/Paris date +\%H)" = "07" ] && cd /srv/reglo-prod && docker compose exec -T api php bin/console app:send-action-reminders >> reminders.log 2>&1
+```
+The line runs every hour and only goes on when it is 07:00 in France, so it works in summer and winter, whatever the time zone of the server. The command can safely run again: nobody gets two e-mails on the same day, and an e-mail that failed is sent on the next run. A failure is written to `reminders.log`.
+
+The regulatory watch (US-15) collects the new official texts once a day, at 06:00 in France, in the `data` container. Its texts are kept in the `regulatory_watch` volume. After the first deployment of an environment, fill it once with the last 90 days, then add the daily line:
+```
+cd /srv/reglo-preprod && docker compose exec -T data python -m reglo_data collect --days 90
+```
+```
+0 * * * * [ "$(TZ=Europe/Paris date +\%H)" = "06" ] && cd /srv/reglo-preprod && docker compose exec -T data python -m reglo_data collect --days 2 >> regulatory-watch.log 2>&1
+0 * * * * [ "$(TZ=Europe/Paris date +\%H)" = "06" ] && cd /srv/reglo-prod && docker compose exec -T data python -m reglo_data collect --days 2 >> regulatory-watch.log 2>&1
+```
+Collecting the same days again changes nothing (each text is saved once). The collection reads the open data of the Journal officiel and EUR-Lex, without any key. A failure is written to `regulatory-watch.log`.
 
 ### Releasing to production
 1. Check that the last **Deploy** run on `develop` is green and that pre-production works.
@@ -248,3 +278,4 @@ Symfony regenerates it. Do not commit it: `git restore --staged api/config/refer
 4. One PR per user story, reviewed by someone else.
 5. Squash and merge into `develop`, merge commit into `main`.
 6. Never commit secrets.
+7. Every entity of an organization is isolated and in the isolation tests.

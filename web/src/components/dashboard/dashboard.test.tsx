@@ -1,16 +1,18 @@
 import { render, screen } from "@testing-library/react";
+import { Newspaper } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
+import { ComingSoonCard } from "@/components/dashboard/block";
 import {
+    ActionCountsCard,
     AlertsCard,
-    NewsCard,
     UpcomingActionsCard,
 } from "@/components/dashboard/dashboard-lists";
 import {
     ScoreOverview,
     scoreLevel,
 } from "@/components/dashboard/score-overview";
-import { mockDashboardSummary } from "@/lib/api/mocks";
+import { mockActionsOverview, mockDashboardSummary } from "@/lib/api/mocks";
 
 const summary = mockDashboardSummary;
 const today = summary.generatedAt;
@@ -47,16 +49,17 @@ describe("ScoreOverview", () => {
         const hero = screen
             .getByRole("heading", { name: "Score QHSE" })
             .closest("[data-slot=card]");
-        expect(hero).toHaveTextContent("En progrès");
+        expect(hero).toHaveTextContent("Maîtrisé");
         expect(hero).toHaveTextContent(
             "+5 points depuis le diagnostic précédent",
         );
     });
 
-    it("maps scores to levels", () => {
-        expect(scoreLevel(30)).toBe("À renforcer");
-        expect(scoreLevel(50)).toBe("En progrès");
-        expect(scoreLevel(75)).toBe("Maîtrisé");
+    it("maps scores to the levels of the data service", () => {
+        expect(scoreLevel(24)).toBe("Initial");
+        expect(scoreLevel(25)).toBe("En structuration");
+        expect(scoreLevel(50)).toBe("Maîtrisé");
+        expect(scoreLevel(75)).toBe("Exemplaire");
     });
 
     it("asks for a first diagnostic when there is no score", () => {
@@ -69,6 +72,70 @@ describe("ScoreOverview", () => {
             "href",
             "/diagnostic",
         );
+    });
+});
+
+describe("ScoreOverview with a diagnostic in progress", () => {
+    const noScore = { ...summary, globalScore: null, domains: [] };
+
+    it("invites to go on with it", () => {
+        render(<ScoreOverview summary={noScore} hasDraft />);
+
+        expect(
+            screen.getByRole("heading", {
+                name: "Terminez votre premier diagnostic",
+            }),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByRole("link", { name: "Poursuivre" }),
+        ).toHaveAttribute("href", "/diagnostic");
+        expect(
+            screen.queryByRole("link", { name: "Commencer" }),
+        ).not.toBeInTheDocument();
+    });
+
+    it("keeps showing the score of the previous diagnostic", () => {
+        render(<ScoreOverview summary={summary} hasDraft />);
+
+        expect(
+            screen.getByRole("img", { name: "Score global : 64 sur 100" }),
+        ).toBeInTheDocument();
+    });
+});
+
+describe("ActionCountsCard", () => {
+    it("links each number to the matching list", () => {
+        render(<ActionCountsCard counts={mockActionsOverview.counts} />);
+
+        expect(screen.getByRole("link", { name: "1 À faire" })).toHaveAttribute(
+            "href",
+            "/actions?status=todo",
+        );
+        expect(
+            screen.getByRole("link", { name: "1 En retard" }),
+        ).toHaveAttribute("href", "/actions?due=overdue");
+        expect(
+            screen.getByRole("link", { name: "1 Échéance proche" }),
+        ).toHaveAttribute("href", "/actions?due=soon");
+        expect(
+            screen.getByRole("link", { name: "1 Terminées" }),
+        ).toHaveAttribute("href", "/actions?status=done");
+    });
+
+    it("only colours the late actions when there are some", () => {
+        const { rerender } = render(
+            <ActionCountsCard counts={mockActionsOverview.counts} />,
+        );
+        const number = () =>
+            screen.getByRole("link", { name: /En retard/ }).firstElementChild;
+        expect(number()).toHaveClass("text-danger-700");
+
+        rerender(
+            <ActionCountsCard
+                counts={{ ...mockActionsOverview.counts, overdue: 0 }}
+            />,
+        );
+        expect(number()).not.toHaveClass("text-danger-700");
     });
 });
 
@@ -114,29 +181,21 @@ describe("UpcomingActionsCard", () => {
     });
 });
 
-describe("NewsCard", () => {
-    it("shows a domain-coloured cover when an article has no image", () => {
+describe("ComingSoonCard", () => {
+    it("says the block is not available instead of showing data", () => {
         render(
-            <NewsCard news={[{ ...summary.latestNews[0], imageUrl: null }]} />,
+            <ComingSoonCard icon={Newspaper} title="Veille réglementaire">
+                Les dernières évolutions réglementaires.
+            </ComingSoonCard>,
         );
-        const item = screen.getByRole("listitem");
-        expect(item.querySelector("img")).toBeNull();
-        expect(item).toHaveTextContent("Sécurité");
-    });
 
-    it("shows at most three news items with their date", () => {
-        render(<NewsCard news={summary.latestNews} />);
-        expect(screen.getAllByRole("listitem")).toHaveLength(3);
-        expect(screen.getByText("12 oct. 2026")).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /Tout voir/ })).toHaveAttribute(
-            "href",
-            "/news",
-        );
-        // Each article opens its own page.
         expect(
-            screen.getByRole("link", {
-                name: /Tri à la source des biodéchets/,
+            screen.getByRole("heading", {
+                level: 2,
+                name: "Veille réglementaire",
             }),
-        ).toHaveAttribute("href", "/news/news-2");
+        ).toBeInTheDocument();
+        expect(screen.getByText("Bientôt disponible")).toBeVisible();
+        expect(screen.queryByRole("link")).toBeNull();
     });
 });

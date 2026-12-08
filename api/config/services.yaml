@@ -9,6 +9,25 @@
 parameters:
     # Lifetime of an API access token, in seconds (1 hour)
     app.access_token_ttl: 3600
+    # Lifetime of an account activation link, in seconds (48 hours)
+    app.activation_token_ttl: 172800
+    # Lifetime of the link to choose a new password, in seconds (1 hour, US-02)
+    app.password_reset_ttl: 3600
+    # Lifetime of the link confirming a new e-mail address, in seconds (24 hours)
+    app.email_change_ttl: 86400
+    # Lifetime of the link inviting a collaborator, in seconds (7 days)
+    app.invitation_ttl: 604800
+    # QHSE questionnaire of the diagnostic (US-05), in the format of the
+    # data service. Provisional until DATA-01 delivers the real one.
+    app.questionnaire_file: '%kernel.project_dir%/config/questionnaire/qhse-v1.json'
+    # Training catalog (US-13): courses and lessons. Provisional until the
+    # marketing team delivers the real content.
+    app.training_catalog_file: '%kernel.project_dir%/config/trainings/catalog.json'
+    # Uploaded files (profile photos...): outside the public folder, only
+    # served through the authenticated API. A Docker volume on the servers.
+    app.uploads_dir: '%kernel.project_dir%/var/uploads'
+    # Evidence documents (US-11): same rules, in their own folder (DOCUMENTS_DIR).
+    app.documents_dir: '%env(resolve:DOCUMENTS_DIR)%'
 
 services:
     # default configuration for services in *this* file
@@ -23,3 +42,14 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    parameters:
+        # Kept apart from the files of the dev environment
+        app.uploads_dir: '%kernel.project_dir%/var/uploads-test'
+        app.documents_dir: '%kernel.project_dir%/var/documents-test'
+        # Fixed courses: the tests do not change with the real catalog
+        app.training_catalog_file: '%kernel.project_dir%/tests/Fixtures/trainings.json'
+    services:
+        # Answers the HTTP requests of the tests (framework.yaml)
+        App\Tests\DataServiceMock: ~

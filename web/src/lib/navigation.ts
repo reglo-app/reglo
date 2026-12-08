@@ -3,6 +3,7 @@ import {
     GraduationCap,
     LayoutDashboard,
     Settings,
+    Users,
     type LucideIcon,
 } from "lucide-react";
 
@@ -12,8 +13,10 @@ import { DOMAIN_KEYS, DOMAINS, type DomainKey } from "@/lib/domains";
 export type NavChild = {
     href: string;
     label: string;
-    /** Breadcrumb label of its detail pages (e.g. `/news/{id}`). */
+    /** Breadcrumb label of its detail pages (e.g. `/actions/{id}`). */
     detailLabel?: string;
+    /** Breadcrumb labels of fixed sub-pages (e.g. `/actions/nouvelle`). */
+    pageLabels?: Record<string, string>;
 };
 
 export type NavItem = {
@@ -24,6 +27,8 @@ export type NavItem = {
     domain?: DomainKey;
     /** Sub-pages, visible in the sidebar only inside this branch. */
     children?: NavChild[];
+    /** Breadcrumb label of its detail pages (e.g. `/trainings/{id}`). */
+    detailLabel?: string;
 };
 
 export const HOME_ITEM: NavItem = {
@@ -31,12 +36,21 @@ export const HOME_ITEM: NavItem = {
     label: "Tableau de bord",
     icon: LayoutDashboard,
     children: [
-        { href: "/diagnostic", label: "Diagnostic" },
-        { href: "/actions", label: "Plan d'actions" },
+        {
+            href: "/diagnostic",
+            label: "Diagnostic",
+            detailLabel: "Résultat",
+            pageLabels: { historique: "Historique" },
+        },
+        {
+            href: "/actions",
+            label: "Plan d'actions",
+            detailLabel: "Action",
+            pageLabels: { nouvelle: "Nouvelle action" },
+        },
         {
             href: "/news",
             label: "Veille réglementaire",
-            detailLabel: "Article",
         },
     ],
 };
@@ -53,7 +67,13 @@ export const NAV_SECTIONS: NavSection[] = [
         items: [
             HOME_ITEM,
             { href: "/documents", label: "Justificatifs", icon: FileCheck },
-            { href: "/trainings", label: "Formations", icon: GraduationCap },
+            {
+                href: "/trainings",
+                label: "Formations",
+                icon: GraduationCap,
+                detailLabel: "Formation",
+            },
+            { href: "/team", label: "Équipe", icon: Users },
         ],
     },
     {
@@ -78,7 +98,13 @@ export const SETTINGS_ITEM: NavItem = {
 type Entry = NavChild & { item: NavItem; isChild: boolean };
 
 const ALL_ENTRIES: Entry[] = [...NAV_ITEMS, SETTINGS_ITEM].flatMap((item) => [
-    { href: item.href, label: item.label, item, isChild: false },
+    {
+        href: item.href,
+        label: item.label,
+        detailLabel: item.detailLabel,
+        item,
+        isChild: false,
+    },
     ...(item.children ?? []).map((child) => ({
         ...child,
         item,
@@ -133,7 +159,10 @@ export function getBreadcrumb(pathname: string): Crumb[] {
     if (pathname !== entry.href) {
         const detail = pathname.slice(entry.href.length + 1).split("/")[0];
         crumbs.push({
-            label: entry.detailLabel ?? decodeURIComponent(detail),
+            label:
+                entry.pageLabels?.[detail] ??
+                entry.detailLabel ??
+                decodeURIComponent(detail),
             href: `${entry.href}/${detail}`,
         });
     }

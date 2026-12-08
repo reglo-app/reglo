@@ -216,7 +216,7 @@ function SidebarNavWithPathname(props: SidebarNavProps) {
 
 /**
  * The current URL is read inside Suspense: pages with a dynamic id
- * (e.g. /news/[id]) are prerendered with the fallback, then highlighted.
+ * (e.g. /actions/[id]) are prerendered with the fallback, then highlighted.
  */
 export function SidebarNav(props: SidebarNavProps) {
     return (

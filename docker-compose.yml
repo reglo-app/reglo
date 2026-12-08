@@ -21,6 +21,21 @@ services:
       - "8025:8025" # web interface
       - "1025:1025" # SMTP
 
+  # Score of the diagnostic (data-service/service). Only the API calls it:
+  # no published port.
+  data:
+    build: ./data-service/service
+    environment:
+      SERVICE_TOKEN: ${DATA_SERVICE_TOKEN:-dev-data-token}
+    volumes:
+      # Texts of the regulatory watch (SQLite), kept across restarts
+      - regulatory_watch:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   api:
     build: ./api
     ports:
@@ -28,9 +43,16 @@ services:
     environment:
       APP_ENV: dev
       DATABASE_URL: postgresql://${POSTGRES_USER:-reglo}:${POSTGRES_PASSWORD:-reglo}@db:5432/${POSTGRES_DB:-reglo}?serverVersion=16&charset=utf8
+      # E-mails are caught by Mailpit (http://localhost:8025)
+      MAILER_DSN: smtp://mailpit:1025
+      DATA_SERVICE_URL: http://data:8000
+      DATA_SERVICE_TOKEN: ${DATA_SERVICE_TOKEN:-dev-data-token}
+      DOCUMENTS_DIR: /app/var/documents
     volumes:
       - ./api:/app
       - api_vendor:/app/vendor
+      # Evidence documents (US-11)
+      - documents:/app/var/documents
     depends_on:
       db:
         condition: service_healthy
@@ -46,10 +68,10 @@ services:
     ports:
       - "3000:3000"
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
-      # Used by the Next.js server (login): the API seen from the web container
+      # Only the Next.js server calls the API: the API seen from the web container
       API_INTERNAL_URL: http://api:8000
-      NEXT_PUBLIC_USE_MOCKS: ${NEXT_PUBLIC_USE_MOCKS:-true}
+      # Features still on mock data (see .env.example). Empty: the default list
+      API_MOCKS: ${API_MOCKS:-}
       WATCHPACK_POLLING: "true"
     volumes:
       - ./web:/app
@@ -66,6 +88,8 @@ services:
 
 volumes:
   db_data:
+  regulatory_watch:
+  documents:
   api_vendor:
   web_node_modules:
   web_next:

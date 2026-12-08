@@ -1,26 +1,57 @@
 "use client";
 
+import Link from "next/link";
 import {
     useActionState,
+    useEffect,
     useRef,
     useState,
     useSyncExternalStore,
     type FormEvent,
 } from "react";
 import { useSearchParams } from "next/navigation";
-import { Check, CircleAlert, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import {
+    CircleAlert,
+    CircleCheck,
+    Eye,
+    EyeOff,
+    LoaderCircle,
+} from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { login, type LoginField, type LoginState } from "@/lib/auth/actions";
+import {
+    clearActivatedEmail,
+    readActivatedEmail,
+} from "@/lib/auth/activated-email";
 
 export type LoginFormProps = {
     /** Page to open after login (validated again by the server action). */
     next?: string;
     /** Injected in tests; the server action by default. */
     action?: typeof login;
+    /** Opened right after an account activation: notice and its e-mail. */
+    activated?: boolean;
+    /** Opened right after the account was deleted (US-04): notice. */
+    deleted?: boolean;
+    /** Opened right after a new password was chosen (US-02): notice. */
+    reset?: boolean;
 };
+
+/** Shown after the activation page redirects here (`?activated=1`). */
+export const ACTIVATED_NOTICE =
+    "Votre compte est activé. Connectez-vous avec votre nouveau mot de passe.";
+
+/** Shown after a new password was chosen (`?reset=1`). */
+export const RESET_NOTICE =
+    "Votre mot de passe est modifié. Connectez-vous avec le nouveau.";
+
+/** Shown after the deletion of the account (`?compte=supprime`). */
+export const DELETED_NOTICE =
+    "Votre compte est supprimé. Un e-mail de confirmation vous a été envoyé.";
 
 /** Remembered e-mail, kept on this device only when the user asks for it. */
 export const REMEMBERED_EMAIL_KEY = "reglo.rememberedEmail";
@@ -46,11 +77,22 @@ function writeRememberedEmail(email: string | null) {
     }
 }
 
+/** Nothing remembered: right after the deletion of an account. */
+function readNothing(): null {
+    return null;
+}
+
 // Only read once on load: the value is written on submit, right before
 // leaving the page, so there is nothing to subscribe to.
 const noSubscription = () => () => {};
 
-export function LoginForm({ next, action = login }: LoginFormProps) {
+export function LoginForm({
+    next,
+    action = login,
+    activated = false,
+    deleted = false,
+    reset = false,
+}: LoginFormProps) {
     const [state, formAction, isPending] = useActionState<LoginState, FormData>(
         action,
         {},
@@ -71,11 +113,25 @@ export function LoginForm({ next, action = login }: LoginFormProps) {
     const showError =
         Boolean(state.error) &&
         (invalidFields.length === 0 || invalidFields.some(isInvalid));
-    const rememberedEmail = useSyncExternalStore(
+    // Right after an activation or a new password, the e-mail of that
+    // account, never the one remembered for another. After a deletion,
+    // nothing.
+    const prefilledEmail = useSyncExternalStore(
         noSubscription,
-        readRememberedEmail,
+        activated || reset
+            ? readActivatedEmail
+            : deleted
+              ? readNothing
+              : readRememberedEmail,
         () => null,
     );
+    const isRemembered =
+        !activated && !deleted && !reset && prefilledEmail !== null;
+
+    // The deleted account must not stay suggested on this device (US-04).
+    useEffect(() => {
+        if (deleted) writeRememberedEmail(null);
+    }, [deleted]);
     const rememberRef = useRef<HTMLInputElement>(null);
 
     function markEdited(field: LoginField) {
@@ -96,6 +152,7 @@ export function LoginForm({ next, action = login }: LoginFormProps) {
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         const email = new FormData(event.currentTarget).get("email");
+        clearActivatedEmail();
         writeRememberedEmail(
             rememberRef.current?.checked && typeof email === "string"
                 ? email.trim()
@@ -110,6 +167,25 @@ export function LoginForm({ next, action = login }: LoginFormProps) {
             className="flex flex-col gap-5"
             noValidate
         >
+            {activated && !state.error && (
+                <Alert variant="success">
+                    <CircleCheck aria-hidden="true" />
+                    <AlertDescription>{ACTIVATED_NOTICE}</AlertDescription>
+                </Alert>
+            )}
+            {reset && !state.error && (
+                <Alert variant="success">
+                    <CircleCheck aria-hidden="true" />
+                    <AlertDescription>{RESET_NOTICE}</AlertDescription>
+                </Alert>
+            )}
+            {deleted && !state.error && (
+                <Alert variant="success">
+                    <CircleCheck aria-hidden="true" />
+                    <AlertDescription>{DELETED_NOTICE}</AlertDescription>
+                </Alert>
+            )}
+
             {showError && (
                 <Alert variant="destructive" id="login-error">
                     <CircleAlert aria-hidden="true" />
@@ -131,10 +207,10 @@ export function LoginForm({ next, action = login }: LoginFormProps) {
                     inputMode="email"
                     placeholder="vous@entreprise.fr"
                     required
-                    defaultValue={state.email ?? rememberedEmail ?? undefined}
+                    defaultValue={state.email ?? prefilledEmail ?? undefined}
                     // Resets the field to the returned value after a failure,
-                    // or to the remembered e-mail once storage is read.
-                    key={state.email ?? rememberedEmail ?? ""}
+                    // or to the stored e-mail once storage is read.
+                    key={state.email ?? prefilledEmail ?? ""}
                     {...errorProps("email")}
                 />
             </div>
@@ -171,33 +247,19 @@ export function LoginForm({ next, action = login }: LoginFormProps) {
 
             <div className="flex items-center justify-between gap-4 text-sm">
                 <label className="flex cursor-pointer items-center gap-2">
-                    {/* Real checkbox restyled (keyboard, label and checked
-                        state stay native); the tick is a Lucide icon on top,
-                        smaller than the browser's one. */}
-                    <span className="relative flex size-4 shrink-0 items-center justify-center">
-                        <input
-                            ref={rememberRef}
-                            type="checkbox"
-                            defaultChecked={rememberedEmail !== null}
-                            key={String(rememberedEmail !== null)}
-                            className="peer size-4 cursor-pointer appearance-none rounded-sm border border-border-strong bg-white transition-colors duration-200 checked:border-green-700 checked:bg-green-700"
-                        />
-                        <Check
-                            aria-hidden="true"
-                            strokeWidth={3}
-                            className="pointer-events-none absolute size-3 text-white opacity-0 transition-opacity duration-200 peer-checked:opacity-100"
-                        />
-                    </span>
+                    <Checkbox
+                        ref={rememberRef}
+                        defaultChecked={isRemembered}
+                        key={String(isRemembered)}
+                    />
                     Se souvenir de moi
                 </label>
-                {/* TODO: password reset page (not in scope of US-02 yet). */}
-                <a
-                    href="#"
-                    onClick={(event) => event.preventDefault()}
+                <Link
+                    href="/forgot-password"
                     className="link-underline font-medium text-green-700"
                 >
                     Mot de passe oublié ?
-                </a>
+                </Link>
             </div>
 
             <Button
@@ -217,8 +279,23 @@ export function LoginForm({ next, action = login }: LoginFormProps) {
     );
 }
 
-/** Reads ?next= set by the proxy when a private page was requested. */
+/**
+ * Reads ?next= set by the proxy when a private page was requested,
+ * ?activated=1 set by the activation page, ?reset=1 set after a new
+ * password and ?compte=supprime set after the deletion of the account.
+ */
 export function LoginFormWithRedirect() {
-    const next = useSearchParams().get("next") ?? undefined;
-    return <LoginForm next={next} />;
+    const searchParams = useSearchParams();
+    const next = searchParams.get("next") ?? undefined;
+    const activated = searchParams.get("activated") === "1";
+    const deleted = searchParams.get("compte") === "supprime";
+    const reset = searchParams.get("reset") === "1";
+    return (
+        <LoginForm
+            next={next}
+            activated={activated}
+            deleted={deleted}
+            reset={reset}
+        />
+    );
 }

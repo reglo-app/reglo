@@ -17,7 +17,7 @@ describe("DomainScoreCard", () => {
         expect(
             screen.getByRole("img", { name: "Score Sécurité : 49 sur 100" }),
         ).toBeInTheDocument();
-        expect(screen.getByText("À renforcer")).toBeInTheDocument();
+        expect(screen.getByText("En structuration")).toBeInTheDocument();
     });
 
     it("lists the themes weakest first and flags the weakest", () => {
@@ -67,10 +67,10 @@ describe("ExpiringDocumentsCard", () => {
         );
         const items = screen.getAllByRole("listitem");
         expect(items).toHaveLength(3);
-        expect(items[0]).toHaveTextContent("En retard de 4 jours");
+        expect(items[0]).toHaveTextContent(/^.*Expiré le/);
         expect(screen.getByRole("link", { name: /Tout voir/ })).toHaveAttribute(
             "href",
-            "/documents",
+            "/documents?validity=to_renew",
         );
     });
 

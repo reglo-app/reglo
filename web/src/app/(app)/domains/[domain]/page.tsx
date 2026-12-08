@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { NewsCard } from "@/components/dashboard/dashboard-lists";
 import {
     DomainActionsCard,
     DomainScoreCard,
     ExpiringDocumentsCard,
 } from "@/components/domain/domain-blocks";
+import { RegulatoryNewsCard } from "@/components/news/regulatory-news";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
-import { api } from "@/lib/api";
+import { api, canEdit } from "@/lib/api";
 import { DOMAIN_KEYS, DOMAINS, isDomainKey } from "@/lib/domains";
+import { loadRegulatoryTexts } from "@/lib/news/load";
 
 type Params = PageProps<"/domains/[domain]">["params"];
 
@@ -27,8 +28,9 @@ export async function generateMetadata({
 }
 
 /**
- * Same five blocks for the four pillars: score, score per theme, open
- * actions, documents to renew and the pillar's regulatory news.
+ * Same five blocks for the four pillars, from the real data of the
+ * organization: score, score per theme, open actions, documents to renew
+ * (US-18) and the latest official texts of the pillar (US-15).
  */
 async function DomainContent({ params }: { params: Params }) {
     const { domain } = await params;
@@ -36,7 +38,11 @@ async function DomainContent({ params }: { params: Params }) {
         notFound();
     }
 
-    const detail = await api.getDomainDetail(domain);
+    const [user, detail, news] = await Promise.all([
+        api.getCurrentUser(),
+        api.getDomainDetail(domain),
+        loadRegulatoryTexts({ domain }),
+    ]);
     const { label } = DOMAINS[domain];
 
     return (
@@ -55,9 +61,15 @@ async function DomainContent({ params }: { params: Params }) {
                     <ExpiringDocumentsCard
                         documents={detail.expiringDocuments}
                         today={detail.generatedAt}
+                        seeAllHref={`/documents?validity=to_renew&domain=${domain}`}
                     />
                 </div>
-                <NewsCard news={detail.latestNews} />
+                <RegulatoryNewsCard
+                    texts={news?.items ?? null}
+                    seeAllHref={`/news?domain=${domain}`}
+                    canCreateAction={canEdit(user.role)}
+                    domain={domain}
+                />
             </div>
         </>
     );
