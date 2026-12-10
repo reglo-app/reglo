@@ -14,6 +14,7 @@ import {
     type NavItem,
 } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import { Icon } from "@/components/ui/icon";
 
 type SidebarNavProps = {
     /** Icons only (desktop collapsed sidebar). */
@@ -45,7 +46,7 @@ function NavBranch({
     // In the folded sidebar there are no sub-pages, so it keeps the fill.
     const parentOfCurrent = inBranch && entry.isChild;
     const filled = current || (parentOfCurrent && collapsed);
-    const Icon = item.icon;
+    const itemIcon = item.icon;
 
     return (
         <li>
@@ -64,6 +65,7 @@ function NavBranch({
                 )}
             >
                 <Icon
+                    icon={itemIcon}
                     aria-hidden="true"
                     className={cn(
                         "size-5 shrink-0",

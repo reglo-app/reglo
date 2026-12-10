@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
 
 import type { AnswerValue, DiagnosticAnswer, Question } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
+import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const YES_NO = [
     { value: "yes", label: "Oui" },
@@ -219,7 +220,8 @@ function ChoiceCard({
                 {type === "radio" ? (
                     <span className="size-2 rounded-full bg-white opacity-0 transition-opacity group-has-checked:opacity-100" />
                 ) : (
-                    <Check
+                    <Icon
+                        icon={Tick02Icon}
                         strokeWidth={3}
                         className="size-3.5 text-white opacity-0 transition-opacity group-has-checked:opacity-100"
                     />

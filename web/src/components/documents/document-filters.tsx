@@ -10,7 +10,6 @@ import {
     useTransition,
 } from "react";
 import { useRouter } from "next/navigation";
-import { RotateCcw, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,6 +31,8 @@ import {
     hasDocumentFilters,
 } from "@/lib/documents/filters";
 import { DOMAIN_KEYS, DOMAINS } from "@/lib/domains";
+import { RotateLeft01Icon, Search01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 type Option = { value: string; label: string };
 
@@ -104,7 +105,8 @@ export function DocumentFilters({
                         Nom
                     </label>
                     <div className="relative">
-                        <Search
+                        <Icon
+                            icon={Search01Icon}
                             aria-hidden="true"
                             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted"
                         />
@@ -201,7 +203,7 @@ export function DocumentFilters({
                         size="toolbar"
                         onClick={reset}
                     >
-                        <RotateCcw aria-hidden="true" />
+                        <Icon icon={RotateLeft01Icon} aria-hidden="true" />
                         Effacer les filtres
                     </Button>
                 )}

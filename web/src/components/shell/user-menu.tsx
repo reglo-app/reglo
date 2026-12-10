@@ -2,7 +2,6 @@
 
 import { useTransition } from "react";
 import Link from "next/link";
-import { ChevronDown, LogOut, Scale, UserRound } from "lucide-react";
 
 import {
     DropdownMenu,
@@ -15,6 +14,13 @@ import {
 import { UserAvatar } from "@/components/profile/user-avatar";
 import type { CurrentUser } from "@/lib/api";
 import { logout } from "@/lib/auth/actions";
+import {
+    ArrowDown01Icon,
+    JusticeScale01Icon,
+    Logout03Icon,
+    UserIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type UserMenuProps = {
     fullName: string;
@@ -50,7 +56,8 @@ export function UserMenu({
                 className="pl-1 flex items-center gap-1 rounded-full py-0.75 px-0.5 pr-1.5 transition-[background-color,box-shadow] hover:bg-brand-green/10 aria-expanded:bg-green-50 duration-200"
             >
                 <UserAvatar user={avatar} fullName={fullName} />
-                <ChevronDown
+                <Icon
+                    icon={ArrowDown01Icon}
                     aria-hidden="true"
                     className="size-4 text-ink-muted"
                 />
@@ -69,13 +76,13 @@ export function UserMenu({
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                     <Link href="/settings">
-                        <UserRound aria-hidden="true" />
+                        <Icon icon={UserIcon} aria-hidden="true" />
                         Mon profil
                     </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                     <Link href="/mentions-legales">
-                        <Scale aria-hidden="true" />
+                        <Icon icon={JusticeScale01Icon} aria-hidden="true" />
                         Informations légales
                     </Link>
                 </DropdownMenuItem>
@@ -83,7 +90,7 @@ export function UserMenu({
                     disabled={isLoggingOut}
                     onSelect={() => startLogout(() => logout())}
                 >
-                    <LogOut aria-hidden="true" />
+                    <Icon icon={Logout03Icon} aria-hidden="true" />
                     Se déconnecter
                 </DropdownMenuItem>
             </DropdownMenuContent>

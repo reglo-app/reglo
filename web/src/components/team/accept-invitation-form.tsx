@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { CircleAlert, Eye, EyeOff, LoaderCircle } from "lucide-react";
 
 import { FormField } from "@/components/profile/form-field";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -14,6 +13,13 @@ import {
     type AcceptState,
 } from "@/lib/team/actions";
 import type { InvitationDetails } from "@/lib/team/api";
+import {
+    AlertCircleIcon,
+    Loading03Icon,
+    ViewIcon,
+    ViewOffSlashIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type AcceptInvitationFormProps = {
     token: string;
@@ -45,7 +51,7 @@ export function AcceptInvitationForm({
     if (state.linkExpired) {
         return (
             <Alert variant="destructive">
-                <CircleAlert aria-hidden="true" />
+                <Icon icon={AlertCircleIcon} aria-hidden="true" />
                 <AlertDescription>{state.error}</AlertDescription>
             </Alert>
         );
@@ -78,7 +84,7 @@ export function AcceptInvitationForm({
         >
             {state.error && (
                 <Alert variant="destructive" id="invitation-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -134,9 +140,9 @@ export function AcceptInvitationForm({
                 onClick={() => setShowPasswords((shown) => !shown)}
             >
                 {showPasswords ? (
-                    <EyeOff aria-hidden="true" />
+                    <Icon icon={ViewOffSlashIcon} aria-hidden="true" />
                 ) : (
-                    <Eye aria-hidden="true" />
+                    <Icon icon={ViewIcon} aria-hidden="true" />
                 )}
                 Afficher les mots de passe
             </Button>
@@ -148,7 +154,11 @@ export function AcceptInvitationForm({
                 className="text-base"
             >
                 {isPending && (
-                    <LoaderCircle aria-hidden="true" className="animate-spin" />
+                    <Icon
+                        icon={Loading03Icon}
+                        aria-hidden="true"
+                        className="animate-spin"
+                    />
                 )}
                 {isPending ? "Création du compte…" : "Rejoindre l'équipe"}
             </Button>

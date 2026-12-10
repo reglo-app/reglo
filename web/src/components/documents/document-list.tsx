@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Download, FileText, ListChecks, ClipboardCheck } from "lucide-react";
 
 import { DomainBadge } from "@/components/domain-badge";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +17,13 @@ import { AccessHistoryButton } from "./access-history";
 import { DeleteDocumentButton } from "./delete-document-button";
 import { ValidityBadge, ValidityButton } from "./document-validity";
 import { DocumentViewer } from "./document-viewer";
+import {
+    CheckListIcon,
+    Download01Icon,
+    File02Icon,
+    TaskDone01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * Documents of the organization (US-11), with what each one proves and,
@@ -37,7 +43,8 @@ export function DocumentList({
         return (
             <Card>
                 <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
-                    <FileText
+                    <Icon
+                        icon={File02Icon}
                         aria-hidden="true"
                         className="size-8 text-green-700"
                     />
@@ -94,7 +101,10 @@ export function DocumentList({
                                     href={`/document-files/${document.id}`}
                                     aria-label={`Télécharger ${document.name}`}
                                 >
-                                    <Download aria-hidden="true" />
+                                    <Icon
+                                        icon={Download01Icon}
+                                        aria-hidden="true"
+                                    />
                                     Télécharger
                                 </a>
                             </Button>
@@ -141,7 +151,8 @@ export function DocumentLinks({ document }: { document: EvidenceDocument }) {
                     key={`action-${action.id}`}
                     className="flex min-w-0 gap-1.5"
                 >
-                    <ListChecks
+                    <Icon
+                        icon={CheckListIcon}
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0 text-green-700"
                     />
@@ -161,7 +172,8 @@ export function DocumentLinks({ document }: { document: EvidenceDocument }) {
                     key={`question-${question.id}`}
                     className="flex min-w-0 gap-1.5"
                 >
-                    <ClipboardCheck
+                    <Icon
+                        icon={TaskDone01Icon}
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0 text-green-700"
                     />

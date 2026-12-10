@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState, useTransition } from "react";
-import { CalendarClock, CircleAlert } from "lucide-react";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -19,6 +18,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { updateDocumentValidity } from "@/lib/documents/actions";
 import { validityLabel, validityStatus } from "@/lib/documents/validity";
+import { AlertCircleIcon, Calendar03Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const BADGE_VARIANTS = {
     expired: "destructive",
@@ -99,7 +100,7 @@ export function ValidityButton({
                     size="row"
                     aria-label={`Date de validité de ${name}`}
                 >
-                    <CalendarClock aria-hidden="true" />
+                    <Icon icon={Calendar03Icon} aria-hidden="true" />
                     Validité
                 </Button>
             </DialogTrigger>
@@ -132,7 +133,7 @@ export function ValidityButton({
                     </div>
                     {error && (
                         <Alert variant="destructive">
-                            <CircleAlert aria-hidden="true" />
+                            <Icon icon={AlertCircleIcon} aria-hidden="true" />
                             <AlertDescription>{error}</AlertDescription>
                         </Alert>
                     )}

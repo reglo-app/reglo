@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import {
     NEWS_UNAVAILABLE,
@@ -19,6 +18,8 @@ import {
 } from "@/lib/news/filters";
 import { api, canEdit } from "@/lib/api";
 import { loadRegulatoryTexts } from "@/lib/news/load";
+import { ArrowLeft02Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Veille réglementaire" };
 
@@ -78,7 +79,10 @@ async function NewsContent({ searchParams }: { searchParams: SearchParams }) {
                             <Link
                                 href={`/news${newsFiltersQuery({ ...filters, page: texts.page - 1 })}`}
                             >
-                                <ArrowLeft aria-hidden="true" />
+                                <Icon
+                                    icon={ArrowLeft02Icon}
+                                    aria-hidden="true"
+                                />
                                 Textes plus récents
                             </Link>
                         </Button>
@@ -94,7 +98,10 @@ async function NewsContent({ searchParams }: { searchParams: SearchParams }) {
                                 href={`/news${newsFiltersQuery({ ...filters, page: texts.page + 1 })}`}
                             >
                                 Textes plus anciens
-                                <ArrowRight aria-hidden="true" />
+                                <Icon
+                                    icon={ArrowRight02Icon}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     ) : (

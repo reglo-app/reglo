@@ -10,13 +10,6 @@ import {
     type FormEvent,
 } from "react";
 import { useSearchParams } from "next/navigation";
-import {
-    CircleAlert,
-    CircleCheck,
-    Eye,
-    EyeOff,
-    LoaderCircle,
-} from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -27,6 +20,14 @@ import {
     clearActivatedEmail,
     readActivatedEmail,
 } from "@/lib/auth/activated-email";
+import {
+    AlertCircleIcon,
+    CheckmarkCircle02Icon,
+    Loading03Icon,
+    ViewIcon,
+    ViewOffSlashIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type LoginFormProps = {
     /** Page to open after login (validated again by the server action). */
@@ -169,26 +170,26 @@ export function LoginForm({
         >
             {activated && !state.error && (
                 <Alert variant="success">
-                    <CircleCheck aria-hidden="true" />
+                    <Icon icon={CheckmarkCircle02Icon} aria-hidden="true" />
                     <AlertDescription>{ACTIVATED_NOTICE}</AlertDescription>
                 </Alert>
             )}
             {reset && !state.error && (
                 <Alert variant="success">
-                    <CircleCheck aria-hidden="true" />
+                    <Icon icon={CheckmarkCircle02Icon} aria-hidden="true" />
                     <AlertDescription>{RESET_NOTICE}</AlertDescription>
                 </Alert>
             )}
             {deleted && !state.error && (
                 <Alert variant="success">
-                    <CircleCheck aria-hidden="true" />
+                    <Icon icon={CheckmarkCircle02Icon} aria-hidden="true" />
                     <AlertDescription>{DELETED_NOTICE}</AlertDescription>
                 </Alert>
             )}
 
             {showError && (
                 <Alert variant="destructive" id="login-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -237,9 +238,17 @@ export function LoginForm({
                         className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-md text-ink-muted transition-colors hover:text-ink"
                     >
                         {showPassword ? (
-                            <EyeOff aria-hidden="true" className="size-5" />
+                            <Icon
+                                icon={ViewOffSlashIcon}
+                                aria-hidden="true"
+                                className="size-5"
+                            />
                         ) : (
-                            <Eye aria-hidden="true" className="size-5" />
+                            <Icon
+                                icon={ViewIcon}
+                                aria-hidden="true"
+                                className="size-5"
+                            />
                         )}
                     </button>
                 </div>
@@ -271,7 +280,11 @@ export function LoginForm({
                 className="text-base transition duration-200"
             >
                 {isPending && (
-                    <LoaderCircle aria-hidden="true" className="animate-spin" />
+                    <Icon
+                        icon={Loading03Icon}
+                        aria-hidden="true"
+                        className="animate-spin"
+                    />
                 )}
                 {isPending ? "Connexion…" : "Se connecter"}
             </Button>

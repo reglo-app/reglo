@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BellRing, ListChecks } from "lucide-react";
 
 import { BlockHeader, EmptyLine } from "@/components/dashboard/block";
 import { Badge } from "@/components/ui/badge";
@@ -14,13 +13,16 @@ import { DOMAIN_ICON_CLASSES, DOMAINS, type DomainKey } from "@/lib/domains";
 import { validityLabel } from "@/lib/documents/validity";
 import { daysUntil, formatDueIn } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { CheckListIcon, Notification02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /** Coloured domain icon; its name is read by screen readers only. */
 function DomainIcon({ domain }: { domain: DomainKey }) {
-    const { label, icon: Icon } = DOMAINS[domain];
+    const { label, icon: domainIcon } = DOMAINS[domain];
     return (
         <>
             <Icon
+                icon={domainIcon}
                 aria-hidden="true"
                 className={cn("size-4 shrink-0", DOMAIN_ICON_CLASSES[domain])}
             />
@@ -71,7 +73,7 @@ export function ActionCountsCard({
     return (
         <Card>
             <BlockHeader
-                icon={ListChecks}
+                icon={CheckListIcon}
                 title="Suivi des actions"
                 seeAll={{ href: "/actions", label: "plan d'actions" }}
             />
@@ -114,7 +116,7 @@ export function AlertsCard({
     return (
         <Card>
             <BlockHeader
-                icon={BellRing}
+                icon={Notification02Icon}
                 title="Alertes"
                 seeAll={{ href: "/actions", label: "alertes" }}
             />
@@ -177,7 +179,7 @@ export function UpcomingActionsCard({
     return (
         <Card>
             <BlockHeader
-                icon={ListChecks}
+                icon={CheckListIcon}
                 title="Prochaines actions"
                 extra={
                     onTimeRate !== null && (

@@ -2,14 +2,6 @@
 
 import { useActionState, useCallback, useState, useTransition } from "react";
 import Link from "next/link";
-import {
-    LoaderCircle,
-    MoreVertical,
-    Pencil,
-    RotateCw,
-    Search,
-    UserMinus,
-} from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -65,6 +57,15 @@ import {
 } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import {
+    Loading03Icon,
+    MoreVerticalIcon,
+    PencilEdit02Icon,
+    RotateRight01Icon,
+    Search01Icon,
+    UserRemove01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const MENU_ITEM =
     "min-h-9 cursor-pointer gap-2 py-1.5 pl-2.5 text-sm [&_svg:not([class*='size-'])]:size-4";
@@ -171,7 +172,8 @@ export function AccountTable({
                 </h2>
                 <div className="flex flex-wrap items-center gap-2">
                     <div className="relative w-full sm:w-64">
-                        <Search
+                        <Icon
+                            icon={Search01Icon}
                             aria-hidden="true"
                             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted"
                         />
@@ -388,7 +390,8 @@ export function AccountTable({
                             onClick={confirmRemoval}
                         >
                             {isRemoving && (
-                                <LoaderCircle
+                                <Icon
+                                    icon={Loading03Icon}
                                     aria-hidden="true"
                                     className="animate-spin"
                                 />
@@ -484,7 +487,7 @@ function RowMenu({
                     size="icon"
                     aria-label={`Actions pour ${name}`}
                 >
-                    <MoreVertical aria-hidden="true" />
+                    <Icon icon={MoreVerticalIcon} aria-hidden="true" />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
@@ -512,7 +515,7 @@ function RowMenu({
                     onSelect={onRename}
                     className={cn(MENU_ITEM, "pr-2.5")}
                 >
-                    <Pencil aria-hidden="true" />
+                    <Icon icon={PencilEdit02Icon} aria-hidden="true" />
                     Modifier le nom
                 </DropdownMenuItem>
                 {onResend && (
@@ -520,7 +523,7 @@ function RowMenu({
                         onSelect={onResend}
                         className={cn(MENU_ITEM, "pr-2.5")}
                     >
-                        <RotateCw aria-hidden="true" />
+                        <Icon icon={RotateRight01Icon} aria-hidden="true" />
                         Renvoyer le lien d&apos;activation
                     </DropdownMenuItem>
                 )}
@@ -529,7 +532,7 @@ function RowMenu({
                     onSelect={onRemove}
                     className={cn(MENU_ITEM, "pr-2.5")}
                 >
-                    <UserMinus aria-hidden="true" />
+                    <Icon icon={UserRemove01Icon} aria-hidden="true" />
                     Supprimer le compte
                 </DropdownMenuItem>
             </DropdownMenuContent>

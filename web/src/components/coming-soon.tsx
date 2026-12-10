@@ -1,7 +1,7 @@
-import { Construction } from "lucide-react";
-
 import { PageHeader } from "@/components/page-header";
 import { Card, CardContent } from "@/components/ui/card";
+import { ConstructionIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /** Placeholder for sections that are not built yet. */
 export function ComingSoon({
@@ -16,7 +16,8 @@ export function ComingSoon({
             <PageHeader title={title} description={description} />
             <Card>
                 <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-                    <Construction
+                    <Icon
+                        icon={ConstructionIcon}
                         aria-hidden="true"
                         className="size-8 text-green-700"
                     />

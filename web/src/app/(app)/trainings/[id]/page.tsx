@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Lock } from "lucide-react";
 
 import { DomainBadge } from "@/components/domain-badge";
 import { PageHeader } from "@/components/page-header";
@@ -14,6 +13,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import type { TrainingDetail } from "@/lib/api/types";
 import { formatDuration, TRAINING_LEVEL_LABELS } from "@/lib/trainings/filters";
+import {
+    ArrowLeft02Icon,
+    Clock01Icon,
+    SquareLock02Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 type Props = PageProps<"/trainings/[id]">;
 
@@ -43,7 +48,7 @@ async function TrainingContent({
                 action={
                     <Button asChild variant="outline">
                         <Link href="/trainings">
-                            <ArrowLeft aria-hidden="true" />
+                            <Icon icon={ArrowLeft02Icon} aria-hidden="true" />
                             Toutes les formations
                         </Link>
                     </Button>
@@ -81,7 +86,11 @@ function TrainingFacts({ training }: { training: TrainingDetail }) {
             </div>
             <div className="flex items-center gap-1.5">
                 <dt className="sr-only">Durée</dt>
-                <Clock aria-hidden="true" className="size-4 text-ink-muted" />
+                <Icon
+                    icon={Clock01Icon}
+                    aria-hidden="true"
+                    className="size-4 text-ink-muted"
+                />
                 <dd>{formatDuration(training.durationMinutes)}</dd>
             </div>
             <div className="flex gap-1">
@@ -98,7 +107,8 @@ function PaidTraining({ training }: { training: TrainingDetail }) {
         <Card>
             <CardContent className="flex flex-col gap-4">
                 <p className="flex items-center gap-2 text-lg font-semibold">
-                    <Lock
+                    <Icon
+                        icon={SquareLock02Icon}
                         aria-hidden="true"
                         className="size-5 text-ink-muted"
                     />

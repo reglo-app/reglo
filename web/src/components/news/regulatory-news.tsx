@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ExternalLink, ListPlus, Newspaper } from "lucide-react";
 
 import { BlockHeader, EmptyLine } from "@/components/dashboard/block";
 import { DomainBadge } from "@/components/domain-badge";
@@ -10,6 +9,12 @@ import type { DomainKey } from "@/lib/domains";
 import { formatDate } from "@/lib/format";
 import { natureLabel } from "@/lib/news/filters";
 import { newActionFromText } from "@/lib/news/to-action";
+import {
+    LinkSquare02Icon,
+    NewsIcon,
+    TaskAdd01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const NEWS_UNAVAILABLE =
     "La veille réglementaire est momentanément indisponible. Réessayez dans un instant.";
@@ -60,7 +65,8 @@ export function RegulatoryTextList({
                                     (sur {sourceName(text.source)}, nouvel
                                     onglet)
                                 </span>
-                                <ExternalLink
+                                <Icon
+                                    icon={LinkSquare02Icon}
                                     aria-hidden="true"
                                     className="mt-1 size-4 shrink-0 text-ink-muted"
                                 />
@@ -77,7 +83,10 @@ export function RegulatoryTextList({
                                     <Link
                                         href={newActionFromText(text, domain)}
                                     >
-                                        <ListPlus aria-hidden="true" />
+                                        <Icon
+                                            icon={TaskAdd01Icon}
+                                            aria-hidden="true"
+                                        />
                                         Créer une action{" "}
                                         <span className="sr-only">
                                             à partir de : {text.title}
@@ -115,7 +124,7 @@ export function RegulatoryNewsCard({
     return (
         <Card>
             <BlockHeader
-                icon={Newspaper}
+                icon={NewsIcon}
                 title="Veille réglementaire"
                 seeAll={{ href: seeAllHref, label: "veille réglementaire" }}
             />
