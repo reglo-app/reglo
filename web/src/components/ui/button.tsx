@@ -4,22 +4,28 @@ import { Slot } from "radix-ui";
 
 import { cn } from "@/lib/utils";
 
+/**
+ * Light white edge inside the filled buttons, always shown. Drawn as an
+ * inset ring (a box-shadow), not an outline: the outline stays free for the
+ * keyboard focus ring.
+ */
+const FILLED_EDGE = "inset-ring-2 inset-ring-white/25";
+
 const buttonVariants = cva(
     "inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-base font-medium whitespace-nowrap transition-[color,background-color,border-color,filter] duration-200 select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
     {
         variants: {
             variant: {
                 // Primary action: one per page header.
-                default: "bg-brand-gradient text-white hover:brightness-90",
+                default: `bg-brand-gradient text-white hover:brightness-90 ${FILLED_EDGE}`,
                 // Highlight action (charter: yellow fill with teal text).
-                highlight:
-                    "bg-brand-yellow text-brand-teal hover:bg-brand-yellow/85",
+                highlight: `bg-brand-yellow text-brand-teal hover:bg-brand-yellow/85 ${FILLED_EDGE}`,
                 secondary: "bg-teal-50 text-ink hover:bg-green-50",
                 // Bordered at rest, very light green on hover (no border
                 // change on hover, anywhere: only the fill or the shadow).
                 outline: "border-border bg-white text-ink hover:bg-green-50",
                 ghost: "text-ink hover:bg-green-50",
-                destructive: "bg-danger text-white hover:bg-danger-700",
+                destructive: `bg-danger text-white hover:bg-danger-700 ${FILLED_EDGE}`,
                 // Secondary destructive action in a list (cancel, remove).
                 "destructive-outline":
                     "border-danger bg-white text-danger hover:bg-danger-50",
