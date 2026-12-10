@@ -8,7 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import type { CurrentUser } from "@/lib/api";
 import { updateProfile, type ProfileState } from "@/lib/profile/actions";
-import { AlertCircleIcon, Loading03Icon } from "@hugeicons/core-free-icons";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 export type ProfileFormProps = {
@@ -82,14 +82,7 @@ export function ProfileForm({
             />
 
             <div>
-                <Button type="submit" disabled={isPending}>
-                    {isPending && (
-                        <Icon
-                            icon={Loading03Icon}
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
+                <Button loading={isPending} type="submit">
                     {isPending ? "Enregistrement…" : "Enregistrer"}
                 </Button>
             </div>

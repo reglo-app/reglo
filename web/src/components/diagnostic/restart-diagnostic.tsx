@@ -15,11 +15,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { restartDiagnostic } from "@/lib/diagnostic/actions";
-import {
-    AlertCircleIcon,
-    Loading03Icon,
-    RotateLeft01Icon,
-} from "@hugeicons/core-free-icons";
+import { AlertCircleIcon, RotateLeft01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 /**
@@ -84,15 +80,10 @@ export function RestartDiagnosticButton({
                             Annuler
                         </Button>
                     </DialogClose>
-                    <Button disabled={isPending} onClick={confirm}>
-                        {isPending && (
-                            <Icon
-                                icon={Loading03Icon}
-                                aria-hidden="true"
-                                className="animate-spin"
-                            />
-                        )}
-                        Commencer le nouveau diagnostic
+                    <Button loading={isPending} onClick={confirm}>
+                        {isPending
+                            ? "Préparation…"
+                            : "Commencer le nouveau diagnostic"}
                     </Button>
                 </DialogFooter>
             </DialogContent>

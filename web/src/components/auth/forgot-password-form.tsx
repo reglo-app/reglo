@@ -9,7 +9,6 @@ import type { ResendState } from "@/lib/auth/activation";
 import { requestPasswordReset } from "@/lib/auth/password-reset";
 import {
     AlertCircleIcon,
-    Loading03Icon,
     MailValidation01Icon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
@@ -72,18 +71,11 @@ export function ForgotPasswordForm({
             </div>
 
             <Button
+                loading={isPending}
                 type="submit"
                 size="lg"
-                disabled={isPending}
                 className="text-base transition duration-200"
             >
-                {isPending && (
-                    <Icon
-                        icon={Loading03Icon}
-                        aria-hidden="true"
-                        className="animate-spin"
-                    />
-                )}
                 {isPending ? "Envoi…" : "Recevoir un lien"}
             </Button>
         </form>

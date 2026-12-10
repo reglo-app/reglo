@@ -83,6 +83,13 @@ export function Showcase() {
                         <Icon icon={PlusSignIcon} />
                     </Button>
                     <Button disabled>Désactivé</Button>
+                    <Button loading>Connexion…</Button>
+                    <Button variant="outline" loading>
+                        Envoi…
+                    </Button>
+                    <Button variant="destructive" loading>
+                        Suppression…
+                    </Button>
                 </div>
             </Section>
 

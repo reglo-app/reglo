@@ -336,21 +336,16 @@ export function DiagnosticWizard({
                         {canEdit && (
                             <Button
                                 onClick={confirm}
-                                disabled={missing.length > 0 || isSubmitting}
+                                loading={isSubmitting}
+                                disabled={missing.length > 0}
                             >
-                                {isSubmitting ? (
-                                    <Icon
-                                        icon={Loading03Icon}
-                                        aria-hidden="true"
-                                        className="animate-spin"
-                                    />
-                                ) : (
-                                    <Icon
-                                        icon={TaskDone01Icon}
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                Valider le diagnostic
+                                <Icon
+                                    icon={TaskDone01Icon}
+                                    aria-hidden="true"
+                                />
+                                {isSubmitting
+                                    ? "Validation…"
+                                    : "Valider le diagnostic"}
                             </Button>
                         )}
                     </Footer>

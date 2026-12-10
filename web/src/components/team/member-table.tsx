@@ -50,7 +50,6 @@ import {
     ArrowRight01Icon,
     ArrowUp02Icon,
     ArrowUpDownIcon,
-    Loading03Icon,
     MoreVerticalIcon,
     Search01Icon,
     UserRemove01Icon,
@@ -458,18 +457,11 @@ export function MemberTable({
                             </Button>
                         </DialogClose>
                         <Button
+                            loading={isRemoving}
                             variant="destructive"
-                            disabled={isRemoving}
                             onClick={confirmRemoval}
                         >
-                            {isRemoving && (
-                                <Icon
-                                    icon={Loading03Icon}
-                                    aria-hidden="true"
-                                    className="animate-spin"
-                                />
-                            )}
-                            Retirer de l&apos;équipe
+                            {isRemoving ? "Retrait…" : "Retirer de l'équipe"}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

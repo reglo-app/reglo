@@ -23,7 +23,6 @@ import {
 import {
     AlertCircleIcon,
     CheckmarkCircle02Icon,
-    Loading03Icon,
     ViewIcon,
     ViewOffSlashIcon,
 } from "@hugeicons/core-free-icons";
@@ -272,20 +271,13 @@ export function LoginForm({
             </div>
 
             <Button
+                loading={isPending}
                 type="submit"
                 size="lg"
-                disabled={isPending}
                 // Same hover transition as the dashboard action (`transition`
                 // also animates the brightness).
                 className="text-base transition duration-200"
             >
-                {isPending && (
-                    <Icon
-                        icon={Loading03Icon}
-                        aria-hidden="true"
-                        className="animate-spin"
-                    />
-                )}
                 {isPending ? "Connexion…" : "Se connecter"}
             </Button>
         </form>

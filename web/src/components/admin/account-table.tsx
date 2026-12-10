@@ -58,7 +58,6 @@ import {
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
-    Loading03Icon,
     MoreVerticalIcon,
     PencilEdit02Icon,
     RotateRight01Icon,
@@ -385,18 +384,13 @@ export function AccountTable({
                             </Button>
                         </DialogClose>
                         <Button
+                            loading={isRemoving}
                             variant="destructive"
-                            disabled={isRemoving}
                             onClick={confirmRemoval}
                         >
-                            {isRemoving && (
-                                <Icon
-                                    icon={Loading03Icon}
-                                    aria-hidden="true"
-                                    className="animate-spin"
-                                />
-                            )}
-                            Supprimer le compte
+                            {isRemoving
+                                ? "Suppression…"
+                                : "Supprimer le compte"}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

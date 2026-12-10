@@ -12,11 +12,7 @@ import {
     resendInvitation,
     type InvitationActionState,
 } from "@/lib/team/actions";
-import {
-    Cancel01Icon,
-    Loading03Icon,
-    RotateRight01Icon,
-} from "@hugeicons/core-free-icons";
+import { Cancel01Icon, RotateRight01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 export type InvitationListProps = {
@@ -111,17 +107,10 @@ function InvitationRow({
                             ),
                         )
                     }
+                    loading={isResending}
                 >
-                    {isResending ? (
-                        <Icon
-                            icon={Loading03Icon}
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    ) : (
-                        <Icon icon={RotateRight01Icon} aria-hidden="true" />
-                    )}
-                    Renvoyer
+                    <Icon icon={RotateRight01Icon} aria-hidden="true" />
+                    {isResending ? "Envoi…" : "Renvoyer"}
                 </Button>
                 <Button
                     variant="destructive-outline"
@@ -135,17 +124,10 @@ function InvitationRow({
                             ),
                         )
                     }
+                    loading={isCancelling}
                 >
-                    {isCancelling ? (
-                        <Icon
-                            icon={Loading03Icon}
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    ) : (
-                        <Icon icon={Cancel01Icon} aria-hidden="true" />
-                    )}
-                    Annuler
+                    <Icon icon={Cancel01Icon} aria-hidden="true" />
+                    {isCancelling ? "Annulation…" : "Annuler"}
                 </Button>
             </div>
         </li>

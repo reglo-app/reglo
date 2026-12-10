@@ -30,7 +30,7 @@ import {
     type Member,
 } from "@/lib/api/types";
 import { DOMAIN_KEYS, DOMAINS, type DomainKey } from "@/lib/domains";
-import { AlertCircleIcon, Loading03Icon } from "@hugeicons/core-free-icons";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 export const TITLE_MAX_LENGTH = 120;
@@ -267,14 +267,7 @@ export function ActionForm({
                         Annuler
                     </Link>
                 </Button>
-                <Button type="submit" disabled={isPending}>
-                    {isPending && (
-                        <Icon
-                            icon={Loading03Icon}
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
+                <Button loading={isPending} type="submit">
                     {isPending
                         ? "Enregistrement…"
                         : action
