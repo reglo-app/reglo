@@ -68,8 +68,11 @@
     --radius-md: 8px;
     --radius-lg: 12px;
     --radius-xl: 16px;
-    /* Topbar controls (search, menu toggle, notifications, account). */
+    /* Small bordered controls ("Tout voir"). */
     --radius-control: 6px;
+    /* Topbar controls (menu toggle, notifications); the search field is
+       rounded-xl and the account button a pill. */
+    --radius-toolbar: 10px;
     --shadow-overlay: 0 8px 32px rgba(11, 62, 63, 0.18);
     /* Login: form panel sliding over the brand panel like a drawer. */
     --shadow-drawer: -16px 0 48px rgba(7, 42, 43, 0.35);
@@ -77,21 +80,22 @@
     --shadow-panel: -2px 0 12px rgba(7, 42, 43, 0.18);
 }
 
-/* App sidebar: brand gradient from very dark teal to green, top to bottom,
-   with a faint blue glow. Text on it: white (90% at least for body text). */
+/* App sidebar: brand gradient from green at the top to very dark teal at
+   the bottom, with a faint blue glow rising from the bottom. Text on it:
+   white (90% at least for body text). */
 @utility bg-sidebar {
     background-color: var(--color-teal-900);
     background-image:
         radial-gradient(
-            ellipse 80% 40% at 10% 0%,
-            rgba(163, 206, 255, 0.14),
-            transparent 70%
+            ellipse 62% 100% at 75% 170%,
+            rgba(163, 206, 255, 0.18),
+            transparent 100%
         ),
         linear-gradient(
             to bottom,
-            #041516,
-            var(--color-brand-teal) 55%,
-            var(--color-green-700)
+            var(--color-green-700),
+            var(--color-brand-teal) 45%,
+            #041516
         );
 }
 

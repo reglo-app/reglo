@@ -22,7 +22,14 @@ import { cn } from "@/lib/utils";
  * Blocks 1 and 2: the pillar score (ring in the domain colour, level,
  * trend) and its score per diagnostic theme, weakest first.
  */
-export function DomainScoreCard({ detail }: { detail: DomainDetail }) {
+export function DomainScoreCard({
+    detail,
+    linkToDomain = false,
+}: {
+    detail: DomainDetail;
+    /** Adds "Tout voir" towards the pillar page (dashboard "Par domaine"). */
+    linkToDomain?: boolean;
+}) {
     const { label } = DOMAINS[detail.domain];
 
     if (detail.score === null) {
@@ -46,7 +53,15 @@ export function DomainScoreCard({ detail }: { detail: DomainDetail }) {
 
     return (
         <Card>
-            <BlockHeader icon={Gauge} title={`Score ${label}`} />
+            <BlockHeader
+                icon={Gauge}
+                title={`Score ${label}`}
+                seeAll={
+                    linkToDomain
+                        ? { href: `/domains/${detail.domain}`, label }
+                        : undefined
+                }
+            />
             <CardContent className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                 <div
                     className={cn(

@@ -9,7 +9,13 @@ import {
     AlertsCard,
     UpcomingActionsCard,
 } from "@/components/dashboard/dashboard-lists";
+import {
+    DashboardTabs,
+    parseDashboardView,
+} from "@/components/dashboard/dashboard-tabs";
 import { ScoreOverview } from "@/components/dashboard/score-overview";
+import { DiagnosticHistory } from "@/components/diagnostic/diagnostic-history";
+import { DomainScoreCard } from "@/components/domain/domain-blocks";
 import { RegulatoryNewsCard } from "@/components/news/regulatory-news";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -19,6 +25,7 @@ import { withActionsOverview } from "@/lib/action-plan/overview";
 import { api, canEdit } from "@/lib/api";
 import { withDiagnosticScore } from "@/lib/diagnostic/result";
 import { withDocumentAlerts } from "@/lib/documents/alerts";
+import { DOMAIN_KEYS } from "@/lib/domains";
 import { loadRegulatoryTexts } from "@/lib/news/load";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
@@ -131,9 +138,55 @@ function DashboardSkeleton() {
     );
 }
 
-/** "Bonjour Camille", with the organization in the description. */
-async function DashboardHeader() {
-    const user = await api.getCurrentUser();
+/** "Par domaine": the score of each pillar and its weakest themes. */
+async function DomainsView() {
+    const details = await Promise.all(
+        DOMAIN_KEYS.map((domain) => api.getDomainDetail(domain)),
+    );
+    return (
+        <div className="flex flex-col gap-4">
+            {details.map((detail) => (
+                <DomainScoreCard
+                    key={detail.domain}
+                    detail={detail}
+                    linkToDomain
+                />
+            ))}
+        </div>
+    );
+}
+
+/** "Historique": the submitted diagnostics, as on their own page (US-07). */
+async function HistoryView() {
+    const [user, diagnostics] = await Promise.all([
+        api.getCurrentUser(),
+        api.getDiagnosticHistory(),
+    ]);
+    return (
+        <DiagnosticHistory
+            diagnostics={diagnostics}
+            canEdit={canEdit(user.role)}
+        />
+    );
+}
+
+async function DashboardView({ searchParams }: { searchParams: SearchParams }) {
+    const view = parseDashboardView((await searchParams).vue);
+    if (view === "domaines") return <DomainsView />;
+    if (view === "historique") return <HistoryView />;
+    return <DashboardContent />;
+}
+
+/** "Bonjour Camille", the organization in the description, the views. */
+async function DashboardHeader({
+    searchParams,
+}: {
+    searchParams: SearchParams;
+}) {
+    const [user, params] = await Promise.all([
+        api.getCurrentUser(),
+        searchParams,
+    ]);
     return (
         <PageHeader
             title={user.firstName ? `Bonjour ${user.firstName}` : "Bonjour"}
@@ -142,11 +195,16 @@ async function DashboardHeader() {
                     ? `Voici où en est ${user.organization.name} sur les quatre domaines QHSE.`
                     : "Votre situation sur les quatre domaines QHSE."
             }
+            action={<DashboardTabs current={parseDashboardView(params.vue)} />}
         />
     );
 }
 
-export default function DashboardPage() {
+type SearchParams = PageProps<"/dashboard">["searchParams"];
+
+export default function DashboardPage({
+    searchParams,
+}: PageProps<"/dashboard">) {
     return (
         <>
             <Suspense
@@ -157,10 +215,10 @@ export default function DashboardPage() {
                     />
                 }
             >
-                <DashboardHeader />
+                <DashboardHeader searchParams={searchParams} />
             </Suspense>
             <Suspense fallback={<DashboardSkeleton />}>
-                <DashboardContent />
+                <DashboardView searchParams={searchParams} />
             </Suspense>
         </>
     );

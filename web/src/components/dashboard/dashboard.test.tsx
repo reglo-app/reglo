@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { Newspaper } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
@@ -8,6 +8,10 @@ import {
     AlertsCard,
     UpcomingActionsCard,
 } from "@/components/dashboard/dashboard-lists";
+import {
+    DashboardTabs,
+    parseDashboardView,
+} from "@/components/dashboard/dashboard-tabs";
 import {
     ScoreOverview,
     scoreLevel,
@@ -197,5 +201,31 @@ describe("ComingSoonCard", () => {
         ).toBeInTheDocument();
         expect(screen.getByText("Bientôt disponible")).toBeVisible();
         expect(screen.queryByRole("link")).toBeNull();
+    });
+});
+
+describe("DashboardTabs", () => {
+    it("links the three views and marks the current one", () => {
+        render(<DashboardTabs current="domaines" />);
+        const nav = screen.getByRole("navigation", {
+            name: "Vues du tableau de bord",
+        });
+        expect(within(nav).getAllByRole("link")).toHaveLength(3);
+        expect(
+            within(nav).getByRole("link", { name: "Vue d'ensemble" }),
+        ).toHaveAttribute("href", "/dashboard");
+        expect(
+            within(nav).getByRole("link", { name: "Par domaine" }),
+        ).toHaveAttribute("aria-current", "page");
+        expect(
+            within(nav).getByRole("link", { name: "Historique" }),
+        ).not.toHaveAttribute("aria-current");
+    });
+
+    it("falls back to the overview for an unknown view", () => {
+        expect(parseDashboardView("historique")).toBe("historique");
+        expect(parseDashboardView("finance")).toBe("ensemble");
+        expect(parseDashboardView(undefined)).toBe("ensemble");
+        expect(parseDashboardView(["domaines"])).toBe("ensemble");
     });
 });
