@@ -53,7 +53,7 @@ export function UserMenu({
                         ? `Menu de ${fullName}, ${organizationName}`
                         : `Menu de ${fullName}`
                 }
-                className="flex items-center gap-1.5 rounded-full border border-border bg-white p-[3px] pr-2 shadow-xs transition-colors duration-200 hover:brightness-98 aria-expanded:bg-green-10"
+                className="flex items-center gap-1.5 rounded-full border border-border bg-white p-[3px] pr-2 shadow-xs transition-[filter] duration-200 hover:brightness-98 aria-expanded:brightness-98"
             >
                 <UserAvatar user={avatar} fullName={fullName} />
                 <Icon
