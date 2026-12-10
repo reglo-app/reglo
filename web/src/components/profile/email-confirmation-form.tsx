@@ -12,7 +12,6 @@ import {
 import {
     AlertCircleIcon,
     CheckmarkCircle02Icon,
-    Loading03Icon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
@@ -70,18 +69,12 @@ export function EmailConfirmationForm({
 
             <input type="hidden" name="token" value={token} />
             <Button
+                loading={isPending}
                 type="submit"
                 size="lg"
                 disabled={isPending || state.expired}
                 className="text-base"
             >
-                {isPending && (
-                    <Icon
-                        icon={Loading03Icon}
-                        aria-hidden="true"
-                        className="animate-spin"
-                    />
-                )}
                 {isPending ? "Confirmation…" : "Confirmer ma nouvelle adresse"}
             </Button>
         </form>

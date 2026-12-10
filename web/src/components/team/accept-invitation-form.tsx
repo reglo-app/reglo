@@ -15,7 +15,6 @@ import {
 import type { InvitationDetails } from "@/lib/team/api";
 import {
     AlertCircleIcon,
-    Loading03Icon,
     ViewIcon,
     ViewOffSlashIcon,
 } from "@hugeicons/core-free-icons";
@@ -148,18 +147,11 @@ export function AcceptInvitationForm({
             </Button>
 
             <Button
+                loading={isPending}
                 type="submit"
                 size="lg"
-                disabled={isPending}
                 className="text-base"
             >
-                {isPending && (
-                    <Icon
-                        icon={Loading03Icon}
-                        aria-hidden="true"
-                        className="animate-spin"
-                    />
-                )}
                 {isPending ? "Création du compte…" : "Rejoindre l'équipe"}
             </Button>
         </form>

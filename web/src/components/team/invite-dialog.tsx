@@ -26,11 +26,7 @@ import {
     type InviteField,
     type InviteState,
 } from "@/lib/team/actions";
-import {
-    AlertCircleIcon,
-    Loading03Icon,
-    UserAdd01Icon,
-} from "@hugeicons/core-free-icons";
+import { AlertCircleIcon, UserAdd01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 export type InviteDialogProps = {
@@ -175,14 +171,7 @@ function InviteForm({
             </div>
 
             <div className="flex justify-end">
-                <Button type="submit" disabled={isPending}>
-                    {isPending && (
-                        <Icon
-                            icon={Loading03Icon}
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
+                <Button loading={isPending} type="submit">
                     {isPending ? "Envoi…" : "Envoyer l'invitation"}
                 </Button>
             </div>

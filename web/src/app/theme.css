@@ -93,6 +93,20 @@
             background-color: var(--color-border);
         }
     }
+
+    /* Loading button: a band of light crosses it from left to right, then
+       a short pause. The band starts out of the button on the left (it is
+       half as wide, at left: -50%) and ends out of it on the right. */
+    --animate-button-shimmer: button-shimmer 1.6s ease-in-out infinite;
+    @keyframes button-shimmer {
+        0% {
+            transform: translateX(0) skewX(-20deg);
+        }
+        75%,
+        100% {
+            transform: translateX(400%) skewX(-20deg);
+        }
+    }
 }
 
 /* App sidebar: brand gradient from green at the top to very dark teal at
