@@ -1,5 +1,3 @@
-import { Check } from "lucide-react";
-
 import { StatusControl } from "@/components/action-plan/action-controls";
 import { DueBadge, StatusBadge } from "@/components/action-plan/action-list";
 import { DomainBadge } from "@/components/domain-badge";
@@ -16,6 +14,8 @@ import {
 } from "@/lib/api/types";
 import { formatDate, formatDueIn } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const timeFormatter = new Intl.DateTimeFormat("fr-FR", {
     hour: "2-digit",
@@ -129,7 +129,10 @@ export function ActionDetailView({
                                         )}
                                     >
                                         {index < current ? (
-                                            <Check className="size-3.5" />
+                                            <Icon
+                                                icon={Tick02Icon}
+                                                className="size-3.5"
+                                            />
                                         ) : (
                                             index + 1
                                         )}

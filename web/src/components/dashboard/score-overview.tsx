@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronRight, ClipboardCheck, Gauge } from "lucide-react";
 
 import { BlockHeader } from "@/components/dashboard/block";
 import { ScoreRing, Trend, scoreLevel } from "@/components/score";
@@ -12,10 +11,16 @@ import {
     DOMAINS,
 } from "@/lib/domains";
 import { cn } from "@/lib/utils";
+import {
+    ArrowRight01Icon,
+    DashboardSpeed01Icon,
+    TaskDone01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /** One QHSE pillar: name, score, trend and a bar in its colour. */
 function DomainTile(score: DomainScore) {
-    const { label, icon: Icon } = DOMAINS[score.domain];
+    const { label, icon: domainIcon } = DOMAINS[score.domain];
     return (
         <li className="flex">
             <Link
@@ -24,6 +29,7 @@ function DomainTile(score: DomainScore) {
             >
                 <span className="flex items-center gap-2 text-sm font-medium text-ink">
                     <Icon
+                        icon={domainIcon}
                         aria-hidden="true"
                         className={cn(
                             "size-5 shrink-0",
@@ -31,7 +37,8 @@ function DomainTile(score: DomainScore) {
                         )}
                     />
                     <span className="flex-1">{label}</span>
-                    <ChevronRight
+                    <Icon
+                        icon={ArrowRight01Icon}
                         aria-hidden="true"
                         className="size-4 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100"
                     />
@@ -77,7 +84,11 @@ export function ScoreOverview({
         return (
             <Card tone="brand">
                 <CardContent className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                    <ClipboardCheck aria-hidden="true" className="size-8" />
+                    <Icon
+                        icon={TaskDone01Icon}
+                        aria-hidden="true"
+                        className="size-8"
+                    />
                     <h2 className="flex-1 text-lg font-semibold">
                         {hasDraft
                             ? "Terminez votre premier diagnostic"
@@ -97,7 +108,7 @@ export function ScoreOverview({
 
     return (
         <Card>
-            <BlockHeader icon={Gauge} title="Score QHSE" />
+            <BlockHeader icon={DashboardSpeed01Icon} title="Score QHSE" />
             <CardContent className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                 {/* Global score: ring on the brand gradient. */}
                 <div className="relative isolate flex flex-col items-center justify-center gap-3 overflow-hidden rounded-lg bg-brand-gradient p-6 text-white">

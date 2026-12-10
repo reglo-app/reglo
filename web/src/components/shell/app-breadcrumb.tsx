@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { DOMAIN_ICON_CLASSES } from "@/lib/domains";
 import { getBreadcrumb } from "@/lib/navigation";
+import { Icon } from "@/components/ui/icon";
 
 /** `[icon] Section / [icon] Page / Detail`, built from the current path. */
 function AppBreadcrumbContent() {
@@ -23,12 +24,13 @@ function AppBreadcrumbContent() {
         <Breadcrumb className="min-w-0">
             <BreadcrumbList className="flex-nowrap">
                 {crumbs.map((crumb, index) => {
-                    const Icon = crumb.icon;
+                    const itemIcon = crumb.icon;
                     const isLast = index === crumbs.length - 1;
                     const content = (
                         <>
-                            {Icon && (
+                            {itemIcon && (
                                 <Icon
+                                    icon={itemIcon}
                                     aria-hidden="true"
                                     className={
                                         crumb.domain &&

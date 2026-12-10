@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { CircleAlert, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/profile/form-field";
@@ -9,6 +8,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import type { CurrentUser } from "@/lib/api";
 import { updateProfile, type ProfileState } from "@/lib/profile/actions";
+import { AlertCircleIcon, Loading03Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type ProfileFormProps = {
     user: Pick<CurrentUser, "firstName" | "lastName" | "jobTitle">;
@@ -51,7 +52,7 @@ export function ProfileForm({
         <form action={formAction} className="flex flex-col gap-5" noValidate>
             {state.error && (
                 <Alert variant="destructive" id="profile-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -83,7 +84,8 @@ export function ProfileForm({
             <div>
                 <Button type="submit" disabled={isPending}>
                     {isPending && (
-                        <LoaderCircle
+                        <Icon
+                            icon={Loading03Icon}
                             aria-hidden="true"
                             className="animate-spin"
                         />

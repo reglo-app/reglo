@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Command, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +10,8 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
+import { CommandIcon, Search01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * Topbar search: a trigger that looks like a field and opens a search popup
@@ -53,12 +54,13 @@ export function SearchDialog() {
                     aria-keyshortcuts="Control+K Meta+K"
                     className="w-auto justify-start font-normal text-ink-muted md:w-64"
                 >
-                    <Search />
+                    <Icon icon={Search01Icon} />
                     <span className="hidden md:inline">Rechercher…</span>
                     <kbd className="ml-auto hidden items-center gap-0.5 rounded-sm border border-border px-1.5 font-mono text-xs text-ink-muted md:inline-flex">
                         {isApple ? (
                             <>
-                                <Command
+                                <Icon
+                                    icon={CommandIcon}
                                     aria-label="Commande"
                                     className="size-3!"
                                 />
@@ -81,7 +83,8 @@ export function SearchDialog() {
                     className="relative border-b border-border"
                     onSubmit={(event) => event.preventDefault()}
                 >
-                    <Search
+                    <Icon
+                        icon={Search01Icon}
                         aria-hidden="true"
                         className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-muted"
                     />

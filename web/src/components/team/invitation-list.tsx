@@ -1,7 +1,6 @@
 "use client";
 
 import { useTransition } from "react";
-import { LoaderCircle, RotateCw, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +12,12 @@ import {
     resendInvitation,
     type InvitationActionState,
 } from "@/lib/team/actions";
+import {
+    Cancel01Icon,
+    Loading03Icon,
+    RotateRight01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type InvitationListProps = {
     invitations: Invitation[];
@@ -108,12 +113,13 @@ function InvitationRow({
                     }
                 >
                     {isResending ? (
-                        <LoaderCircle
+                        <Icon
+                            icon={Loading03Icon}
                             aria-hidden="true"
                             className="animate-spin"
                         />
                     ) : (
-                        <RotateCw aria-hidden="true" />
+                        <Icon icon={RotateRight01Icon} aria-hidden="true" />
                     )}
                     Renvoyer
                 </Button>
@@ -131,12 +137,13 @@ function InvitationRow({
                     }
                 >
                     {isCancelling ? (
-                        <LoaderCircle
+                        <Icon
+                            icon={Loading03Icon}
                             aria-hidden="true"
                             className="animate-spin"
                         />
                     ) : (
-                        <X aria-hidden="true" />
+                        <Icon icon={Cancel01Icon} aria-hidden="true" />
                     )}
                     Annuler
                 </Button>

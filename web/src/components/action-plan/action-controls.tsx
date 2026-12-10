@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { ArrowLeft, ArrowRight, CircleAlert, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -19,6 +18,13 @@ import {
 import { changeActionStatus, deleteAction } from "@/lib/action-plan/actions";
 import { STATUS_LABELS, statusMoves } from "@/lib/action-plan/labels";
 import type { ActionStatus } from "@/lib/api/types";
+import {
+    AlertCircleIcon,
+    ArrowLeft02Icon,
+    ArrowRight02Icon,
+    Delete02Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * Moves the action to the next step, or back to the previous one. Shown
@@ -56,7 +62,7 @@ export function StatusControl({
                 {next && (
                     <Button disabled={isPending} onClick={() => move(next)}>
                         Passer à « {STATUS_LABELS[next]} »
-                        <ArrowRight aria-hidden="true" />
+                        <Icon icon={ArrowRight02Icon} aria-hidden="true" />
                     </Button>
                 )}
                 {previous && (
@@ -65,14 +71,14 @@ export function StatusControl({
                         disabled={isPending}
                         onClick={() => move(previous)}
                     >
-                        <ArrowLeft aria-hidden="true" />
+                        <Icon icon={ArrowLeft02Icon} aria-hidden="true" />
                         Revenir à « {STATUS_LABELS[previous]} »
                     </Button>
                 )}
             </div>
             {error && (
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{error}</AlertDescription>
                 </Alert>
             )}
@@ -107,7 +113,7 @@ export function DeleteActionButton({
         <Dialog onOpenChange={() => setError(null)}>
             <DialogTrigger asChild>
                 <Button variant="destructive-outline">
-                    <Trash2 aria-hidden="true" />
+                    <Icon icon={Delete02Icon} aria-hidden="true" />
                     Supprimer
                 </Button>
             </DialogTrigger>
@@ -121,7 +127,7 @@ export function DeleteActionButton({
                 </DialogHeader>
                 {error && (
                     <Alert variant="destructive">
-                        <CircleAlert aria-hidden="true" />
+                        <Icon icon={AlertCircleIcon} aria-hidden="true" />
                         <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 )}

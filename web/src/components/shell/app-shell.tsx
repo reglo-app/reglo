@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { AppBreadcrumb } from "@/components/shell/app-breadcrumb";
 import { SearchDialog } from "@/components/shell/search-dialog";
@@ -14,6 +13,12 @@ import {
     SheetTitle,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import {
+    Notification01Icon,
+    SidebarLeft01Icon,
+    SidebarLeftIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const COLLAPSED_KEY = "reglo.sidebar.collapsed";
 
@@ -88,7 +93,7 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                         aria-expanded={mobileOpen}
                         onClick={() => setMobileOpen(true)}
                     >
-                        <PanelLeftOpen />
+                        <Icon icon={SidebarLeftIcon} />
                     </Button>
                     <Button
                         variant="toolbar"
@@ -101,7 +106,11 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                         aria-expanded={!collapsed}
                         onClick={toggleCollapsed}
                     >
-                        {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+                        {collapsed ? (
+                            <Icon icon={SidebarLeftIcon} />
+                        ) : (
+                            <Icon icon={SidebarLeft01Icon} />
+                        )}
                     </Button>
 
                     <AppBreadcrumb />
@@ -113,7 +122,7 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                             size="toolbar-icon"
                             aria-label="Notifications"
                         >
-                            <Bell />
+                            <Icon icon={Notification01Icon} />
                         </Button>
                         {userMenu}
                     </div>

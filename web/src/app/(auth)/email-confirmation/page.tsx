@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CircleAlert } from "lucide-react";
 
 import { AuthHeading, AuthLayout } from "@/components/auth/auth-layout";
 import { EmailConfirmationForm } from "@/components/profile/email-confirmation-form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { checkEmailChangeToken } from "@/lib/profile/api";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = {
     title: "Nouvelle adresse e-mail",
@@ -48,7 +49,7 @@ async function ConfirmationContent({
             <>
                 <AuthHeading title="Nouvelle adresse e-mail" />
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>
                         La confirmation est impossible pour le moment. Réessayez
                         plus tard.

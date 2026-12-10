@@ -8,7 +8,6 @@ import {
     useState,
 } from "react";
 import Link from "next/link";
-import { CircleAlert, LoaderCircle } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -31,6 +30,8 @@ import {
     type Member,
 } from "@/lib/api/types";
 import { DOMAIN_KEYS, DOMAINS, type DomainKey } from "@/lib/domains";
+import { AlertCircleIcon, Loading03Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const TITLE_MAX_LENGTH = 120;
 export const DESCRIPTION_MAX_LENGTH = 2000;
@@ -149,7 +150,7 @@ export function ActionForm({
         >
             {state.error && (
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -268,7 +269,8 @@ export function ActionForm({
                 </Button>
                 <Button type="submit" disabled={isPending}>
                     {isPending && (
-                        <LoaderCircle
+                        <Icon
+                            icon={Loading03Icon}
                             aria-hidden="true"
                             className="animate-spin"
                         />
@@ -317,7 +319,8 @@ function Field({
                     id={`action-${name}-error`}
                     className="flex items-start gap-1.5 text-sm font-medium text-danger-700"
                 >
-                    <CircleAlert
+                    <Icon
+                        icon={AlertCircleIcon}
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0"
                     />

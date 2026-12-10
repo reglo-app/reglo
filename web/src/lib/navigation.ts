@@ -1,13 +1,12 @@
-import {
-    FileCheck,
-    GraduationCap,
-    LayoutDashboard,
-    Settings,
-    Users,
-    type LucideIcon,
-} from "lucide-react";
-
 import { DOMAIN_KEYS, DOMAINS, type DomainKey } from "@/lib/domains";
+import {
+    DashboardSquare01Icon,
+    FileValidationIcon,
+    Mortarboard02Icon,
+    Settings01Icon,
+    UserGroupIcon,
+} from "@hugeicons/core-free-icons";
+import { type IconSvg } from "@/components/ui/icon";
 
 /** A sub-page of a nav item: shown under its parent, without icon. */
 export type NavChild = {
@@ -22,7 +21,7 @@ export type NavChild = {
 export type NavItem = {
     href: string;
     label: string;
-    icon: LucideIcon;
+    icon: IconSvg;
     /** QHSE domain of the page, shown with its colour in the sidebar. */
     domain?: DomainKey;
     /** Sub-pages, visible in the sidebar only inside this branch. */
@@ -34,7 +33,7 @@ export type NavItem = {
 export const HOME_ITEM: NavItem = {
     href: "/dashboard",
     label: "Tableau de bord",
-    icon: LayoutDashboard,
+    icon: DashboardSquare01Icon,
     children: [
         {
             href: "/diagnostic",
@@ -66,14 +65,18 @@ export const NAV_SECTIONS: NavSection[] = [
     {
         items: [
             HOME_ITEM,
-            { href: "/documents", label: "Justificatifs", icon: FileCheck },
+            {
+                href: "/documents",
+                label: "Justificatifs",
+                icon: FileValidationIcon,
+            },
             {
                 href: "/trainings",
                 label: "Formations",
-                icon: GraduationCap,
+                icon: Mortarboard02Icon,
                 detailLabel: "Formation",
             },
-            { href: "/team", label: "Équipe", icon: Users },
+            { href: "/team", label: "Équipe", icon: UserGroupIcon },
         ],
     },
     {
@@ -92,7 +95,7 @@ export const NAV_ITEMS: NavItem[] = NAV_SECTIONS.flatMap((s) => s.items);
 export const SETTINGS_ITEM: NavItem = {
     href: "/settings",
     label: "Paramètres",
-    icon: Settings,
+    icon: Settings01Icon,
 };
 
 type Entry = NavChild & { item: NavItem; isChild: boolean };
@@ -135,7 +138,7 @@ export function findNavItem(pathname: string): NavItem | undefined {
 export type Crumb = {
     label: string;
     href: string;
-    icon?: LucideIcon;
+    icon?: IconSvg;
     domain?: DomainKey;
 };
 

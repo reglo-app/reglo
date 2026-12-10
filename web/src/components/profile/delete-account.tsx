@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useId, useState } from "react";
-import { CircleAlert, LoaderCircle, Trash2 } from "lucide-react";
 
 import { FormField } from "@/components/profile/form-field";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -18,6 +17,12 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { deleteAccount, type DeleteAccountState } from "@/lib/profile/actions";
+import {
+    AlertCircleIcon,
+    Delete02Icon,
+    Loading03Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * "Supprimer mon compte" (US-04): the password, then an explicit
@@ -38,7 +43,7 @@ export function DeleteAccountButton({
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <Button variant="destructive-outline" className="w-fit">
-                    <Trash2 aria-hidden="true" />
+                    <Icon icon={Delete02Icon} aria-hidden="true" />
                     Supprimer mon compte
                 </Button>
             </DialogTrigger>
@@ -84,7 +89,7 @@ function DeleteAccountForm({
         <form action={formAction} className="flex flex-col gap-5" noValidate>
             {state.error && (
                 <Alert variant="destructive" id="delete-account-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -135,7 +140,8 @@ function DeleteAccountForm({
                     disabled={!confirmed || isPending}
                 >
                     {isPending && (
-                        <LoaderCircle
+                        <Icon
+                            icon={Loading03Icon}
                             aria-hidden="true"
                             className="animate-spin"
                         />

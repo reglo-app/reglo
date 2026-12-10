@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { CircleAlert, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/profile/form-field";
@@ -13,6 +12,13 @@ import {
     type PasswordField,
     type PasswordState,
 } from "@/lib/profile/actions";
+import {
+    AlertCircleIcon,
+    Loading03Icon,
+    ViewIcon,
+    ViewOffSlashIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type PasswordFormProps = {
     /** E-mail of the account, given to password managers. */
@@ -56,7 +62,7 @@ export function PasswordForm({
         <form action={formAction} className="flex flex-col gap-5" noValidate>
             {state.error && (
                 <Alert variant="destructive" id="password-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -97,7 +103,8 @@ export function PasswordForm({
             <div className="flex flex-wrap items-center gap-3">
                 <Button type="submit" variant="outline" disabled={isPending}>
                     {isPending && (
-                        <LoaderCircle
+                        <Icon
+                            icon={Loading03Icon}
                             aria-hidden="true"
                             className="animate-spin"
                         />
@@ -111,9 +118,9 @@ export function PasswordForm({
                     onClick={() => setShowPasswords((shown) => !shown)}
                 >
                     {showPasswords ? (
-                        <EyeOff aria-hidden="true" />
+                        <Icon icon={ViewOffSlashIcon} aria-hidden="true" />
                     ) : (
-                        <Eye aria-hidden="true" />
+                        <Icon icon={ViewIcon} aria-hidden="true" />
                     )}
                     Afficher les mots de passe
                 </Button>

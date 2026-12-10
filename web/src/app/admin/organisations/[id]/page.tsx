@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, UserPlus } from "lucide-react";
 
 import { AccountDialog } from "@/components/admin/admin-form";
 import { AccountTable } from "@/components/admin/account-table";
@@ -14,6 +13,8 @@ import { orNotFoundWhenRefused } from "@/lib/admin/access";
 import { addUser } from "@/lib/admin/actions";
 import { api } from "@/lib/api";
 import { formatDate } from "@/lib/format";
+import { ArrowLeft02Icon, UserAdd01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Organisation" };
 
@@ -51,7 +52,9 @@ async function OrganizationContent({
                             description={`La personne reçoit un e-mail pour rejoindre ${organization.name}. Le lien est valable 48 heures.`}
                             submitLabel="Créer le compte"
                             action={addUser}
-                            icon={<UserPlus aria-hidden="true" />}
+                            icon={
+                                <Icon icon={UserAdd01Icon} aria-hidden="true" />
+                            }
                             organizationId={organization.id}
                             withRole
                         />
@@ -73,7 +76,11 @@ export default function OrganizationPage({
                 href="/admin"
                 className="link-underline mb-4 inline-flex items-center gap-1 text-green-700"
             >
-                <ArrowLeft aria-hidden="true" className="size-4" />
+                <Icon
+                    icon={ArrowLeft02Icon}
+                    aria-hidden="true"
+                    className="size-4"
+                />
                 Toutes les organisations
             </Link>
             <Suspense

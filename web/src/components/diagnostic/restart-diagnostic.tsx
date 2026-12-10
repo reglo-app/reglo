@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { CircleAlert, LoaderCircle, RotateCcw } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,12 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { restartDiagnostic } from "@/lib/diagnostic/actions";
+import {
+    AlertCircleIcon,
+    Loading03Icon,
+    RotateLeft01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * "Refaire un diagnostic" (US-07), confirmed in a dialog: a new draft with
@@ -54,7 +59,7 @@ export function RestartDiagnosticButton({
         >
             <DialogTrigger asChild>
                 <Button variant="outline">
-                    <RotateCcw aria-hidden="true" />
+                    <Icon icon={RotateLeft01Icon} aria-hidden="true" />
                     Refaire un diagnostic
                 </Button>
             </DialogTrigger>
@@ -69,7 +74,7 @@ export function RestartDiagnosticButton({
                 </DialogHeader>
                 {error && (
                     <Alert variant="destructive">
-                        <CircleAlert aria-hidden="true" />
+                        <Icon icon={AlertCircleIcon} aria-hidden="true" />
                         <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 )}
@@ -81,7 +86,8 @@ export function RestartDiagnosticButton({
                     </DialogClose>
                     <Button disabled={isPending} onClick={confirm}>
                         {isPending && (
-                            <LoaderCircle
+                            <Icon
+                                icon={Loading03Icon}
                                 aria-hidden="true"
                                 className="animate-spin"
                             />
