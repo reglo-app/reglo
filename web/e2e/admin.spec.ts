@@ -58,8 +58,9 @@ test("the interface switch goes from the back office to the user interface", asy
     await page.getByRole("menuitem", { name: "Interface utilisateur" }).click();
 
     await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
+    // The home page greets the user ("Bonjour Camille").
     await expect(
-        page.getByRole("heading", { level: 1, name: "Tableau de bord" }),
+        page.getByRole("heading", { level: 1, name: /^Bonjour/ }),
     ).toBeVisible();
 });
 
