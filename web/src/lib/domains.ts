@@ -1,10 +1,10 @@
 import {
-    BadgeCheck,
-    HardHat,
-    HeartPulse,
-    Leaf,
-    type LucideIcon,
-} from "lucide-react";
+    CheckmarkBadge01Icon,
+    HardHatIcon,
+    HealthIcon,
+    Leaf01Icon,
+} from "@hugeicons/core-free-icons";
+import { type IconSvg } from "@/components/ui/icon";
 
 /** The four QHSE pillars. Technical keys are shared with the API. */
 export const DOMAIN_KEYS = [
@@ -19,14 +19,18 @@ export type DomainKey = (typeof DOMAIN_KEYS)[number];
 export type Domain = {
     key: DomainKey;
     label: string;
-    icon: LucideIcon;
+    icon: IconSvg;
 };
 
 export const DOMAINS: Record<DomainKey, Domain> = {
-    quality: { key: "quality", label: "Qualité", icon: BadgeCheck },
-    hygiene: { key: "hygiene", label: "Hygiène-Santé", icon: HeartPulse },
-    safety: { key: "safety", label: "Sécurité", icon: HardHat },
-    environment: { key: "environment", label: "Environnement", icon: Leaf },
+    quality: { key: "quality", label: "Qualité", icon: CheckmarkBadge01Icon },
+    hygiene: { key: "hygiene", label: "Hygiène-Santé", icon: HealthIcon },
+    safety: { key: "safety", label: "Sécurité", icon: HardHatIcon },
+    environment: {
+        key: "environment",
+        label: "Environnement",
+        icon: Leaf01Icon,
+    },
 };
 
 /**

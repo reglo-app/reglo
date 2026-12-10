@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Search } from "lucide-react";
 
 import { useTableSearch } from "@/components/admin/use-table-search";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +16,8 @@ import {
 import { Pagination } from "@/components/team/member-table";
 import type { AdminOrganization } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
+import { Search01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const nameOf = (organization: AdminOrganization) => organization.name;
 
@@ -42,7 +43,8 @@ export function OrganizationTable({
                 </h2>
                 <div className="flex flex-wrap items-center gap-2">
                     <div className="relative w-full sm:w-64">
-                        <Search
+                        <Icon
+                            icon={Search01Icon}
                             aria-hidden="true"
                             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted"
                         />

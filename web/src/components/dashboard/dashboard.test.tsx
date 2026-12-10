@@ -1,5 +1,4 @@
 import { render, screen, within } from "@testing-library/react";
-import { Newspaper } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
 import { ComingSoonCard } from "@/components/dashboard/block";
@@ -17,6 +16,7 @@ import {
     scoreLevel,
 } from "@/components/dashboard/score-overview";
 import { mockActionsOverview, mockDashboardSummary } from "@/lib/api/mocks";
+import { NewsIcon } from "@hugeicons/core-free-icons";
 
 const summary = mockDashboardSummary;
 const today = summary.generatedAt;
@@ -188,7 +188,7 @@ describe("UpcomingActionsCard", () => {
 describe("ComingSoonCard", () => {
     it("says the block is not available instead of showing data", () => {
         render(
-            <ComingSoonCard icon={Newspaper} title="Veille réglementaire">
+            <ComingSoonCard icon={NewsIcon} title="Veille réglementaire">
                 Les dernières évolutions réglementaires.
             </ComingSoonCard>,
         );

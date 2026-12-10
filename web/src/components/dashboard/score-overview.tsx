@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronRight, ClipboardCheck } from "lucide-react";
 
 import { ScoreRing, Trend, scoreLevel } from "@/components/score";
 import { Button } from "@/components/ui/button";
@@ -11,10 +10,12 @@ import {
     DOMAINS,
 } from "@/lib/domains";
 import { cn } from "@/lib/utils";
+import { ArrowRight01Icon, TaskDone01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /** One QHSE pillar: name, score, trend and a bar in its colour. */
 function DomainTile(score: DomainScore) {
-    const { label, icon: Icon } = DOMAINS[score.domain];
+    const { label, icon: domainIcon } = DOMAINS[score.domain];
     return (
         <li className="flex">
             <Link
@@ -23,6 +24,7 @@ function DomainTile(score: DomainScore) {
             >
                 <span className="flex items-center gap-2 text-sm font-medium text-ink">
                     <Icon
+                        icon={domainIcon}
                         aria-hidden="true"
                         className={cn(
                             "size-5 shrink-0",
@@ -30,7 +32,8 @@ function DomainTile(score: DomainScore) {
                         )}
                     />
                     <span className="flex-1">{label}</span>
-                    <ChevronRight
+                    <Icon
+                        icon={ArrowRight01Icon}
                         aria-hidden="true"
                         className="size-4 text-ink-muted opacity-0 transition-opacity group-hover:opacity-100"
                     />
@@ -82,7 +85,11 @@ export function ScoreOverview({
         return (
             <Card tone="brand">
                 <CardContent className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                    <ClipboardCheck aria-hidden="true" className="size-8" />
+                    <Icon
+                        icon={TaskDone01Icon}
+                        aria-hidden="true"
+                        className="size-8"
+                    />
                     <h2 className="flex-1 text-lg font-semibold">
                         {hasDraft
                             ? "Terminez votre premier diagnostic"

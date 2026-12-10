@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { UserPlus } from "lucide-react";
 
 import { AccountDialog } from "@/components/admin/admin-form";
 import { AccountTable } from "@/components/admin/account-table";
@@ -10,6 +9,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { orNotFoundWhenRefused } from "@/lib/admin/access";
 import { inviteTeamMember } from "@/lib/admin/actions";
 import { api } from "@/lib/api";
+import { UserAdd01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Équipe Réglo" };
 
@@ -32,7 +33,7 @@ async function TeamContent() {
                         description="La personne reçoit un e-mail pour choisir son mot de passe, et accède au back office. Le lien est valable 48 heures."
                         submitLabel="Envoyer l'invitation"
                         action={inviteTeamMember}
-                        icon={<UserPlus aria-hidden="true" />}
+                        icon={<Icon icon={UserAdd01Icon} aria-hidden="true" />}
                     />
                 }
             />

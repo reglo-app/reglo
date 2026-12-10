@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Download, ExternalLink, LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +20,12 @@ import {
     formatLabel,
     previewKind,
 } from "@/lib/documents/documents";
+import {
+    Download01Icon,
+    LinkSquare02Icon,
+    Loading03Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * The name of a document: a click shows it, without leaving the list. Loaded
@@ -110,7 +115,10 @@ export function DocumentViewer({ document }: { document: EvidenceDocument }) {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    <ExternalLink aria-hidden="true" />
+                                    <Icon
+                                        icon={LinkSquare02Icon}
+                                        aria-hidden="true"
+                                    />
                                     Nouvel onglet
                                     <span className="sr-only">
                                         {" "}
@@ -122,7 +130,7 @@ export function DocumentViewer({ document }: { document: EvidenceDocument }) {
                     )}
                     <Button asChild>
                         <a href={fileUrl}>
-                            <Download aria-hidden="true" />
+                            <Icon icon={Download01Icon} aria-hidden="true" />
                             Télécharger
                         </a>
                     </Button>
@@ -186,7 +194,8 @@ function CsvPreview({
     if (state.status === "loading") {
         return (
             <NoPreview>
-                <LoaderCircle
+                <Icon
+                    icon={Loading03Icon}
                     aria-hidden="true"
                     className="mr-2 size-4 animate-spin"
                 />

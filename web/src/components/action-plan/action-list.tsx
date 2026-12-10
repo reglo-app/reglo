@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronRight, ListChecks, Plus } from "lucide-react";
 
 import { DomainBadge } from "@/components/domain-badge";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +7,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { personName, STATUS_LABELS } from "@/lib/action-plan/labels";
 import type { Action, ActionStatus } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
+import {
+    ArrowRight01Icon,
+    CheckListIcon,
+    PlusSignIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const STATUS_VARIANTS = {
     todo: "outline",
@@ -63,7 +68,8 @@ export function ActionList({ actions }: { actions: Action[] }) {
                                 </span>
                             </span>
                             <StatusBadge status={action.status} />
-                            <ChevronRight
+                            <Icon
+                                icon={ArrowRight01Icon}
                                 aria-hidden="true"
                                 className="size-4 shrink-0 text-ink-muted"
                             />
@@ -91,7 +97,8 @@ export function NoAction({ canEdit }: { canEdit: boolean }) {
     return (
         <Card>
             <CardContent className="flex flex-col items-center gap-3 py-8 text-center">
-                <ListChecks
+                <Icon
+                    icon={CheckListIcon}
                     aria-hidden="true"
                     className="size-8 text-green-700"
                 />
@@ -105,7 +112,7 @@ export function NoAction({ canEdit }: { canEdit: boolean }) {
                 {canEdit && (
                     <Button asChild>
                         <Link href="/actions/nouvelle">
-                            <Plus aria-hidden="true" />
+                            <Icon icon={PlusSignIcon} aria-hidden="true" />
                             Nouvelle action
                         </Link>
                     </Button>

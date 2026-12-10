@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { ArrowRight, Info, Plus } from "lucide-react";
 import { Suspense } from "react";
 
 import {
@@ -27,6 +26,12 @@ import { withDiagnosticScore } from "@/lib/diagnostic/result";
 import { withDocumentAlerts } from "@/lib/documents/alerts";
 import { DOMAIN_KEYS } from "@/lib/domains";
 import { loadRegulatoryTexts } from "@/lib/news/load";
+import {
+    ArrowRight02Icon,
+    InformationCircleIcon,
+    PlusSignIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
 
@@ -70,7 +75,7 @@ async function DashboardContent() {
             {/* The REGLO team: no client data, nothing to change. */}
             {user.organization === null && (
                 <Alert variant="info">
-                    <Info aria-hidden="true" />
+                    <Icon icon={InformationCircleIcon} aria-hidden="true" />
                     <AlertDescription>
                         Votre compte n&apos;appartient à aucune organisation :
                         ce tableau de bord reste vide et vous ne pouvez rien
@@ -93,11 +98,17 @@ async function DashboardContent() {
                             {current.draft ? (
                                 <>
                                     Poursuivre le diagnostic
-                                    <ArrowRight aria-hidden="true" />
+                                    <Icon
+                                        icon={ArrowRight02Icon}
+                                        aria-hidden="true"
+                                    />
                                 </>
                             ) : (
                                 <>
-                                    <Plus aria-hidden="true" />
+                                    <Icon
+                                        icon={PlusSignIcon}
+                                        aria-hidden="true"
+                                    />
                                     Faire un diagnostic
                                 </>
                             )}

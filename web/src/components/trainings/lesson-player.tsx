@@ -1,11 +1,4 @@
 import Link from "next/link";
-import {
-    ArrowLeft,
-    ArrowRight,
-    CircleCheck,
-    Circle,
-    ExternalLink,
-} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,6 +7,14 @@ import { formatDuration, LESSON_TYPE_LABELS } from "@/lib/trainings/filters";
 import { cn } from "@/lib/utils";
 
 import { LessonCompleteButton } from "./lesson-complete-button";
+import {
+    ArrowLeft02Icon,
+    ArrowRight02Icon,
+    CheckmarkCircle02Icon,
+    CircleIcon,
+    LinkSquare02Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 function lessonHref(courseId: string, lessonId: string): string {
     return `/trainings/${courseId}?lesson=${encodeURIComponent(lessonId)}`;
@@ -62,12 +63,14 @@ export function LessonPlayer({
                                         )}
                                     >
                                         {item.completed ? (
-                                            <CircleCheck
+                                            <Icon
+                                                icon={CheckmarkCircle02Icon}
                                                 aria-hidden="true"
                                                 className="mt-0.5 size-4 shrink-0 text-green-700"
                                             />
                                         ) : (
-                                            <Circle
+                                            <Icon
+                                                icon={CircleIcon}
                                                 aria-hidden="true"
                                                 className="mt-0.5 size-4 shrink-0 text-ink-muted"
                                             />
@@ -120,7 +123,10 @@ export function LessonPlayer({
                     {previous ? (
                         <Button asChild variant="outline">
                             <Link href={lessonHref(training.id, previous.id)}>
-                                <ArrowLeft aria-hidden="true" />
+                                <Icon
+                                    icon={ArrowLeft02Icon}
+                                    aria-hidden="true"
+                                />
                                 Leçon précédente
                             </Link>
                         </Button>
@@ -131,7 +137,10 @@ export function LessonPlayer({
                         <Button asChild>
                             <Link href={lessonHref(training.id, next.id)}>
                                 Leçon suivante
-                                <ArrowRight aria-hidden="true" />
+                                <Icon
+                                    icon={ArrowRight02Icon}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     )}
@@ -169,7 +178,11 @@ function LessonContent({ lesson }: { lesson: TrainingLesson }) {
                 >
                     Ouvrir le document PDF{" "}
                     <span className="sr-only">(nouvel onglet)</span>
-                    <ExternalLink aria-hidden="true" className="size-4" />
+                    <Icon
+                        icon={LinkSquare02Icon}
+                        aria-hidden="true"
+                        className="size-4"
+                    />
                 </a>
             )}
             {(lesson.keyPoints ?? []).length > 0 && (

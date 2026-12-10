@@ -2,7 +2,6 @@
 
 import { useId, useState, useTransition } from "react";
 import Link from "next/link";
-import { Download, Paperclip, Search, Unlink } from "lucide-react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
@@ -22,6 +21,13 @@ import { formatLabel } from "@/lib/documents/documents";
 import { formatDate } from "@/lib/format";
 
 import { DocumentViewer } from "./document-viewer";
+import {
+    Attachment01Icon,
+    Download01Icon,
+    Search01Icon,
+    Unlink01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type LinkedDocumentsProps = {
     /** Documents already linked, latest first. */
@@ -90,7 +96,10 @@ export function LinkedDocuments({
                                         href={`/document-files/${document.id}`}
                                         aria-label={`Télécharger ${document.name}`}
                                     >
-                                        <Download aria-hidden="true" />
+                                        <Icon
+                                            icon={Download01Icon}
+                                            aria-hidden="true"
+                                        />
                                         Télécharger
                                     </a>
                                 </Button>
@@ -103,7 +112,10 @@ export function LinkedDocuments({
                                         onClick={() => remove(document)}
                                         aria-label={`Retirer ${document.name}`}
                                     >
-                                        <Unlink aria-hidden="true" />
+                                        <Icon
+                                            icon={Unlink01Icon}
+                                            aria-hidden="true"
+                                        />
                                         Retirer
                                     </Button>
                                 )}
@@ -170,7 +182,7 @@ function DocumentPicker({
         >
             <DialogTrigger asChild>
                 <Button type="button" variant="outline" className="w-fit">
-                    <Paperclip aria-hidden="true" />
+                    <Icon icon={Attachment01Icon} aria-hidden="true" />
                     Joindre un justificatif
                 </Button>
             </DialogTrigger>
@@ -197,7 +209,8 @@ function DocumentPicker({
                                 Rechercher par nom
                             </label>
                             <div className="relative">
-                                <Search
+                                <Icon
+                                    icon={Search01Icon}
                                     aria-hidden="true"
                                     className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted"
                                 />

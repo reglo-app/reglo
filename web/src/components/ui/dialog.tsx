@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { XIcon } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 function Dialog({
     ...props
@@ -74,7 +75,7 @@ function DialogContent({
                             size="icon"
                             className="absolute top-2 right-2"
                         >
-                            <XIcon />
+                            <Icon icon={Cancel01Icon} />
                             <span className="sr-only">Fermer</span>
                         </Button>
                     </DialogPrimitive.Close>

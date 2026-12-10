@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useState, type ReactNode } from "react";
-import { CircleAlert, Eye, EyeOff, LoaderCircle } from "lucide-react";
 
 import { ResendActivationForm } from "@/components/auth/resend-activation-form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -14,6 +13,13 @@ import {
 } from "@/lib/auth/activation";
 import { storeActivatedEmail } from "@/lib/auth/activated-email";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password";
+import {
+    AlertCircleIcon,
+    Loading03Icon,
+    ViewIcon,
+    ViewOffSlashIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type ActivationFormProps = {
     token: string;
@@ -56,7 +62,7 @@ export function ActivationForm({
         return (
             <div className="flex flex-col gap-5">
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
                 {expired ?? <ResendActivationForm defaultEmail={email} />}
@@ -93,7 +99,7 @@ export function ActivationForm({
         >
             {state.error && (
                 <Alert variant="destructive" id="activation-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -132,9 +138,17 @@ export function ActivationForm({
                         className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-md text-ink-muted transition-colors hover:text-ink"
                     >
                         {showPassword ? (
-                            <EyeOff aria-hidden="true" className="size-5" />
+                            <Icon
+                                icon={ViewOffSlashIcon}
+                                aria-hidden="true"
+                                className="size-5"
+                            />
                         ) : (
-                            <Eye aria-hidden="true" className="size-5" />
+                            <Icon
+                                icon={ViewIcon}
+                                aria-hidden="true"
+                                className="size-5"
+                            />
                         )}
                     </button>
                 </div>
@@ -164,7 +178,11 @@ export function ActivationForm({
                 className="text-base transition duration-200"
             >
                 {isPending && (
-                    <LoaderCircle aria-hidden="true" className="animate-spin" />
+                    <Icon
+                        icon={Loading03Icon}
+                        aria-hidden="true"
+                        className="animate-spin"
+                    />
                 )}
                 {isPending ? pendingLabel : submitLabel}
             </Button>

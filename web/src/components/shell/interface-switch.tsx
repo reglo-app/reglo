@@ -1,13 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import {
-    Check,
-    ChevronsUpDown,
-    LayoutDashboard,
-    ShieldCheck,
-    type LucideIcon,
-} from "lucide-react";
 
 import {
     DropdownMenu,
@@ -15,22 +8,29 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+    DashboardSquare01Icon,
+    SecurityCheckIcon,
+    Tick02Icon,
+    UnfoldMoreIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon, type IconSvg } from "@/components/ui/icon";
 
 export type InterfaceKey = "admin" | "app";
 
 const INTERFACES: Record<
     InterfaceKey,
-    { label: string; href: string; icon: LucideIcon }
+    { label: string; href: string; icon: IconSvg }
 > = {
     admin: {
         label: "Interface administrateur",
         href: "/admin",
-        icon: ShieldCheck,
+        icon: SecurityCheckIcon,
     },
     app: {
         label: "Interface utilisateur",
         href: "/dashboard",
-        icon: LayoutDashboard,
+        icon: DashboardSquare01Icon,
     },
 };
 
@@ -39,7 +39,7 @@ const INTERFACES: Record<
  * API still checks the access to the back office.
  */
 export function InterfaceSwitch({ current }: { current: InterfaceKey }) {
-    const { label, icon: Icon } = INTERFACES[current];
+    const { label, icon: itemIcon } = INTERFACES[current];
 
     return (
         <DropdownMenu modal={false}>
@@ -48,9 +48,14 @@ export function InterfaceSwitch({ current }: { current: InterfaceKey }) {
                 aria-label={`${label} : changer d'interface`}
                 className="flex min-h-10 shrink-0 items-center gap-2 rounded-md border whitespace-nowrap border-border bg-white px-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-subtle aria-expanded:bg-green-50"
             >
-                <Icon aria-hidden="true" className="size-4 text-green-700" />
+                <Icon
+                    icon={itemIcon}
+                    aria-hidden="true"
+                    className="size-4 text-green-700"
+                />
                 <span className="hidden sm:inline">{label}</span>
-                <ChevronsUpDown
+                <Icon
+                    icon={UnfoldMoreIcon}
                     aria-hidden="true"
                     className="size-4 text-ink-muted"
                 />
@@ -66,10 +71,11 @@ export function InterfaceSwitch({ current }: { current: InterfaceKey }) {
                                 aria-current={isCurrent ? "page" : undefined}
                                 className="min-h-9 cursor-pointer gap-2 text-sm whitespace-nowrap"
                             >
-                                <item.icon aria-hidden="true" />
+                                <Icon icon={item.icon} aria-hidden="true" />
                                 {item.label}
                                 {isCurrent && (
-                                    <Check
+                                    <Icon
+                                        icon={Tick02Icon}
                                         aria-hidden="true"
                                         className="ml-auto text-green-700"
                                     />

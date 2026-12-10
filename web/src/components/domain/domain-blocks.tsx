@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ClipboardCheck, FileWarning, Gauge, ListChecks } from "lucide-react";
 
 import { BlockHeader, EmptyLine } from "@/components/dashboard/block";
 import { ValidityBadge } from "@/components/documents/document-validity";
@@ -17,6 +16,13 @@ import {
 } from "@/lib/domains";
 import { daysUntil, formatDueIn } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import {
+    CheckListIcon,
+    DashboardSpeed01Icon,
+    FileExclamationPointIcon,
+    TaskDone01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * Blocks 1 and 2: the pillar score (ring in the domain colour, level,
@@ -36,7 +42,11 @@ export function DomainScoreCard({
         return (
             <Card tone="brand">
                 <CardContent className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                    <ClipboardCheck aria-hidden="true" className="size-8" />
+                    <Icon
+                        icon={TaskDone01Icon}
+                        aria-hidden="true"
+                        className="size-8"
+                    />
                     <h2 className="flex-1 text-lg font-semibold">
                         Faites le diagnostic pour obtenir votre score {label}
                     </h2>
@@ -54,7 +64,7 @@ export function DomainScoreCard({
     return (
         <Card>
             <BlockHeader
-                icon={Gauge}
+                icon={DashboardSpeed01Icon}
                 title={`Score ${label}`}
                 seeAll={
                     linkToDomain
@@ -163,7 +173,7 @@ export function DomainActionsCard({
     return (
         <Card>
             <BlockHeader
-                icon={ListChecks}
+                icon={CheckListIcon}
                 title="Actions en cours"
                 seeAll={{ href: "/actions", label: "plan d'actions" }}
             />
@@ -214,7 +224,7 @@ export function ExpiringDocumentsCard({
     return (
         <Card>
             <BlockHeader
-                icon={FileWarning}
+                icon={FileExclamationPointIcon}
                 title="Justificatifs à renouveler"
                 seeAll={{
                     href: seeAllHref,

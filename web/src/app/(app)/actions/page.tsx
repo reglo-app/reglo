@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus } from "lucide-react";
 
 import { ActionFilters } from "@/components/action-plan/action-filters";
 import {
@@ -17,6 +16,8 @@ import {
     parseActionFilters,
 } from "@/lib/action-plan/filters";
 import { api, canEdit } from "@/lib/api";
+import { PlusSignIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Plan d'actions" };
 
@@ -55,7 +56,7 @@ async function ActionsContent({
                     (actions.length > 0 || filtered) && (
                         <Button asChild>
                             <Link href="/actions/nouvelle">
-                                <Plus aria-hidden="true" />
+                                <Icon icon={PlusSignIcon} aria-hidden="true" />
                                 Nouvelle action
                             </Link>
                         </Button>

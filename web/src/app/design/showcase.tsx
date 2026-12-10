@@ -1,6 +1,5 @@
 "use client";
 
-import { CircleCheck, Info, Plus, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 
 import { DomainBadge } from "@/components/domain-badge";
@@ -43,6 +42,13 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DOMAIN_KEYS, DOMAINS } from "@/lib/domains";
+import {
+    Alert02Icon,
+    CheckmarkCircle02Icon,
+    InformationCircleIcon,
+    PlusSignIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 function Section({
     title,
@@ -65,7 +71,7 @@ export function Showcase() {
             <Section title="Boutons">
                 <div className="flex flex-wrap items-center gap-3">
                     <Button>
-                        <Plus /> Action principale
+                        <Icon icon={PlusSignIcon} /> Action principale
                     </Button>
                     <Button variant="highlight">Mise en avant</Button>
                     <Button variant="secondary">Secondaire</Button>
@@ -74,7 +80,7 @@ export function Showcase() {
                     <Button variant="destructive">Supprimer</Button>
                     <Button variant="link">Lien</Button>
                     <Button size="icon" variant="outline" aria-label="Ajouter">
-                        <Plus />
+                        <Icon icon={PlusSignIcon} />
                     </Button>
                     <Button disabled>Désactivé</Button>
                 </div>
@@ -184,28 +190,28 @@ export function Showcase() {
             <Section title="Alertes">
                 <div className="flex max-w-2xl flex-col gap-3">
                     <Alert variant="info">
-                        <Info />
+                        <Icon icon={InformationCircleIcon} />
                         <AlertTitle>Information</AlertTitle>
                         <AlertDescription>
                             Une nouvelle réglementation concerne votre secteur.
                         </AlertDescription>
                     </Alert>
                     <Alert variant="success">
-                        <CircleCheck />
+                        <Icon icon={CheckmarkCircle02Icon} />
                         <AlertTitle>Diagnostic enregistré</AlertTitle>
                         <AlertDescription>
                             Vos réponses ont bien été sauvegardées.
                         </AlertDescription>
                     </Alert>
                     <Alert variant="warning">
-                        <TriangleAlert />
+                        <Icon icon={Alert02Icon} />
                         <AlertTitle>Justificatif bientôt expiré</AlertTitle>
                         <AlertDescription>
                             Le registre de sécurité expire dans 15 jours.
                         </AlertDescription>
                     </Alert>
                     <Alert variant="destructive">
-                        <TriangleAlert />
+                        <Icon icon={Alert02Icon} />
                         <AlertTitle>Une erreur est survenue</AlertTitle>
                         <AlertDescription>
                             Réessayez dans quelques instants.

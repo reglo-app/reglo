@@ -3,16 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-    ArrowLeft,
-    ArrowRight,
-    CircleAlert,
-    CircleCheck,
-    ClipboardCheck,
-    Cloud,
-    LoaderCircle,
-    Scale,
-} from "lucide-react";
 
 import { QuestionField } from "@/components/diagnostic/question-field";
 import { LinkedDocuments } from "@/components/documents/linked-documents";
@@ -50,6 +40,17 @@ import {
 } from "@/lib/domains";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import {
+    AlertCircleIcon,
+    ArrowLeft02Icon,
+    ArrowRight02Icon,
+    CheckmarkCircle02Icon,
+    CloudIcon,
+    JusticeScale01Icon,
+    Loading03Icon,
+    TaskDone01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 type Mode = "intro" | "questions" | "review" | "done";
 type SaveState = "idle" | "saving" | "saved" | "error";
@@ -202,7 +203,11 @@ export function DiagnosticWizard({
             <Panel>
                 <div className="flex flex-col items-start gap-5 py-6">
                     <span className="flex size-14 items-center justify-center rounded-full bg-green-50 text-green-700">
-                        <CircleCheck aria-hidden="true" className="size-8" />
+                        <Icon
+                            icon={CheckmarkCircle02Icon}
+                            aria-hidden="true"
+                            className="size-8"
+                        />
                     </span>
                     <h2
                         ref={headingRef}
@@ -274,7 +279,8 @@ export function DiagnosticWizard({
                         {missing.length > 0 && (
                             <ul className="flex flex-col divide-y divide-border rounded-lg border border-border">
                                 {missing.map((step) => {
-                                    const Icon = DOMAINS[step.pillar.id].icon;
+                                    const domainIcon =
+                                        DOMAINS[step.pillar.id].icon;
                                     return (
                                         <li key={step.question.id}>
                                             <button
@@ -285,6 +291,7 @@ export function DiagnosticWizard({
                                                 className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-subtle"
                                             >
                                                 <Icon
+                                                    icon={domainIcon}
                                                     aria-hidden="true"
                                                     className={cn(
                                                         "size-5 shrink-0",
@@ -308,7 +315,10 @@ export function DiagnosticWizard({
 
                         {submitError && (
                             <Alert variant="destructive">
-                                <CircleAlert aria-hidden="true" />
+                                <Icon
+                                    icon={AlertCircleIcon}
+                                    aria-hidden="true"
+                                />
                                 <AlertDescription>
                                     {submitError}
                                 </AlertDescription>
@@ -320,7 +330,7 @@ export function DiagnosticWizard({
                             variant="outline"
                             onClick={() => goTo(steps.length - 1)}
                         >
-                            <ArrowLeft aria-hidden="true" />
+                            <Icon icon={ArrowLeft02Icon} aria-hidden="true" />
                             Retour
                         </Button>
                         {canEdit && (
@@ -329,12 +339,16 @@ export function DiagnosticWizard({
                                 disabled={missing.length > 0 || isSubmitting}
                             >
                                 {isSubmitting ? (
-                                    <LoaderCircle
+                                    <Icon
+                                        icon={Loading03Icon}
                                         aria-hidden="true"
                                         className="animate-spin"
                                     />
                                 ) : (
-                                    <ClipboardCheck aria-hidden="true" />
+                                    <Icon
+                                        icon={TaskDone01Icon}
+                                        aria-hidden="true"
+                                    />
                                 )}
                                 Valider le diagnostic
                             </Button>
@@ -346,7 +360,7 @@ export function DiagnosticWizard({
     }
 
     const step = steps[index];
-    const Icon = DOMAINS[step.pillar.id].icon;
+    const domainIcon = DOMAINS[step.pillar.id].icon;
     const headingId = `question-${index}`;
 
     return (
@@ -376,6 +390,7 @@ export function DiagnosticWizard({
                                 )}
                             >
                                 <Icon
+                                    icon={domainIcon}
                                     aria-hidden="true"
                                     className={cn(
                                         "size-4",
@@ -412,7 +427,8 @@ export function DiagnosticWizard({
                         )}
                         {step.question.reference && (
                             <p className="flex items-center gap-1.5 text-sm text-ink-muted">
-                                <Scale
+                                <Icon
+                                    icon={JusticeScale01Icon}
                                     aria-hidden="true"
                                     className="size-4 shrink-0"
                                 />
@@ -473,7 +489,7 @@ export function DiagnosticWizard({
                             index === 0 ? setMode("intro") : goTo(index - 1)
                         }
                     >
-                        <ArrowLeft aria-hidden="true" />
+                        <Icon icon={ArrowLeft02Icon} aria-hidden="true" />
                         Retour
                     </Button>
                     <SaveStatus
@@ -491,7 +507,7 @@ export function DiagnosticWizard({
                         {index === steps.length - 1
                             ? "Récapitulatif"
                             : "Suivant"}
-                        <ArrowRight aria-hidden="true" />
+                        <Icon icon={ArrowRight02Icon} aria-hidden="true" />
                     </Button>
                 </Footer>
             </Panel>
@@ -612,7 +628,7 @@ function ProgressPanel({
             </div>
             <ul className="flex flex-col gap-2">
                 {progress.map(({ pillar, answered, total, firstStep }) => {
-                    const Icon = DOMAINS[pillar.id].icon;
+                    const domainIcon = DOMAINS[pillar.id].icon;
                     return (
                         <li key={pillar.id}>
                             <button
@@ -631,6 +647,7 @@ function ProgressPanel({
                             >
                                 <span className="flex items-center gap-2 text-sm font-medium">
                                     <Icon
+                                        icon={domainIcon}
                                         aria-hidden="true"
                                         className="size-4"
                                     />
@@ -683,7 +700,8 @@ function SaveStatus({
         >
             {state === "saving" && (
                 <span className="flex items-center gap-1.5 text-ink-muted">
-                    <LoaderCircle
+                    <Icon
+                        icon={Loading03Icon}
                         aria-hidden="true"
                         className="size-4 animate-spin"
                     />
@@ -692,13 +710,21 @@ function SaveStatus({
             )}
             {state === "saved" && (
                 <span className="flex items-center gap-1.5 text-green-700">
-                    <Cloud aria-hidden="true" className="size-4" />
+                    <Icon
+                        icon={CloudIcon}
+                        aria-hidden="true"
+                        className="size-4"
+                    />
                     Réponse enregistrée
                 </span>
             )}
             {state === "error" && (
                 <span className="flex flex-wrap items-center gap-1.5 text-danger">
-                    <CircleAlert aria-hidden="true" className="size-4" />
+                    <Icon
+                        icon={AlertCircleIcon}
+                        aria-hidden="true"
+                        className="size-4"
+                    />
                     {error}
                     <button
                         type="button"
@@ -757,7 +783,7 @@ function Introduction({
                 </div>
                 <ul className="grid gap-3 sm:grid-cols-2">
                     {progress.map(({ pillar, total }) => {
-                        const Icon = DOMAINS[pillar.id].icon;
+                        const domainIcon = DOMAINS[pillar.id].icon;
                         return (
                             <li
                                 key={pillar.id}
@@ -767,6 +793,7 @@ function Introduction({
                                 )}
                             >
                                 <Icon
+                                    icon={domainIcon}
                                     aria-hidden="true"
                                     className={cn(
                                         "size-6",
@@ -791,7 +818,7 @@ function Introduction({
                             className="transition duration-200"
                         >
                             Commencer le diagnostic
-                            <ArrowRight aria-hidden="true" />
+                            <Icon icon={ArrowRight02Icon} aria-hidden="true" />
                         </Button>
                     ) : (
                         <p className="text-ink-muted">

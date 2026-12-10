@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useTransition } from "react";
-import { LogOut } from "lucide-react";
+import { Logout03Icon } from "@hugeicons/core-free-icons";
 
 import { logout } from "@/lib/auth/actions";
 import { DOMAIN_ICON_ON_DARK_CLASSES } from "@/lib/domains";
@@ -16,6 +16,7 @@ import {
     type NavItem,
 } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import { Icon } from "@/components/ui/icon";
 
 type SidebarNavProps = {
     /** Icons only (desktop collapsed sidebar). */
@@ -43,7 +44,8 @@ function LogoutButton({ collapsed }: { collapsed: boolean }) {
                 collapsed && "justify-center px-0",
             )}
         >
-            <LogOut
+            <Icon
+                icon={Logout03Icon}
                 aria-hidden="true"
                 className="size-5 shrink-0 text-white/70"
             />
@@ -75,7 +77,7 @@ function NavBranch({
     // In the folded sidebar there are no sub-pages, so it keeps the fill.
     const parentOfCurrent = inBranch && entry.isChild;
     const filled = current || (parentOfCurrent && collapsed);
-    const Icon = item.icon;
+    const itemIcon = item.icon;
 
     return (
         <li>
@@ -94,6 +96,7 @@ function NavBranch({
                 )}
             >
                 <Icon
+                    icon={itemIcon}
                     aria-hidden="true"
                     className={cn(
                         "size-5 shrink-0",
