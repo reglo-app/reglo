@@ -26,9 +26,10 @@ const buttonVariants = cva(
                 link: "link-underline h-auto px-0 text-green-700",
                 // Topbar controls (menu toggle, search, notifications):
                 // compact, light border and small shadow. The topbar is
-                // light green, so the hover fill is a darker green than it.
+                // light green: on hover the white only takes a very light
+                // green tint, still lighter than the bar.
                 toolbar:
-                    "rounded-(--radius-toolbar) border border-border bg-white text-sm font-semibold text-ink shadow-xs hover:bg-green-100",
+                    "rounded-(--radius-toolbar) border border-border bg-white text-sm font-semibold text-ink shadow-xs hover:bg-green-50/50",
                 // Links of the dashboard blocks: same fill as the tiles of
                 // "Suivi des actions", a stronger green on hover.
                 seeAll: "rounded-(--radius-control) bg-surface-subtle text-sm font-semibold text-ink hover:bg-green-100",
