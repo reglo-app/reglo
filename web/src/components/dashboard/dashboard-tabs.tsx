@@ -63,7 +63,8 @@ export function DashboardTabs() {
         <TabsList
             variant="segmented"
             aria-label="Vues du tableau de bord"
-            className="w-fit"
+            // Keeps the dashboard's own track fill, not the settings one.
+            className="w-fit bg-ink/6"
         >
             {DASHBOARD_VIEWS.map((item) => (
                 <TabsTrigger
