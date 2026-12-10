@@ -59,12 +59,14 @@ export function ActionCountsCard({
             value: counts.overdue,
             query: "due=overdue",
             tone: "text-danger-700",
+            tile: "bg-danger-50",
         },
         {
             label: "Échéance proche",
             value: counts.dueSoon,
             query: "due=soon",
             tone: "text-yellow-900",
+            tile: "bg-yellow-50",
         },
     ];
 
@@ -77,15 +79,20 @@ export function ActionCountsCard({
             />
             <CardContent>
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    {items.map(({ label, value, query, tone }) => (
+                    {items.map(({ label, value, query, tone, tile }) => (
                         <li key={label}>
                             <Link
                                 href={`/actions?${query}`}
-                                className="flex h-full flex-col gap-0.5 rounded-md border border-border px-3 py-2.5 transition-colors hover:bg-green-50/40"
+                                // Late and due soon tiles take their colour
+                                // when they count something.
+                                className={cn(
+                                    "flex h-full flex-col gap-0.5 rounded-lg border border-transparent bg-surface-subtle px-3 py-2.5 transition-colors hover:border-border-strong",
+                                    value > 0 && tile,
+                                )}
                             >
                                 <span
                                     className={cn(
-                                        "text-2xl font-semibold text-ink",
+                                        "text-2xl font-light text-ink",
                                         value > 0 && tone,
                                     )}
                                 >

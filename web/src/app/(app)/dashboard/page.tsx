@@ -71,10 +71,33 @@ async function DashboardContent() {
                     </AlertDescription>
                 </Alert>
             )}
-            <ScoreOverview
-                summary={summary}
-                hasDraft={current.draft !== null}
-            />
+            <ScoreOverview summary={summary} hasDraft={current.draft !== null}>
+                <Button asChild variant="highlight">
+                    <Link href="/diagnostic/resultat">Voir le résultat</Link>
+                </Button>
+                {/* Hidden for readers (US-16): they only consult. */}
+                {canEdit(user.role) && (
+                    <Button
+                        asChild
+                        variant="ghost"
+                        className="border-white/25 text-white hover:bg-white/10"
+                    >
+                        <Link href="/diagnostic">
+                            {current.draft ? (
+                                <>
+                                    Poursuivre le diagnostic
+                                    <ArrowRight aria-hidden="true" />
+                                </>
+                            ) : (
+                                <>
+                                    <Plus aria-hidden="true" />
+                                    Faire un diagnostic
+                                </>
+                            )}
+                        </Link>
+                    </Button>
+                )}
+            </ScoreOverview>
             <ActionCountsCard counts={overview.counts} />
             <div className="grid gap-4 lg:grid-cols-2">
                 <AlertsCard alerts={summary.alerts} today={today} />
@@ -108,45 +131,34 @@ function DashboardSkeleton() {
     );
 }
 
-/** Hidden for readers (US-16): they only consult. */
-async function DiagnosticAction() {
-    const [user, current] = await Promise.all([
-        api.getCurrentUser(),
-        api.getCurrentDiagnostic(),
-    ]);
-    if (!canEdit(user.role)) return null;
-
+/** "Bonjour Camille", with the organization in the description. */
+async function DashboardHeader() {
+    const user = await api.getCurrentUser();
     return (
-        <Button asChild className="transition duration-200">
-            <Link href="/diagnostic">
-                {current.draft ? (
-                    <>
-                        Poursuivre le diagnostic
-                        <ArrowRight aria-hidden="true" />
-                    </>
-                ) : (
-                    <>
-                        <Plus aria-hidden="true" />
-                        Faire un diagnostic
-                    </>
-                )}
-            </Link>
-        </Button>
+        <PageHeader
+            title={user.firstName ? `Bonjour ${user.firstName}` : "Bonjour"}
+            description={
+                user.organization
+                    ? `Voici où en est ${user.organization.name} sur les quatre domaines QHSE.`
+                    : "Votre situation sur les quatre domaines QHSE."
+            }
+        />
     );
 }
 
 export default function DashboardPage() {
     return (
         <>
-            <PageHeader
-                title="Tableau de bord"
-                description="Votre situation sur les quatre domaines QHSE."
-                action={
-                    <Suspense fallback={null}>
-                        <DiagnosticAction />
-                    </Suspense>
+            <Suspense
+                fallback={
+                    <PageHeader
+                        title="Bonjour"
+                        description="Votre situation sur les quatre domaines QHSE."
+                    />
                 }
-            />
+            >
+                <DashboardHeader />
+            </Suspense>
             <Suspense fallback={<DashboardSkeleton />}>
                 <DashboardContent />
             </Suspense>

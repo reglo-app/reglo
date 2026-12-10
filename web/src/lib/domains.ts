@@ -40,6 +40,17 @@ export const DOMAIN_ICON_CLASSES: Record<DomainKey, string> = {
     environment: "text-environment",
 };
 
+/**
+ * Icon colour of each domain on the dark sidebar: Quality is drawn in teal,
+ * invisible there, so it takes a light green; the others keep their colour.
+ */
+export const DOMAIN_ICON_ON_DARK_CLASSES: Record<DomainKey, string> = {
+    quality: "text-green-50",
+    hygiene: "text-hygiene",
+    safety: "text-safety",
+    environment: "text-environment",
+};
+
 /** Solid fill in the domain colour (progress bars). */
 export const DOMAIN_FILL_CLASSES: Record<DomainKey, string> = {
     quality: "bg-quality",
