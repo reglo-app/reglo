@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useTransition } from "react";
-import { Logout03Icon } from "@hugeicons/core-free-icons";
+import { LogOutIcon } from "@hugeicons/core-free-icons";
 
 import { logout } from "@/lib/auth/actions";
 import { DOMAIN_ICON_ON_DARK_CLASSES } from "@/lib/domains";
@@ -45,7 +45,7 @@ function LogoutButton({ collapsed }: { collapsed: boolean }) {
             )}
         >
             <Icon
-                icon={Logout03Icon}
+                icon={LogOutIcon}
                 aria-hidden="true"
                 className="size-5 shrink-0 text-white/70"
             />

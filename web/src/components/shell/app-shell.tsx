@@ -15,8 +15,8 @@ import {
 import { cn } from "@/lib/utils";
 import {
     Notification01Icon,
-    SidebarLeft01Icon,
-    SidebarLeftIcon,
+    PanelLeftOpenIcon,
+    PanelRightCloseIcon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
@@ -99,7 +99,7 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                         aria-expanded={mobileOpen}
                         onClick={() => setMobileOpen(true)}
                     >
-                        <Icon icon={SidebarLeftIcon} />
+                        <Icon icon={PanelLeftOpenIcon} />
                     </Button>
                     <Button
                         variant="toolbar"
@@ -112,11 +112,13 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                         aria-expanded={!collapsed}
                         onClick={toggleCollapsed}
                     >
-                        {collapsed ? (
-                            <Icon icon={SidebarLeftIcon} />
-                        ) : (
-                            <Icon icon={SidebarLeft01Icon} />
-                        )}
+                        <Icon
+                            icon={
+                                collapsed
+                                    ? PanelLeftOpenIcon
+                                    : PanelRightCloseIcon
+                            }
+                        />
                     </Button>
 
                     <AppBreadcrumb />

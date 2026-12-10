@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import {
     NEWS_UNAVAILABLE,
-    RegulatoryTextList,
+    RegulatoryNewsFeed,
 } from "@/components/news/regulatory-news";
 import { NewsFilter } from "@/components/news/news-filter";
 import { PageHeader } from "@/components/page-header";
@@ -54,21 +54,21 @@ async function NewsContent({ searchParams }: { searchParams: SearchParams }) {
                 Textes officiels
             </h2>
             <NewsFilter domain={filters.domain} total={texts.total} />
-            <Card>
-                <CardContent>
-                    {texts.items.length === 0 ? (
+            {texts.items.length === 0 ? (
+                <Card>
+                    <CardContent>
                         <p className="py-6 text-center text-ink-muted">
                             Aucune actualité pour ce thème pour le moment.
                         </p>
-                    ) : (
-                        <RegulatoryTextList
-                            texts={texts.items}
-                            canCreateAction={canEdit(user.role)}
-                            domain={filters.domain}
-                        />
-                    )}
-                </CardContent>
-            </Card>
+                    </CardContent>
+                </Card>
+            ) : (
+                <RegulatoryNewsFeed
+                    texts={texts.items}
+                    canCreateAction={canEdit(user.role)}
+                    domain={filters.domain}
+                />
+            )}
             {pages > 1 && (
                 <nav
                     aria-label="Pages de la veille"
@@ -123,7 +123,10 @@ function NewsSkeleton() {
         <div className="flex flex-col gap-4" aria-busy="true">
             <span className="sr-only">Chargement…</span>
             <Skeleton className="h-16 w-full max-w-xs" />
-            <Skeleton className="h-96 rounded-lg" />
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+                <Skeleton className="h-[28rem] rounded-xl" />
+                <Skeleton className="h-[28rem] rounded-xl" />
+            </div>
         </div>
     );
 }
