@@ -137,15 +137,15 @@ test("a pillar page shows its five blocks", async ({ page }) => {
 
 test("switches between the views of the home page", async ({ page }) => {
     await page.goto("/dashboard");
-    const views = page.getByRole("navigation", {
+    const views = page.getByRole("tablist", {
         name: "Vues du tableau de bord",
     });
 
-    await views.getByRole("link", { name: "Par domaine" }).click();
+    await views.getByRole("tab", { name: "Par domaine" }).click();
     await expect(page).toHaveURL(/\/dashboard\?vue=domaines$/);
     await expect(
-        views.getByRole("link", { name: "Par domaine" }),
-    ).toHaveAttribute("aria-current", "page");
+        views.getByRole("tab", { name: "Par domaine" }),
+    ).toHaveAttribute("aria-selected", "true");
     for (const pillar of [
         "Qualité",
         "Hygiène-Santé",
@@ -160,11 +160,30 @@ test("switches between the views of the home page", async ({ page }) => {
         ).toBeVisible();
     }
 
-    await views.getByRole("link", { name: "Historique" }).click();
+    await views.getByRole("tab", { name: "Historique" }).click();
     await expect(page).toHaveURL(/\/dashboard\?vue=historique$/);
 
-    await views.getByRole("link", { name: "Vue d'ensemble" }).click();
+    // Back in the browser returns to the previous view.
+    await page.goBack();
+    await expect(page).toHaveURL(/\/dashboard\?vue=domaines$/);
+    await expect(
+        views.getByRole("tab", { name: "Par domaine" }),
+    ).toHaveAttribute("aria-selected", "true");
+
+    await views.getByRole("tab", { name: "Vue d'ensemble" }).click();
     await expect(
         page.getByRole("heading", { level: 2, name: "Suivi des actions" }),
     ).toBeVisible();
+});
+
+test("opens a view from its URL", async ({ page }) => {
+    await page.goto("/dashboard?vue=historique");
+    await expect(
+        page
+            .getByRole("tablist", { name: "Vues du tableau de bord" })
+            .getByRole("tab", { name: "Historique" }),
+    ).toHaveAttribute("aria-selected", "true");
+    await expect(
+        page.getByRole("heading", { level: 2, name: "Suivi des actions" }),
+    ).toBeHidden();
 });

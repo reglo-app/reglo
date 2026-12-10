@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 
 import { ComingSoonCard } from "@/components/dashboard/block";
 import {
@@ -9,8 +10,10 @@ import {
 } from "@/components/dashboard/dashboard-lists";
 import {
     DashboardTabs,
-    parseDashboardView,
+    DashboardViews,
 } from "@/components/dashboard/dashboard-tabs";
+import { TabsContent } from "@/components/ui/tabs";
+import { parseDashboardView } from "@/lib/dashboard-views";
 import {
     ScoreOverview,
     scoreLevel,
@@ -205,21 +208,47 @@ describe("ComingSoonCard", () => {
 });
 
 describe("DashboardTabs", () => {
-    it("links the three views and marks the current one", () => {
-        render(<DashboardTabs current="domaines" />);
-        const nav = screen.getByRole("navigation", {
+    function renderViews() {
+        return render(
+            <DashboardViews initial="domaines">
+                <DashboardTabs />
+                <TabsContent value="ensemble">Panneau ensemble</TabsContent>
+                <TabsContent value="domaines">Panneau domaines</TabsContent>
+                <TabsContent value="historique">Panneau historique</TabsContent>
+            </DashboardViews>,
+        );
+    }
+
+    it("shows the view of the URL and marks its tab", () => {
+        renderViews();
+        const tabs = screen.getByRole("tablist", {
             name: "Vues du tableau de bord",
         });
-        expect(within(nav).getAllByRole("link")).toHaveLength(3);
+        expect(within(tabs).getAllByRole("tab")).toHaveLength(3);
         expect(
-            within(nav).getByRole("link", { name: "Vue d'ensemble" }),
-        ).toHaveAttribute("href", "/dashboard");
-        expect(
-            within(nav).getByRole("link", { name: "Par domaine" }),
-        ).toHaveAttribute("aria-current", "page");
-        expect(
-            within(nav).getByRole("link", { name: "Historique" }),
-        ).not.toHaveAttribute("aria-current");
+            within(tabs).getByRole("tab", { name: "Par domaine" }),
+        ).toHaveAttribute("aria-selected", "true");
+        expect(screen.getByText("Panneau domaines")).toBeInTheDocument();
+        expect(screen.queryByText("Panneau historique")).toBeNull();
+    });
+
+    it("switches without reloading and puts the view in the URL", async () => {
+        const pushState = vi.spyOn(window.history, "pushState");
+        renderViews();
+
+        await userEvent.click(screen.getByRole("tab", { name: "Historique" }));
+        expect(screen.getByText("Panneau historique")).toBeInTheDocument();
+        expect(pushState).toHaveBeenLastCalledWith(
+            null,
+            "",
+            "/dashboard?vue=historique",
+        );
+
+        await userEvent.click(
+            screen.getByRole("tab", { name: "Vue d'ensemble" }),
+        );
+        expect(pushState).toHaveBeenLastCalledWith(null, "", "/dashboard");
+        pushState.mockRestore();
     });
 
     it("falls back to the overview for an unknown view", () => {

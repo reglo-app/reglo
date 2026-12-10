@@ -35,6 +35,8 @@
     --color-green-600: #34806f;
     --color-green-700: #2c6e5f;
     --color-green-50: #e8f4f1;
+    /* Hover fill of controls already on a light fill (tiles, "Tout voir"). */
+    --color-green-100: #d5eae4;
     --color-blue-700: #1f5f9e;
     --color-blue-800: #174a7c;
     --color-blue-50: #eaf3ff;
@@ -154,23 +156,19 @@
     -webkit-backdrop-filter: blur(16px) saturate(170%);
     backdrop-filter: blur(16px) saturate(170%);
 
-    /* Edge brighter on the light side (71°). */
+    /* Edge brighter on the light side (right). A real 1px border, not a
+       masked gradient: browsers snap borders to whole device pixels, so the
+       edge stays as thin at the bottom as at the top on scaled screens
+       (125 %, 150 %), where the masked ring looked thicker on one side. */
     &::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: -1;
-        padding: 1px;
+        border: 1px solid;
+        border-color: rgba(255, 255, 255, 0.18) rgba(255, 255, 255, 0.3)
+            rgba(255, 255, 255, 0.14) rgba(255, 255, 255, 0.1);
         border-radius: inherit;
-        background: linear-gradient(
-            71deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.45)
-        );
-        mask:
-            linear-gradient(#000 0 0) content-box,
-            linear-gradient(#000 0 0);
-        mask-composite: exclude;
         pointer-events: none;
     }
 

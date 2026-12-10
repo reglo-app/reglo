@@ -57,7 +57,7 @@ export function LessonPlayer({
                                                 : undefined
                                         }
                                         className={cn(
-                                            "flex items-start gap-2 rounded-md px-2 py-2 text-sm hover:bg-teal-50 focus-visible:ring-4 focus-visible:ring-brand-green/20 focus-visible:outline-none",
+                                            "flex items-start gap-2 rounded-md px-2 py-2 text-sm transition-colors duration-200 hover:bg-teal-50 focus-visible:ring-4 focus-visible:ring-brand-green/20 focus-visible:outline-none",
                                             item.id === lesson.id &&
                                                 "bg-teal-50 font-semibold",
                                         )}

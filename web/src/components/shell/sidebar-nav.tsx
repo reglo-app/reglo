@@ -26,7 +26,7 @@ type SidebarNavProps = {
 };
 
 const NAV_LINK =
-    "flex min-h-10 items-center gap-3 rounded-md px-3 text-base font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white";
+    "flex min-h-10 items-center gap-3 rounded-md px-3 text-base font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-white";
 
 /** Last entry of the sidebar, under Paramètres. */
 function LogoutButton({ collapsed }: { collapsed: boolean }) {
@@ -145,7 +145,7 @@ function NavBranch({
                                             // Text lines up with the parent's text at 44px:
                                             // 21px margin + 1px line + 4px + 18px.
                                             className={cn(
-                                                "flex min-h-9 items-center rounded-md pr-3 pl-[18px] text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white",
+                                                "flex min-h-9 items-center rounded-md pr-3 pl-[18px] text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-white",
                                                 childCurrent
                                                     ? "glass text-white"
                                                     : "text-white/90 hover:bg-white/10 hover:text-white",

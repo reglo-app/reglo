@@ -10,7 +10,7 @@ import {
 } from "@/components/dashboard/dashboard-lists";
 import {
     DashboardTabs,
-    parseDashboardView,
+    DashboardViews,
 } from "@/components/dashboard/dashboard-tabs";
 import { ScoreOverview } from "@/components/dashboard/score-overview";
 import { DiagnosticHistory } from "@/components/diagnostic/diagnostic-history";
@@ -20,7 +20,9 @@ import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TabsContent } from "@/components/ui/tabs";
 import { withActionsOverview } from "@/lib/action-plan/overview";
+import { parseDashboardView } from "@/lib/dashboard-views";
 import { api, canEdit } from "@/lib/api";
 import { withDiagnosticScore } from "@/lib/diagnostic/result";
 import { withDocumentAlerts } from "@/lib/documents/alerts";
@@ -129,6 +131,7 @@ async function DashboardContent() {
                 texts={news?.items ?? null}
                 seeAllHref="/news"
                 canCreateAction={canEdit(user.role)}
+                covers
             />
         </div>
     );
@@ -181,23 +184,9 @@ async function HistoryView() {
     );
 }
 
-async function DashboardView({ searchParams }: { searchParams: SearchParams }) {
-    const view = parseDashboardView((await searchParams).vue);
-    if (view === "domaines") return <DomainsView />;
-    if (view === "historique") return <HistoryView />;
-    return <DashboardContent />;
-}
-
 /** "Bonjour Camille", the organization in the description, the views. */
-async function DashboardHeader({
-    searchParams,
-}: {
-    searchParams: SearchParams;
-}) {
-    const [user, params] = await Promise.all([
-        api.getCurrentUser(),
-        searchParams,
-    ]);
+async function DashboardHeader() {
+    const user = await api.getCurrentUser();
     return (
         <PageHeader
             title={user.firstName ? `Bonjour ${user.firstName}` : "Bonjour"}
@@ -206,31 +195,70 @@ async function DashboardHeader({
                     ? `Voici où en est ${user.organization.name} sur les quatre domaines QHSE.`
                     : "Votre situation sur les quatre domaines QHSE."
             }
-            action={<DashboardTabs current={parseDashboardView(params.vue)} />}
+            action={<DashboardTabs />}
         />
     );
 }
 
+const HEADER_FALLBACK = (
+    <PageHeader
+        title="Bonjour"
+        description="Votre situation sur les quatre domaines QHSE."
+        action={<DashboardTabs />}
+    />
+);
+
+/** Hidden panels stay rendered: switching shows them at once. */
+const PANEL = "data-[state=inactive]:hidden";
+
 type SearchParams = PageProps<"/dashboard">["searchParams"];
+
+/**
+ * The three views are loaded together; the tabs switch between them
+ * without going back to the server (the URL follows, see DashboardViews).
+ */
+async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
+    const initial = parseDashboardView((await searchParams).vue);
+    return (
+        <DashboardViews initial={initial}>
+            <Suspense fallback={HEADER_FALLBACK}>
+                <DashboardHeader />
+            </Suspense>
+            <TabsContent value="ensemble" forceMount className={PANEL}>
+                <Suspense fallback={<DashboardSkeleton />}>
+                    <DashboardContent />
+                </Suspense>
+            </TabsContent>
+            <TabsContent value="domaines" forceMount className={PANEL}>
+                <Suspense fallback={<DashboardSkeleton />}>
+                    <DomainsView />
+                </Suspense>
+            </TabsContent>
+            <TabsContent value="historique" forceMount className={PANEL}>
+                <Suspense fallback={<DashboardSkeleton />}>
+                    <HistoryView />
+                </Suspense>
+            </TabsContent>
+        </DashboardViews>
+    );
+}
 
 export default function DashboardPage({
     searchParams,
 }: PageProps<"/dashboard">) {
     return (
-        <>
-            <Suspense
-                fallback={
+        <Suspense
+            fallback={
+                <>
                     <PageHeader
                         title="Bonjour"
                         description="Votre situation sur les quatre domaines QHSE."
                     />
-                }
-            >
-                <DashboardHeader searchParams={searchParams} />
-            </Suspense>
-            <Suspense fallback={<DashboardSkeleton />}>
-                <DashboardView searchParams={searchParams} />
-            </Suspense>
-        </>
+                    <DashboardSkeleton />
+                </>
+            }
+        >
+            <Dashboard searchParams={searchParams} />
+        </Suspense>
     );
 }

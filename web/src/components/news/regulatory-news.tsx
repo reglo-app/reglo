@@ -178,6 +178,91 @@ export function RegulatoryTextList({
     );
 }
 
+/** The latest text in large: its title over its cover. */
+function FeaturedText({
+    text,
+    canCreateAction,
+    domain,
+    className,
+}: TextLinkProps & { canCreateAction: boolean; className?: string }) {
+    return (
+        <article
+            className={cn(
+                "relative isolate flex flex-col justify-end overflow-hidden rounded-xl shadow-sm",
+                className,
+            )}
+        >
+            <NewsCover
+                domain={text.domains[0]}
+                className="absolute inset-0 -z-10"
+                iconClassName="top-[6%] right-[4%] bottom-auto h-[55%] text-white/25"
+            />
+            <div className="bg-news-scrim flex flex-col gap-3 p-5 pt-32 text-white sm:p-7 sm:pt-44">
+                <TextMeta text={text} className="text-white/90" />
+                <h3 className="text-xl leading-snug font-semibold">
+                    <TextTitleLink text={text} iconClassName="text-white/80" />
+                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-2">
+                        {text.domains.map((key) => (
+                            <DomainBadge key={key} domain={key} />
+                        ))}
+                    </div>
+                    {canCreateAction && (
+                        <CreateActionLink text={text} domain={domain} />
+                    )}
+                </div>
+            </div>
+        </article>
+    );
+}
+
+/** The next texts, each with its small cover first. */
+function CoveredTextList({
+    texts,
+    canCreateAction,
+    domain,
+    flushTop = false,
+}: {
+    texts: RegulatoryText[];
+    canCreateAction: boolean;
+    domain?: DomainKey;
+    /** First text without top space: lines up with the large one. */
+    flushTop?: boolean;
+}) {
+    return (
+        <ul className="divide-y divide-border">
+            {texts.map((text) => (
+                <li
+                    key={text.id}
+                    className={cn("flex gap-4 py-4", flushTop && "first:pt-0")}
+                >
+                    <NewsCover
+                        domain={text.domains[0]}
+                        className="aspect-[4/3] w-24 shrink-0 self-start rounded-lg sm:w-32"
+                    />
+                    <div className="flex min-w-0 flex-1 flex-col gap-2">
+                        <TextMeta text={text} />
+                        <h3 className="text-base font-semibold">
+                            <TextTitleLink text={text} />
+                        </h3>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap gap-2">
+                                {text.domains.map((key) => (
+                                    <DomainBadge key={key} domain={key} />
+                                ))}
+                            </div>
+                            {canCreateAction && (
+                                <CreateActionLink text={text} domain={domain} />
+                            )}
+                        </div>
+                    </div>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
 /**
  * Page of the regulatory watch: the latest text in large on the left, its
  * title over its cover, and the next ones on the right, cover first.
@@ -199,68 +284,21 @@ export function RegulatoryNewsFeed({
     return (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
             {/* Stays in view while the list on the right scrolls. */}
-            <article className="relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-xl shadow-sm sm:min-h-[32rem] lg:sticky lg:top-24">
-                <NewsCover
-                    domain={featured.domains[0]}
-                    className="absolute inset-0 -z-10"
-                    iconClassName="top-[6%] right-[4%] bottom-auto h-[55%] text-white/25"
-                />
-                <div className="bg-news-scrim flex flex-col gap-3 p-5 pt-32 text-white sm:p-7 sm:pt-44">
-                    <TextMeta text={featured} className="text-white/90" />
-                    <h3 className="text-xl leading-snug font-semibold">
-                        <TextTitleLink
-                            text={featured}
-                            iconClassName="text-white/80"
-                        />
-                    </h3>
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex flex-wrap gap-2">
-                            {featured.domains.map((key) => (
-                                <DomainBadge key={key} domain={key} />
-                            ))}
-                        </div>
-                        {canCreateAction && (
-                            <CreateActionLink text={featured} domain={domain} />
-                        )}
-                    </div>
-                </div>
-            </article>
+            <FeaturedText
+                text={featured}
+                canCreateAction={canCreateAction}
+                domain={domain}
+                className="min-h-[24rem] sm:min-h-[32rem] lg:sticky lg:top-24"
+            />
 
             {others.length > 0 && (
                 <Card className="py-2">
                     <CardContent className="px-4 sm:px-5">
-                        <ul className="divide-y divide-border">
-                            {others.map((text) => (
-                                <li key={text.id} className="flex gap-4 py-4">
-                                    <NewsCover
-                                        domain={text.domains[0]}
-                                        className="aspect-[4/3] w-24 shrink-0 self-start rounded-lg sm:w-32"
-                                    />
-                                    <div className="flex min-w-0 flex-1 flex-col gap-2">
-                                        <TextMeta text={text} />
-                                        <h3 className="text-base font-semibold">
-                                            <TextTitleLink text={text} />
-                                        </h3>
-                                        <div className="flex flex-wrap items-center justify-between gap-2">
-                                            <div className="flex flex-wrap gap-2">
-                                                {text.domains.map((key) => (
-                                                    <DomainBadge
-                                                        key={key}
-                                                        domain={key}
-                                                    />
-                                                ))}
-                                            </div>
-                                            {canCreateAction && (
-                                                <CreateActionLink
-                                                    text={text}
-                                                    domain={domain}
-                                                />
-                                            )}
-                                        </div>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
+                        <CoveredTextList
+                            texts={others}
+                            canCreateAction={canCreateAction}
+                            domain={domain}
+                        />
                     </CardContent>
                 </Card>
             )}
@@ -281,11 +319,14 @@ export function RegulatoryNewsCard({
     seeAllHref,
     canCreateAction = false,
     domain,
+    covers = false,
 }: {
     texts: RegulatoryText[] | null;
     seeAllHref: string;
     canCreateAction?: boolean;
     domain?: DomainKey;
+    /** Same look as the watch page: the latest in large, covers. */
+    covers?: boolean;
 }) {
     return (
         <Card>
@@ -301,6 +342,23 @@ export function RegulatoryNewsCard({
                     <EmptyLine>
                         Aucune actualité pour ce thème pour le moment.
                     </EmptyLine>
+                ) : covers ? (
+                    <div className="grid gap-5 pt-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+                        <FeaturedText
+                            text={texts[0]}
+                            canCreateAction={canCreateAction}
+                            domain={domain}
+                            className="min-h-[20rem]"
+                        />
+                        {texts.length > 1 && (
+                            <CoveredTextList
+                                flushTop
+                                texts={texts.slice(1, 3)}
+                                canCreateAction={canCreateAction}
+                                domain={domain}
+                            />
+                        )}
+                    </div>
                 ) : (
                     <RegulatoryTextList
                         texts={texts.slice(0, 3)}

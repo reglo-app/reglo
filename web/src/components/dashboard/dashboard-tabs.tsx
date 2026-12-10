@@ -1,55 +1,80 @@
-import Link from "next/link";
+"use client";
 
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
 
-/** Views of the dashboard, in the URL as `?vue=…` (none for the overview). */
-export const DASHBOARD_VIEWS = [
-    { key: "ensemble", label: "Vue d'ensemble", href: "/dashboard" },
-    { key: "domaines", label: "Par domaine", href: "/dashboard?vue=domaines" },
-    {
-        key: "historique",
-        label: "Historique",
-        href: "/dashboard?vue=historique",
-    },
-] as const;
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+    DASHBOARD_VIEWS,
+    parseDashboardView,
+    type DashboardView,
+} from "@/lib/dashboard-views";
 
-export type DashboardView = (typeof DASHBOARD_VIEWS)[number]["key"];
-
-/** Unknown or missing values fall back to the overview. */
-export function parseDashboardView(value: unknown): DashboardView {
-    return (
-        DASHBOARD_VIEWS.find((view) => view.key === value)?.key ?? "ensemble"
+function viewFromLocation(): DashboardView {
+    return parseDashboardView(
+        new URLSearchParams(window.location.search).get("vue") ?? undefined,
     );
 }
 
 /**
- * Segmented links between the views: each view has its own URL, so it can
- * be shared and the browser history works. The current one is raised.
+ * Wraps the header and the three views of the dashboard. The views are all
+ * rendered by the server: a tab only switches the panel, without reloading,
+ * and puts the view in the URL (`?vue=…`) so it can be shared. Back and
+ * forward in the browser switch it too.
  */
-export function DashboardTabs({ current }: { current: DashboardView }) {
+export function DashboardViews({
+    initial,
+    children,
+}: {
+    initial: DashboardView;
+    children: React.ReactNode;
+}) {
+    const [view, setView] = useState(initial);
+
+    useEffect(() => {
+        const onPopState = () => setView(viewFromLocation());
+        window.addEventListener("popstate", onPopState);
+        return () => window.removeEventListener("popstate", onPopState);
+    }, []);
+
+    function select(value: string) {
+        const next = parseDashboardView(value);
+        setView(next);
+        // A click selects the tab twice (press, then focus): one history
+        // entry per real change, or Back would stay on the same view.
+        if (next === viewFromLocation()) {
+            return;
+        }
+        const href = DASHBOARD_VIEWS.find((item) => item.key === next)?.href;
+        if (href) {
+            window.history.pushState(null, "", href);
+        }
+    }
+
     return (
-        <nav aria-label="Vues du tableau de bord">
-            <ul className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-ink/6 p-1">
-                {DASHBOARD_VIEWS.map((view) => {
-                    const active = view.key === current;
-                    return (
-                        <li key={view.key}>
-                            <Link
-                                href={view.href}
-                                aria-current={active ? "page" : undefined}
-                                className={cn(
-                                    "flex h-8 items-center rounded-[9px] px-3.5 text-sm whitespace-nowrap transition-[background-color,color,box-shadow] duration-200",
-                                    active
-                                        ? "bg-white font-medium text-ink shadow-[0_1px_3px_rgba(10,61,64,0.14),0_4px_10px_rgba(7,42,43,0.06)]"
-                                        : "text-ink-muted hover:bg-white/60 hover:text-ink",
-                                )}
-                            >
-                                {view.label}
-                            </Link>
-                        </li>
-                    );
-                })}
-            </ul>
-        </nav>
+        <Tabs value={view} onValueChange={select} className="gap-0">
+            {children}
+        </Tabs>
+    );
+}
+
+/** The tabs, in the page header. Same sliding tab as the settings page. */
+export function DashboardTabs() {
+    return (
+        <TabsList
+            variant="segmented"
+            aria-label="Vues du tableau de bord"
+            // Keeps the dashboard's own track fill, not the settings one.
+            className="w-fit bg-ink/6"
+        >
+            {DASHBOARD_VIEWS.map((item) => (
+                <TabsTrigger
+                    key={item.key}
+                    value={item.key}
+                    className="h-8 px-3.5 text-sm"
+                >
+                    {item.label}
+                </TabsTrigger>
+            ))}
+        </TabsList>
     );
 }
