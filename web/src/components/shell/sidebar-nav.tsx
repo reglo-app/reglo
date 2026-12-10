@@ -3,9 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useTransition } from "react";
+import { Logout03Icon } from "@hugeicons/core-free-icons";
 
-import { DOMAIN_ICON_CLASSES } from "@/lib/domains";
+import { logout } from "@/lib/auth/actions";
+import { DOMAIN_ICON_ON_DARK_CLASSES } from "@/lib/domains";
 import {
     HOME_ITEM,
     NAV_SECTIONS,
@@ -22,6 +24,35 @@ type SidebarNavProps = {
     /** Called after a link is clicked (closes the mobile drawer). */
     onNavigate?: () => void;
 };
+
+const NAV_LINK =
+    "flex min-h-10 items-center gap-3 rounded-md px-3 text-base font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white";
+
+/** Last entry of the sidebar, under Paramètres. */
+function LogoutButton({ collapsed }: { collapsed: boolean }) {
+    const [isLoggingOut, startLogout] = useTransition();
+
+    return (
+        <button
+            type="button"
+            disabled={isLoggingOut}
+            onClick={() => startLogout(() => logout())}
+            title={collapsed ? "Se déconnecter" : undefined}
+            className={cn(
+                NAV_LINK,
+                "w-full text-white/90 hover:bg-white/10 hover:text-white disabled:opacity-60",
+                collapsed && "justify-center px-0",
+            )}
+        >
+            <Icon
+                icon={Logout03Icon}
+                aria-hidden="true"
+                className="size-5 shrink-0 text-white/70"
+            />
+            <span className={cn(collapsed && "sr-only")}>Se déconnecter</span>
+        </button>
+    );
+}
 
 /**
  * One top-level entry and, inside its branch, its sub-pages. Sub-pages have
@@ -56,11 +87,11 @@ function NavBranch({
                 aria-current={current ? "page" : undefined}
                 title={collapsed ? item.label : undefined}
                 className={cn(
-                    "flex min-h-10 items-center gap-3 rounded-md px-3 text-base font-medium transition-colors",
+                    NAV_LINK,
                     filled
-                        ? "bg-green-50 text-ink"
-                        : "text-ink-muted hover:bg-surface-subtle hover:text-ink",
-                    parentOfCurrent && "font-semibold text-ink",
+                        ? "glass text-white"
+                        : "text-white/90 hover:bg-white/10 hover:text-white",
+                    parentOfCurrent && "font-semibold text-white",
                     collapsed && "justify-center px-0",
                 )}
             >
@@ -71,10 +102,10 @@ function NavBranch({
                         "size-5 shrink-0",
                         // QHSE pillars keep their colour; other icons follow the state.
                         item.domain
-                            ? DOMAIN_ICON_CLASSES[item.domain]
+                            ? DOMAIN_ICON_ON_DARK_CLASSES[item.domain]
                             : inBranch
-                              ? "text-green-700"
-                              : "text-ink-muted",
+                              ? "text-white"
+                              : "text-white/70",
                     )}
                 />
                 <span className={cn(collapsed && "sr-only")}>{item.label}</span>
@@ -98,7 +129,7 @@ function NavBranch({
                         {/* Thin line from under the parent icon (its centre
                             is 12px padding + 10px = 22px from the left),
                             along the sub-pages, slightly shorter than the list. */}
-                        <ul className="relative mt-1 ml-[21px] flex flex-col gap-1 pl-[5px] before:absolute before:top-0.5 before:bottom-1.5 before:left-0 before:w-px before:bg-border">
+                        <ul className="relative mt-1 ml-[21px] flex flex-col gap-1 pl-[5px] before:absolute before:top-0.5 before:bottom-1.5 before:left-0 before:w-px before:bg-white/20">
                             {item.children.map((child) => {
                                 const childCurrent = entry?.href === child.href;
                                 return (
@@ -114,10 +145,10 @@ function NavBranch({
                                             // Text lines up with the parent's text at 44px:
                                             // 21px margin + 1px line + 4px + 18px.
                                             className={cn(
-                                                "flex min-h-9 items-center rounded-md pr-3 pl-[18px] text-sm font-medium transition-colors",
+                                                "flex min-h-9 items-center rounded-md pr-3 pl-[18px] text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white",
                                                 childCurrent
-                                                    ? "bg-green-50 text-ink"
-                                                    : "text-ink-muted hover:bg-surface-subtle hover:text-ink",
+                                                    ? "glass text-white"
+                                                    : "text-white/90 hover:bg-white/10 hover:text-white",
                                             )}
                                         >
                                             {child.label}
@@ -144,7 +175,7 @@ function SidebarNavView({
                 href={HOME_ITEM.href}
                 onClick={onNavigate}
                 className={cn(
-                    "mx-3 flex min-h-10 items-center gap-2 rounded-md px-2",
+                    "mx-3 flex min-h-10 items-center gap-2 rounded-md px-2 outline-none focus-visible:ring-2 focus-visible:ring-white",
                     collapsed && "justify-center px-0",
                 )}
             >
@@ -158,7 +189,7 @@ function SidebarNavView({
                 {/* Text wordmark until the full logo is delivered. */}
                 <span
                     className={cn(
-                        "font-display text-2xl font-extrabold text-brand-teal",
+                        "font-display text-2xl font-extrabold text-white",
                         collapsed && "sr-only",
                     )}
                 >
@@ -177,7 +208,7 @@ function SidebarNavView({
                             {section.title && (
                                 <p
                                     className={cn(
-                                        "px-3 pb-1.5 text-xs font-medium tracking-wide text-ink-muted uppercase",
+                                        "px-3 pb-1.5 text-xs font-medium tracking-wide text-white/70 uppercase",
                                         collapsed && "sr-only",
                                     )}
                                 >
@@ -199,13 +230,16 @@ function SidebarNavView({
                     ))}
                 </div>
 
-                <ul className="mx-3 mt-2 flex flex-col gap-1 border-t border-border pt-2">
+                <ul className="mx-3 mt-2 flex flex-col gap-1 border-t border-white/15 pt-2">
                     <NavBranch
                         item={SETTINGS_ITEM}
                         collapsed={collapsed}
                         onNavigate={onNavigate}
                         pathname={pathname}
                     />
+                    <li>
+                        <LogoutButton collapsed={collapsed} />
+                    </li>
                 </ul>
             </nav>
         </div>

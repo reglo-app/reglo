@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { BlockHeader } from "@/components/dashboard/block";
 import { ScoreRing, Trend, scoreLevel } from "@/components/score";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,11 +10,7 @@ import {
     DOMAINS,
 } from "@/lib/domains";
 import { cn } from "@/lib/utils";
-import {
-    ArrowRight01Icon,
-    DashboardSpeed01Icon,
-    TaskDone01Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon, TaskDone01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 /** One QHSE pillar: name, score, trend and a bar in its colour. */
@@ -25,7 +20,7 @@ function DomainTile(score: DomainScore) {
         <li className="flex">
             <Link
                 href={`/domains/${score.domain}`}
-                className="group flex flex-1 flex-col justify-between gap-3 rounded-lg border border-border p-4 transition-colors hover:border-border-strong hover:bg-green-50"
+                className="group flex flex-1 flex-col justify-between gap-3 rounded-xl border border-border bg-white p-4 shadow-xs transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-md"
             >
                 <span className="flex items-center gap-2 text-sm font-medium text-ink">
                     <Icon
@@ -44,9 +39,12 @@ function DomainTile(score: DomainScore) {
                     />
                 </span>
                 <span className="flex items-end justify-between gap-2">
-                    <span className="text-3xl font-semibold text-ink">
+                    <span className="text-4xl font-light text-ink">
                         {score.score}
-                        <span className="sr-only"> sur 100</span>
+                        <span className="ml-1 text-sm font-normal text-ink-muted">
+                            <span aria-hidden="true">/100</span>
+                            <span className="sr-only"> sur 100</span>
+                        </span>
                     </span>
                     <Trend
                         score={score.score}
@@ -71,14 +69,17 @@ function DomainTile(score: DomainScore) {
     );
 }
 
-/** Block 1, "Où en suis-je ?": global score ring on the left, pillars in a 2 × 2 grid. */
+/** Block 1, "Où en suis-je ?": global score card on the left, pillars in a 2 × 2 grid. */
 export function ScoreOverview({
     summary,
     hasDraft = false,
+    children,
 }: {
     summary: DashboardSummary;
     /** A diagnostic is in progress: the block invites to go on with it. */
     hasDraft?: boolean;
+    /** Actions under the global score (links to the result, diagnostic). */
+    children?: React.ReactNode;
 }) {
     if (summary.globalScore === null) {
         return (
@@ -107,39 +108,52 @@ export function ScoreOverview({
     const globalScore = summary.globalScore;
 
     return (
-        <Card>
-            <BlockHeader icon={DashboardSpeed01Icon} title="Score QHSE" />
-            <CardContent className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                {/* Global score: ring on the brand gradient. */}
-                <div className="relative isolate flex flex-col items-center justify-center gap-3 overflow-hidden rounded-lg bg-brand-gradient p-6 text-white">
-                    <span
-                        aria-hidden="true"
-                        className="absolute -top-14 -right-14 -z-10 size-44 rounded-full bg-white/10"
-                    />
-                    <span className="text-sm font-semibold">Score global</span>
+        <div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            {/* Global score: yellow ring on the dark brand card. */}
+            <div
+                data-slot="card"
+                className="relative isolate flex flex-col gap-5 overflow-hidden rounded-xl bg-score-hero p-6 text-white shadow-md"
+            >
+                <span
+                    aria-hidden="true"
+                    className="absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-white/5"
+                />
+                <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center">
                     <ScoreRing
                         score={globalScore}
                         label={`Score global : ${globalScore} sur 100`}
+                        className="size-36"
+                        valueClassName="stroke-brand-yellow"
+                        trackClassName="stroke-white/15"
                     />
-                    <span className="rounded-full bg-teal-900/30 px-3 py-1 text-sm font-semibold">
-                        {scoreLevel(globalScore)}
-                    </span>
-                    <Trend
-                        score={globalScore}
-                        previousScore={summary.previousGlobalScore}
-                        className="text-white"
-                    />
+                    <div className="flex flex-col items-center gap-2 sm:items-start">
+                        <h2 className="text-sm font-medium text-white/85">
+                            Score QHSE
+                        </h2>
+                        <span className="sr-only">Score global</span>
+                        <span className="font-display text-3xl font-extrabold">
+                            {scoreLevel(globalScore)}
+                        </span>
+                        <Trend
+                            score={globalScore}
+                            previousScore={summary.previousGlobalScore}
+                            className="rounded-full bg-white/10 px-2.5 py-0.5 text-white"
+                        />
+                    </div>
                 </div>
+                {children && (
+                    <div className="flex flex-wrap gap-2">{children}</div>
+                )}
+            </div>
 
-                {/* Detailed scores: the four pillars in a 2 × 2 grid that
-                    fills the height of the global score panel. */}
-                <ul className="grid gap-3 sm:grid-cols-2 sm:grid-rows-2">
-                    {summary.domains.map((score) => (
-                        <DomainTile key={score.domain} {...score} />
-                    ))}
-                </ul>
-            </CardContent>
-        </Card>
+            {/* Detailed scores: the four pillars in a 2 × 2 grid that
+                fills the height of the global score card. */}
+            <ul className="grid gap-4 sm:grid-cols-2 sm:grid-rows-2">
+                {summary.domains.map((score) => (
+                    <DomainTile key={score.domain} {...score} />
+                ))}
+            </ul>
+        </div>
     );
 }
 

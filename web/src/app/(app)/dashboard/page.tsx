@@ -8,7 +8,13 @@ import {
     AlertsCard,
     UpcomingActionsCard,
 } from "@/components/dashboard/dashboard-lists";
+import {
+    DashboardTabs,
+    parseDashboardView,
+} from "@/components/dashboard/dashboard-tabs";
 import { ScoreOverview } from "@/components/dashboard/score-overview";
+import { DiagnosticHistory } from "@/components/diagnostic/diagnostic-history";
+import { DomainScoreCard } from "@/components/domain/domain-blocks";
 import { RegulatoryNewsCard } from "@/components/news/regulatory-news";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -18,6 +24,7 @@ import { withActionsOverview } from "@/lib/action-plan/overview";
 import { api, canEdit } from "@/lib/api";
 import { withDiagnosticScore } from "@/lib/diagnostic/result";
 import { withDocumentAlerts } from "@/lib/documents/alerts";
+import { DOMAIN_KEYS } from "@/lib/domains";
 import { loadRegulatoryTexts } from "@/lib/news/load";
 import {
     ArrowRight02Icon,
@@ -76,10 +83,39 @@ async function DashboardContent() {
                     </AlertDescription>
                 </Alert>
             )}
-            <ScoreOverview
-                summary={summary}
-                hasDraft={current.draft !== null}
-            />
+            <ScoreOverview summary={summary} hasDraft={current.draft !== null}>
+                <Button asChild variant="highlight">
+                    <Link href="/diagnostic/resultat">Voir le résultat</Link>
+                </Button>
+                {/* Hidden for readers (US-16): they only consult. */}
+                {canEdit(user.role) && (
+                    <Button
+                        asChild
+                        variant="ghost"
+                        className="border-white/25 text-white hover:bg-white/10"
+                    >
+                        <Link href="/diagnostic">
+                            {current.draft ? (
+                                <>
+                                    Poursuivre le diagnostic
+                                    <Icon
+                                        icon={ArrowRight02Icon}
+                                        aria-hidden="true"
+                                    />
+                                </>
+                            ) : (
+                                <>
+                                    <Icon
+                                        icon={PlusSignIcon}
+                                        aria-hidden="true"
+                                    />
+                                    Faire un diagnostic
+                                </>
+                            )}
+                        </Link>
+                    </Button>
+                )}
+            </ScoreOverview>
             <ActionCountsCard counts={overview.counts} />
             <div className="grid gap-4 lg:grid-cols-2">
                 <AlertsCard alerts={summary.alerts} today={today} />
@@ -113,47 +149,87 @@ function DashboardSkeleton() {
     );
 }
 
-/** Hidden for readers (US-16): they only consult. */
-async function DiagnosticAction() {
-    const [user, current] = await Promise.all([
-        api.getCurrentUser(),
-        api.getCurrentDiagnostic(),
-    ]);
-    if (!canEdit(user.role)) return null;
-
+/** "Par domaine": the score of each pillar and its weakest themes. */
+async function DomainsView() {
+    const details = await Promise.all(
+        DOMAIN_KEYS.map((domain) => api.getDomainDetail(domain)),
+    );
     return (
-        <Button asChild className="transition duration-200">
-            <Link href="/diagnostic">
-                {current.draft ? (
-                    <>
-                        Poursuivre le diagnostic
-                        <Icon icon={ArrowRight02Icon} aria-hidden="true" />
-                    </>
-                ) : (
-                    <>
-                        <Icon icon={PlusSignIcon} aria-hidden="true" />
-                        Faire un diagnostic
-                    </>
-                )}
-            </Link>
-        </Button>
+        <div className="flex flex-col gap-4">
+            {details.map((detail) => (
+                <DomainScoreCard
+                    key={detail.domain}
+                    detail={detail}
+                    linkToDomain
+                />
+            ))}
+        </div>
     );
 }
 
-export default function DashboardPage() {
+/** "Historique": the submitted diagnostics, as on their own page (US-07). */
+async function HistoryView() {
+    const [user, diagnostics] = await Promise.all([
+        api.getCurrentUser(),
+        api.getDiagnosticHistory(),
+    ]);
+    return (
+        <DiagnosticHistory
+            diagnostics={diagnostics}
+            canEdit={canEdit(user.role)}
+        />
+    );
+}
+
+async function DashboardView({ searchParams }: { searchParams: SearchParams }) {
+    const view = parseDashboardView((await searchParams).vue);
+    if (view === "domaines") return <DomainsView />;
+    if (view === "historique") return <HistoryView />;
+    return <DashboardContent />;
+}
+
+/** "Bonjour Camille", the organization in the description, the views. */
+async function DashboardHeader({
+    searchParams,
+}: {
+    searchParams: SearchParams;
+}) {
+    const [user, params] = await Promise.all([
+        api.getCurrentUser(),
+        searchParams,
+    ]);
+    return (
+        <PageHeader
+            title={user.firstName ? `Bonjour ${user.firstName}` : "Bonjour"}
+            description={
+                user.organization
+                    ? `Voici où en est ${user.organization.name} sur les quatre domaines QHSE.`
+                    : "Votre situation sur les quatre domaines QHSE."
+            }
+            action={<DashboardTabs current={parseDashboardView(params.vue)} />}
+        />
+    );
+}
+
+type SearchParams = PageProps<"/dashboard">["searchParams"];
+
+export default function DashboardPage({
+    searchParams,
+}: PageProps<"/dashboard">) {
     return (
         <>
-            <PageHeader
-                title="Tableau de bord"
-                description="Votre situation sur les quatre domaines QHSE."
-                action={
-                    <Suspense fallback={null}>
-                        <DiagnosticAction />
-                    </Suspense>
+            <Suspense
+                fallback={
+                    <PageHeader
+                        title="Bonjour"
+                        description="Votre situation sur les quatre domaines QHSE."
+                    />
                 }
-            />
+            >
+                <DashboardHeader searchParams={searchParams} />
+            </Suspense>
             <Suspense fallback={<DashboardSkeleton />}>
-                <DashboardContent />
+                <DashboardView searchParams={searchParams} />
             </Suspense>
         </>
     );

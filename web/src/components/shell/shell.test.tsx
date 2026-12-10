@@ -97,6 +97,28 @@ describe("SidebarNav", () => {
         expect(parent).toHaveClass("font-semibold");
     });
 
+    it("offers to log out under Paramètres", () => {
+        render(<SidebarNav />);
+        const nav = screen.getByRole("navigation", {
+            name: "Navigation principale",
+        });
+        const settings = within(nav).getByRole("link", { name: "Paramètres" });
+        const logout = within(nav).getByRole("button", {
+            name: "Se déconnecter",
+        });
+        expect(
+            settings.compareDocumentPosition(logout) &
+                Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+    });
+
+    it("keeps the log out label for screen readers when collapsed", () => {
+        render(<SidebarNav collapsed />);
+        expect(
+            screen.getByRole("button", { name: "Se déconnecter" }),
+        ).toHaveAttribute("title", "Se déconnecter");
+    });
+
     it("hides sub-pages when collapsed but keeps the parent filled", () => {
         pathname.current = "/diagnostic";
         render(<SidebarNav collapsed />);
@@ -105,7 +127,7 @@ describe("SidebarNav", () => {
         ).not.toBeInTheDocument();
         expect(
             screen.getByRole("link", { name: "Tableau de bord" }),
-        ).toHaveClass("bg-green-50");
+        ).toHaveClass("glass");
     });
 });
 

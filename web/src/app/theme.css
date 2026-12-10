@@ -68,11 +68,60 @@
     --radius-md: 8px;
     --radius-lg: 12px;
     --radius-xl: 16px;
-    /* Topbar controls (search, menu toggle, notifications, account). */
+    /* Small bordered controls ("Tout voir"). */
     --radius-control: 6px;
+    /* Topbar controls (menu toggle, notifications); the search field is
+       rounded-xl and the account button a pill. */
+    --radius-toolbar: 10px;
     --shadow-overlay: 0 8px 32px rgba(11, 62, 63, 0.18);
     /* Login: form panel sliding over the brand panel like a drawer. */
     --shadow-drawer: -16px 0 48px rgba(7, 42, 43, 0.35);
+    /* App: content panel laid over the dark sidebar (light shadow). */
+    --shadow-panel: -2px 0 12px rgba(7, 42, 43, 0.18);
+}
+
+/* App sidebar: brand gradient from green at the top to very dark teal at
+   the bottom, with a faint blue glow rising from the bottom. Text on it:
+   white (90% at least for body text). */
+@utility bg-sidebar {
+    background-color: var(--color-teal-900);
+    background-image:
+        radial-gradient(
+            ellipse 62% 100% at 75% 170%,
+            rgba(163, 206, 255, 0.18),
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            var(--color-green-700),
+            var(--color-brand-teal) 45%,
+            #041516
+        );
+}
+
+/* App content panel: very light green to white, top to bottom, lit by a
+   faint blue glow at the top right. */
+@utility bg-app-panel {
+    background-color: var(--color-surface-subtle);
+    background-image:
+        radial-gradient(
+            ellipse 50% 30% at 100% 0%,
+            rgba(163, 206, 255, 0.18),
+            transparent 70%
+        ),
+        linear-gradient(to bottom, #eaf3ef, #f4f8f7 40%, #fafcfb);
+}
+
+/* Global score card of the dashboard: deep teal to green, lit at the top. */
+@utility bg-score-hero {
+    background-color: var(--color-brand-teal);
+    background-image:
+        radial-gradient(
+            ellipse at 85% 0%,
+            rgba(255, 255, 255, 0.12),
+            transparent 55%
+        ),
+        linear-gradient(135deg, var(--color-teal-900), var(--color-green-700));
 }
 
 /*
