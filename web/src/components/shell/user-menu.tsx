@@ -17,7 +17,7 @@ import { logout } from "@/lib/auth/actions";
 import {
     ArrowDown01Icon,
     JusticeScale01Icon,
-    Logout03Icon,
+    LogOutIcon,
     UserIcon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
@@ -90,7 +90,7 @@ export function UserMenu({
                     disabled={isLoggingOut}
                     onSelect={() => startLogout(() => logout())}
                 >
-                    <Icon icon={Logout03Icon} aria-hidden="true" />
+                    <Icon icon={LogOutIcon} aria-hidden="true" />
                     Se déconnecter
                 </DropdownMenuItem>
             </DropdownMenuContent>

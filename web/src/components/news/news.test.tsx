@@ -8,6 +8,7 @@ import { NewsFilter } from "./news-filter";
 import {
     NEWS_UNAVAILABLE,
     RegulatoryNewsCard,
+    RegulatoryNewsFeed,
     RegulatoryTextList,
 } from "./regulatory-news";
 
@@ -74,6 +75,35 @@ describe("creating an action from a text", () => {
         expect(
             screen.queryByRole("link", { name: /Créer une action/ }),
         ).toBeNull();
+    });
+});
+
+describe("RegulatoryNewsFeed", () => {
+    it("puts the latest text first and gives each text a cover of its pillar", () => {
+        const { container } = render(
+            <RegulatoryNewsFeed texts={mockRegulatoryTexts} canCreateAction />,
+        );
+
+        const [featured] = screen.getAllByRole("article");
+        expect(featured).toHaveTextContent(mockRegulatoryTexts[0].title);
+        // The covers are decorative: hidden from screen readers.
+        const covers = container.querySelectorAll("[data-domain]");
+        expect(covers).toHaveLength(mockRegulatoryTexts.length);
+        covers.forEach((cover, index) => {
+            expect(cover).toHaveAttribute("aria-hidden", "true");
+            expect(cover).toHaveAttribute(
+                "data-domain",
+                mockRegulatoryTexts[index].domains[0],
+            );
+        });
+        expect(
+            screen.getAllByRole("link", { name: /^Créer une action/ }),
+        ).toHaveLength(mockRegulatoryTexts.length);
+    });
+
+    it("shows nothing without a text", () => {
+        const { container } = render(<RegulatoryNewsFeed texts={[]} />);
+        expect(container).toBeEmptyDOMElement();
     });
 });
 
