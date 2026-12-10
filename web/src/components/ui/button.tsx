@@ -25,11 +25,14 @@ const buttonVariants = cva(
                     "border-danger bg-white text-danger hover:bg-danger-50",
                 link: "link-underline h-auto px-0 text-green-700",
                 // Topbar controls (menu toggle, search, notifications):
-                // compact, light border and small shadow; on hover a darker
-                // border, very light green and a slightly larger shadow.
+                // compact, light border and small shadow. The topbar is
+                // light green, so on hover the fill stays white and only the
+                // border darkens and the shadow grows.
                 toolbar:
-                    "rounded-(--radius-toolbar) border border-border bg-white text-sm font-semibold text-ink shadow-xs transition-[color,background-color,border-color,box-shadow] duration-300 hover:bg-green-50/1",
-                seeAll: "rounded-(--radius-control) border border-border bg-white text-sm font-semibold text-ink shadow-xs transition-[color,background-color,border-color,box-shadow] duration-300 hover:bg-green-50/30",
+                    "rounded-(--radius-toolbar) border border-border bg-white text-sm font-semibold text-ink shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-sm",
+                // Links of the dashboard blocks: same fill as the tiles of
+                // "Suivi des actions", darker border on hover.
+                seeAll: "rounded-(--radius-control) border border-transparent bg-surface-subtle text-sm font-semibold text-ink transition-[border-color] duration-200 hover:border-border-strong",
             },
             size: {
                 // Charter: interactive controls are at least 40px high.

@@ -77,7 +77,7 @@ export function ActionCountsCard({
             <BlockHeader
                 icon={CheckListIcon}
                 title="Suivi des actions"
-                seeAll={{ href: "/actions", label: "plan d'actions" }}
+                seeAll={{ href: "/actions", text: "Ouvrir le plan d'actions" }}
             />
             <CardContent>
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">

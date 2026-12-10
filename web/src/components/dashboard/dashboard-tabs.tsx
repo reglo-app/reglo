@@ -29,7 +29,9 @@ export function parseDashboardView(value: unknown): DashboardView {
 export function DashboardTabs({ current }: { current: DashboardView }) {
     return (
         <nav aria-label="Vues du tableau de bord">
-            <ul className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-ink/6 p-1">
+            {/* Outer radius = tab radius (9px) + padding (4px), so both
+                corners follow the same curve. */}
+            <ul className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-[13px] bg-ink/6 p-1">
                 {DASHBOARD_VIEWS.map((view) => {
                     const active = view.key === current;
                     return (

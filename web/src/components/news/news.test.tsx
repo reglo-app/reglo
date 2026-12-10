@@ -38,6 +38,21 @@ describe("RegulatoryNewsCard", () => {
         expect(screen.getAllByText("Hygiène-Santé").length).toBeGreaterThan(0);
     });
 
+    it("can show the latest text in large and the next two with covers", () => {
+        const { container } = render(
+            <RegulatoryNewsCard
+                texts={mockRegulatoryTexts}
+                seeAllHref="/news"
+                covers
+            />,
+        );
+
+        expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(3);
+        expect(screen.getAllByRole("article")).toHaveLength(1);
+        // One cover behind the latest text, one per text after it.
+        expect(container.querySelectorAll("[data-domain]")).toHaveLength(3);
+    });
+
     it("says when there is no text, or when the watch does not answer", () => {
         const { rerender } = render(
             <RegulatoryNewsCard texts={[]} seeAllHref="/news" />,

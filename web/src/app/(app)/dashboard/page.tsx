@@ -129,6 +129,7 @@ async function DashboardContent() {
                 texts={news?.items ?? null}
                 seeAllHref="/news"
                 canCreateAction={canEdit(user.role)}
+                covers
             />
         </div>
     );

@@ -165,7 +165,7 @@
         background: linear-gradient(
             71deg,
             rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.45)
+            rgba(255, 255, 255, 0.3)
         );
         mask:
             linear-gradient(#000 0 0) content-box,

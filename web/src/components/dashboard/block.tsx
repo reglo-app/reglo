@@ -11,7 +11,7 @@ import {
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Icon, type IconSvg } from "@/components/ui/icon";
 
-/** Title row of a home page block: icon, title, extra, "Tout voir". */
+/** Title row of a home page block: icon, title, extra, link ("Tout voir"). */
 export function BlockHeader({
     icon: headerIcon,
     title,
@@ -21,7 +21,8 @@ export function BlockHeader({
     icon: IconSvg;
     title: string;
     extra?: React.ReactNode;
-    seeAll?: { href: string; label: string };
+    /** text replaces "Tout voir"; label completes it for screen readers. */
+    seeAll?: { href: string; label?: string; text?: string };
 }) {
     return (
         <CardHeader>
@@ -38,8 +39,13 @@ export function BlockHeader({
                 <CardAction>
                     <Button asChild variant="seeAll" size="seeAll">
                         <Link href={seeAll.href}>
-                            Tout voir
-                            <span className="sr-only"> : {seeAll.label}</span>
+                            {seeAll.text ?? "Tout voir"}
+                            {seeAll.label && (
+                                <span className="sr-only">
+                                    {" "}
+                                    : {seeAll.label}
+                                </span>
+                            )}
                             <Icon icon={ArrowRight01Icon} aria-hidden="true" />
                         </Link>
                     </Button>

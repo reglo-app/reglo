@@ -99,7 +99,7 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                         aria-expanded={mobileOpen}
                         onClick={() => setMobileOpen(true)}
                     >
-                        <Icon icon={PanelLeftOpenIcon} />
+                        <Icon icon={PanelRightCloseIcon} />
                     </Button>
                     <Button
                         variant="toolbar"
@@ -115,8 +115,8 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                         <Icon
                             icon={
                                 collapsed
-                                    ? PanelLeftOpenIcon
-                                    : PanelRightCloseIcon
+                                    ? PanelRightCloseIcon
+                                    : PanelLeftOpenIcon
                             }
                         />
                     </Button>
