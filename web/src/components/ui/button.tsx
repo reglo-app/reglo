@@ -15,9 +15,9 @@ const buttonVariants = cva(
                 highlight:
                     "bg-brand-yellow text-brand-teal hover:bg-brand-yellow/85",
                 secondary: "bg-teal-50 text-ink hover:bg-green-50",
-                // Bordered at rest, very light green on hover.
-                outline:
-                    "border-border bg-white text-ink hover:border-border-strong hover:bg-green-50",
+                // Bordered at rest, very light green on hover (no border
+                // change on hover, anywhere: only the fill or the shadow).
+                outline: "border-border bg-white text-ink hover:bg-green-50",
                 ghost: "text-ink hover:bg-green-50",
                 destructive: "bg-danger text-white hover:bg-danger-700",
                 // Secondary destructive action in a list (cancel, remove).
@@ -27,12 +27,12 @@ const buttonVariants = cva(
                 // Topbar controls (menu toggle, search, notifications):
                 // compact, light border and small shadow. The topbar is
                 // light green, so on hover the fill stays white and only the
-                // border darkens and the shadow grows.
+                // shadow grows.
                 toolbar:
-                    "rounded-(--radius-toolbar) border border-border bg-white text-sm font-semibold text-ink shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-sm",
+                    "rounded-(--radius-toolbar) border border-border bg-white text-sm font-semibold text-ink shadow-xs transition-shadow duration-200 hover:shadow-md",
                 // Links of the dashboard blocks: same fill as the tiles of
-                // "Suivi des actions", darker border on hover.
-                seeAll: "rounded-(--radius-control) border border-transparent bg-surface-subtle text-sm font-semibold text-ink transition-[border-color] duration-200 hover:border-border-strong",
+                // "Suivi des actions", a stronger green on hover.
+                seeAll: "rounded-(--radius-control) bg-surface-subtle text-sm font-semibold text-ink transition-colors duration-200 hover:bg-green-100",
             },
             size: {
                 // Charter: interactive controls are at least 40px high.

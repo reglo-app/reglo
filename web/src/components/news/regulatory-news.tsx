@@ -222,15 +222,21 @@ function CoveredTextList({
     texts,
     canCreateAction,
     domain,
+    flushTop = false,
 }: {
     texts: RegulatoryText[];
     canCreateAction: boolean;
     domain?: DomainKey;
+    /** First text without top space: lines up with the large one. */
+    flushTop?: boolean;
 }) {
     return (
         <ul className="divide-y divide-border">
             {texts.map((text) => (
-                <li key={text.id} className="flex gap-4 py-4">
+                <li
+                    key={text.id}
+                    className={cn("flex gap-4 py-4", flushTop && "first:pt-0")}
+                >
                     <NewsCover
                         domain={text.domains[0]}
                         className="aspect-[4/3] w-24 shrink-0 self-start rounded-lg sm:w-32"
@@ -346,6 +352,7 @@ export function RegulatoryNewsCard({
                         />
                         {texts.length > 1 && (
                             <CoveredTextList
+                                flushTop
                                 texts={texts.slice(1, 3)}
                                 canCreateAction={canCreateAction}
                                 domain={domain}

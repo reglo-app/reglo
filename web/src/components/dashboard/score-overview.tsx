@@ -20,7 +20,7 @@ function DomainTile(score: DomainScore) {
         <li className="flex">
             <Link
                 href={`/domains/${score.domain}`}
-                className="group flex flex-1 flex-col justify-between gap-3 rounded-xl border border-border bg-white p-4 shadow-xs transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-md"
+                className="group flex flex-1 flex-col justify-between gap-3 rounded-xl border border-border bg-white p-4 shadow-xs transition-shadow hover:shadow-md"
             >
                 <span className="flex items-center gap-2 text-sm font-medium text-ink">
                     <Icon

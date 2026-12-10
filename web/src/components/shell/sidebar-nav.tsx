@@ -89,7 +89,7 @@ function NavBranch({
                 className={cn(
                     NAV_LINK,
                     filled
-                        ? "glass text-white"
+                        ? "glass text-white [--glass-edge:2px]"
                         : "text-white/90 hover:bg-white/10 hover:text-white",
                     parentOfCurrent && "font-semibold text-white",
                     collapsed && "justify-center px-0",
@@ -147,7 +147,7 @@ function NavBranch({
                                             className={cn(
                                                 "flex min-h-9 items-center rounded-md pr-3 pl-[18px] text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-white",
                                                 childCurrent
-                                                    ? "glass text-white"
+                                                    ? "glass text-white [--glass-edge:2px]"
                                                     : "text-white/90 hover:bg-white/10 hover:text-white",
                                             )}
                                         >

@@ -88,8 +88,10 @@ export function ActionCountsCard({
                                 // Late and due soon tiles take their colour
                                 // when they count something.
                                 className={cn(
-                                    "flex h-full flex-col gap-0.5 rounded-lg border border-transparent bg-surface-subtle px-3 py-2.5 transition-colors hover:border-border-strong",
-                                    value > 0 && tile,
+                                    "flex h-full flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-[background-color,filter] duration-200",
+                                    value > 0 && tile
+                                        ? `${tile} hover:brightness-95`
+                                        : "bg-surface-subtle hover:bg-green-100",
                                 )}
                             >
                                 <span
