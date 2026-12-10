@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { requestEmailChange, type EmailState } from "@/lib/profile/actions";
 import {
     AlertCircleIcon,
-    Loading03Icon,
     MailValidation01Icon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
@@ -92,14 +91,7 @@ export function EmailForm({
             </div>
 
             <div>
-                <Button type="submit" variant="outline" disabled={isPending}>
-                    {isPending && (
-                        <Icon
-                            icon={Loading03Icon}
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
+                <Button loading={isPending} type="submit" variant="outline">
                     {isPending ? "Envoi…" : "Envoyer le lien de confirmation"}
                 </Button>
             </div>

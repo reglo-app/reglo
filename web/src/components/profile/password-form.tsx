@@ -14,7 +14,6 @@ import {
 } from "@/lib/profile/actions";
 import {
     AlertCircleIcon,
-    Loading03Icon,
     ViewIcon,
     ViewOffSlashIcon,
 } from "@hugeicons/core-free-icons";
@@ -101,14 +100,7 @@ export function PasswordForm({
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-                <Button type="submit" variant="outline" disabled={isPending}>
-                    {isPending && (
-                        <Icon
-                            icon={Loading03Icon}
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
+                <Button loading={isPending} type="submit" variant="outline">
                     {isPending ? "Modification…" : "Modifier le mot de passe"}
                 </Button>
                 <Button

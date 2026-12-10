@@ -61,22 +61,74 @@ function Button({
     variant = "default",
     size = "default",
     asChild = false,
+    loading = false,
+    disabled,
+    children,
     ...props
 }: React.ComponentProps<"button"> &
     VariantProps<typeof buttonVariants> & {
         asChild?: boolean;
+        /**
+         * Action in progress: the button is disabled without fading and a
+         * band of light crosses it. The label says what happens
+         * ("Connexion…"), so there is no spinner. Not for asChild links.
+         */
+        loading?: boolean;
     }) {
     const Comp = asChild ? Slot.Root : "button";
+    const showShimmer = loading && !asChild;
 
     return (
         <Comp
             data-slot="button"
             data-variant={variant}
             data-size={size}
-            className={cn(buttonVariants({ variant, size, className }))}
+            data-loading={showShimmer || undefined}
+            aria-busy={showShimmer || undefined}
+            disabled={disabled || showShimmer}
+            className={cn(
+                buttonVariants({ variant, size }),
+                showShimmer &&
+                    "relative isolate cursor-progress overflow-hidden disabled:opacity-100",
+                className,
+            )}
             {...props}
-        />
+        >
+            {showShimmer ? (
+                <>
+                    {/* Under the label (negative z inside the isolated button),
+                        hidden when the user asks for reduced motion. */}
+                    <span
+                        aria-hidden="true"
+                        className={cn(
+                            "pointer-events-none absolute inset-y-0 -left-1/2 -z-10 w-1/2 animate-button-shimmer bg-linear-to-r from-transparent to-transparent motion-reduce:hidden",
+                            SHIMMER_CLASSES[variant ?? "default"],
+                        )}
+                    />
+                    {children}
+                </>
+            ) : (
+                children
+            )}
+        </Comp>
     );
 }
+
+/** Light of the loading band: white on dark fills, green on light ones. */
+const SHIMMER_CLASSES: Record<
+    NonNullable<VariantProps<typeof buttonVariants>["variant"]>,
+    string
+> = {
+    default: "via-white/35",
+    highlight: "via-white/60",
+    destructive: "via-white/35",
+    secondary: "via-brand-green/20",
+    outline: "via-brand-green/15",
+    ghost: "via-brand-green/15",
+    "destructive-outline": "via-danger/10",
+    link: "",
+    toolbar: "via-brand-green/15",
+    seeAll: "via-brand-green/20",
+};
 
 export { Button, buttonVariants };

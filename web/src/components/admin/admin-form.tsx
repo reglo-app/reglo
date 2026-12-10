@@ -28,7 +28,7 @@ import {
     ROLE_LABELS,
     type RoleKey,
 } from "@/lib/api/types";
-import { AlertCircleIcon, Loading03Icon } from "@hugeicons/core-free-icons";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 type AdminAction = (
@@ -242,27 +242,26 @@ export function SubmitRow({
     label,
     variant = "default",
     disabled = false,
+    pendingLabel = variant === "destructive"
+        ? "Suppression…"
+        : "Enregistrement…",
 }: {
     isPending: boolean;
     label: string;
     variant?: "default" | "destructive";
     disabled?: boolean;
+    /** Shown while the action runs. */
+    pendingLabel?: string;
 }) {
     return (
         <div className="flex justify-end">
             <Button
+                loading={isPending}
                 type="submit"
                 variant={variant}
                 disabled={isPending || disabled}
             >
-                {isPending && (
-                    <Icon
-                        icon={Loading03Icon}
-                        aria-hidden="true"
-                        className="animate-spin"
-                    />
-                )}
-                {label}
+                {isPending ? pendingLabel : label}
             </Button>
         </div>
     );

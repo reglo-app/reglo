@@ -15,7 +15,6 @@ import { storeActivatedEmail } from "@/lib/auth/activated-email";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password";
 import {
     AlertCircleIcon,
-    Loading03Icon,
     ViewIcon,
     ViewOffSlashIcon,
 } from "@hugeicons/core-free-icons";
@@ -172,18 +171,11 @@ export function ActivationForm({
             </div>
 
             <Button
+                loading={isPending}
                 type="submit"
                 size="lg"
-                disabled={isPending}
                 className="text-base transition duration-200"
             >
-                {isPending && (
-                    <Icon
-                        icon={Loading03Icon}
-                        aria-hidden="true"
-                        className="animate-spin"
-                    />
-                )}
                 {isPending ? pendingLabel : submitLabel}
             </Button>
         </form>

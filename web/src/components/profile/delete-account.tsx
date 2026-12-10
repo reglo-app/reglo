@@ -17,11 +17,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { deleteAccount, type DeleteAccountState } from "@/lib/profile/actions";
-import {
-    AlertCircleIcon,
-    Delete02Icon,
-    Loading03Icon,
-} from "@hugeicons/core-free-icons";
+import { AlertCircleIcon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 /**
@@ -135,18 +131,12 @@ function DeleteAccountForm({
                     </Button>
                 </DialogClose>
                 <Button
+                    loading={isPending}
                     type="submit"
                     variant="destructive"
                     disabled={!confirmed || isPending}
                 >
-                    {isPending && (
-                        <Icon
-                            icon={Loading03Icon}
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
-                    Supprimer définitivement
+                    {isPending ? "Suppression…" : "Supprimer définitivement"}
                 </Button>
             </DialogFooter>
         </form>
