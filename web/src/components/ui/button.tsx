@@ -5,7 +5,7 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-    "inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-base font-medium whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+    "inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-base font-medium whitespace-nowrap transition-[color,background-color,border-color,filter] duration-200 select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
     {
         variants: {
             variant: {
@@ -26,13 +26,12 @@ const buttonVariants = cva(
                 link: "link-underline h-auto px-0 text-green-700",
                 // Topbar controls (menu toggle, search, notifications):
                 // compact, light border and small shadow. The topbar is
-                // light green, so on hover the fill stays white and only the
-                // shadow grows.
+                // light green, so the hover fill is a darker green than it.
                 toolbar:
-                    "rounded-(--radius-toolbar) border border-border bg-white text-sm font-semibold text-ink shadow-xs transition-shadow duration-200 hover:shadow-md",
+                    "rounded-(--radius-toolbar) border border-border bg-white text-sm font-semibold text-ink shadow-xs hover:bg-green-100",
                 // Links of the dashboard blocks: same fill as the tiles of
                 // "Suivi des actions", a stronger green on hover.
-                seeAll: "rounded-(--radius-control) bg-surface-subtle text-sm font-semibold text-ink transition-colors duration-200 hover:bg-green-100",
+                seeAll: "rounded-(--radius-control) bg-surface-subtle text-sm font-semibold text-ink hover:bg-green-100",
             },
             size: {
                 // Charter: interactive controls are at least 40px high.
