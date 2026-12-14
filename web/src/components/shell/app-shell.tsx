@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import {
-    Notification01Icon,
     PanelLeftOpenIcon,
     PanelRightCloseIcon,
 } from "@hugeicons/core-free-icons";
@@ -25,10 +24,12 @@ const COLLAPSED_KEY = "reglo.sidebar.collapsed";
 type AppShellProps = {
     /** User menu slot, rendered by the layout (it loads the current user). */
     userMenu: React.ReactNode;
+    /** Notifications bell slot, rendered by the layout. */
+    notifications?: React.ReactNode;
     children: React.ReactNode;
 };
 
-export function AppShell({ userMenu, children }: AppShellProps) {
+export function AppShell({ userMenu, notifications, children }: AppShellProps) {
     const [collapsed, setCollapsed] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -125,13 +126,7 @@ export function AppShell({ userMenu, children }: AppShellProps) {
 
                     <div className="ml-auto flex items-center gap-1 sm:gap-2">
                         <SearchDialog />
-                        <Button
-                            variant="toolbar"
-                            size="toolbar-icon"
-                            aria-label="Notifications"
-                        >
-                            <Icon icon={Notification01Icon} />
-                        </Button>
+                        {notifications}
                         {userMenu}
                     </div>
                 </header>
