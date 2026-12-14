@@ -138,7 +138,7 @@ Features whose API endpoints do not exist yet still use the data of `web/src/lib
 `make test-api` creates and migrates the test database (`reglo_test`) before running PHPUnit.
 
 ### Demo data
-`app:demo:seed` creates the fictive organization "Atelier Démo" (content in `api/src/Demo/DemoData.php`, same team as the web mocks): 8 accounts (2 administrators, 5 members, 1 reader), a first diagnostic 3 months ago and a better one last week (scores computed by the data service, so it must be up), 12 actions with their history (some late, one due soon), 9 documents with real files (one expired, two to renew) and trainings followed. Dates are relative to the day it runs. No e-mail is sent.
+`app:demo:seed` creates the fictive organization "Atelier Démo" (content in `api/src/Demo/DemoData.php`, same team as the web mocks): 8 accounts (2 administrators, 5 members, 1 reader), a first diagnostic 3 months ago and a better one last week (scores computed by the data service, so it must be up), 12 actions with their history (some late, one due soon), 9 documents with real files (one expired, two to renew), 3 places with a QR code and 4 reports (two to handle), and trainings followed. Dates are relative to the day it runs. No e-mail is sent.
 
 ```
 docker compose exec api php bin/console app:demo:seed            # password generated, shown once
@@ -157,6 +157,17 @@ Each organization has at most one draft, shared by its members and saved answer 
 ## Documents to renew
 
 An evidence document can have a last valid day (`validUntil`, US-18): set at the upload (optional field "Valable jusqu'au") or later with `PATCH /api/documents/{id}` (body `{"validUntil": "YYYY-MM-DD"}` or `null`), by its author or an administrator. A document is **to renew** when it has expired or expires within 60 days (`Document::RENEWAL_DAYS`, same value in `web/src/lib/documents/validity.ts`): `GET /api/documents?validity=to_renew&sort=validity` lists them, soonest first. They show in the "Justificatifs à renouveler" block of each pillar page and in the alerts of the dashboard, with the late actions.
+
+## Reports by QR code
+US-20. An administrator creates a place (`/signalements/lieux`, at most 100) and prints its A4 poster (PDF, `GET /api/reporting-places/{id}/poster`). The QR code opens `/signaler/{token}`: anyone on site reports a danger, a near miss or a leak from their phone, with an optional photo and an optional contact, **without account**.
+
+- The public routes (`/api/public/reporting-places/{token}`) are outside the firewall: the report always goes to the organization of the place, never to the one of whoever is logged in on the phone. Unknown and turned off codes get the same 404.
+- At most 30 reports per hour and per place (`public_report` limiter). The limit is per place so that no IP address is stored.
+- Photos are reduced by the browser, then re-encoded by the API (WebP, 1600 px, no metadata) and only shown to the organization.
+- Administrators get an e-mail without the content of the report (at most 10 per hour and per organization). New reports are also in the notifications of administrators and members.
+- `/signalements`: an administrator or a member turns a report into an action (`POST /api/actions` with `reportId`, once only) or closes it with a reason. Readers consult, without the contact. Only administrators delete a report, with its photo.
+
+The address in the QR code comes from `APP_WEB_URL`: print the posters from the environment where they will be used.
 
 ## Regulatory watch
 
