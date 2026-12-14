@@ -123,6 +123,19 @@ final class SeedDemoCommandTest extends KernelTestCase
         self::assertNull($documents['plan-nettoyage-locaux.pdf']['valid_until']);
     }
 
+    public function testShowsReportsInEveryStatus(): void
+    {
+        $this->tester->execute([]);
+
+        self::assertSame(\count(DemoData::PLACES), (int) $this->connection->fetchOne('SELECT COUNT(*) FROM reporting_place WHERE active'));
+        self::assertSame(
+            ['converted' => 1, 'dismissed' => 1, 'new' => 2],
+            $this->connection->fetchAllKeyValue('SELECT status, COUNT(*) FROM incident_report GROUP BY status ORDER BY status'),
+        );
+        self::assertSame('Installer un bac de tri pour les métaux', $this->connection->fetchOne('SELECT a.title FROM incident_report r JOIN qhse_action a ON a.id = r.action_id WHERE r.created_at < a.created_at'));
+        self::assertSame(0, (int) $this->connection->fetchOne("SELECT COUNT(*) FROM incident_report WHERE created_at > '2026-12-07 10:00'"));
+    }
+
     public function testRunsAgainOnlyWithResetAndKeepsTheOtherOrganizations(): void
     {
         $client = new Organization('Acme');
