@@ -131,7 +131,7 @@ export function ScoreOverview({
                             Score QHSE
                         </h2>
                         <span className="sr-only">Score global</span>
-                        <span className="font-display text-3xl font-extrabold">
+                        <span className="text-3xl font-semibold">
                             {scoreLevel(globalScore)}
                         </span>
                         <Trend
