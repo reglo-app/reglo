@@ -2,6 +2,7 @@ import {
     InterfaceSwitch,
     type InterfaceKey,
 } from "@/components/shell/interface-switch";
+import { PlatformAdminNotice } from "@/components/shell/platform-admin-notice";
 import { UserMenu } from "@/components/shell/user-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PLATFORM_ROLE_LABEL, ROLE_LABELS, api } from "@/lib/api";
@@ -23,6 +24,8 @@ export async function CurrentUserMenu({
 
     return (
         <div className="flex items-center gap-2">
+            {/* The REGLO team in the user interface: warn that it is empty. */}
+            {area === "app" && user.platformAdmin && <PlatformAdminNotice />}
             {(area === "admin" || user.platformAdmin) && (
                 <InterfaceSwitch current={area} />
             )}
