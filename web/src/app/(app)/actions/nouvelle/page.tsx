@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { todayInFrance } from "@/lib/action-plan/labels";
 import { ACTION_TYPES, api, canEdit, type ActionType } from "@/lib/api";
 import { DOMAIN_KEYS, type DomainKey } from "@/lib/domains";
+import { actionDefaultsFromReport } from "@/lib/reports/to-action";
 
 export const metadata: Metadata = { title: "Nouvelle action" };
 
@@ -22,7 +23,8 @@ function single(value: string | string[] | undefined): string {
 /**
  * New action. "?domaine=safety&titre=…&type=…&description=…" prefills it,
  * e.g. from a priority action of the diagnostic result or from a text of the
- * regulatory watch (US-17).
+ * regulatory watch (US-17). "?signalement=12" answers a report of a QR code
+ * (US-20): only its id is in the address, never its text.
  */
 async function NewActionContent({
     searchParams,
@@ -37,6 +39,20 @@ async function NewActionContent({
     if (!canEdit(user.role)) redirect("/actions");
     // Today's date: rendered for each request.
     await connection();
+
+    const reportId = single(params.signalement);
+    if (reportId) {
+        const report = await api.getReport(reportId);
+        if (report?.status !== "new") redirect("/signalements");
+        return (
+            <ActionForm
+                members={members}
+                today={todayInFrance()}
+                defaults={actionDefaultsFromReport(report)}
+                reportId={report.id}
+            />
+        );
+    }
 
     const domain = single(params.domaine);
     const type = single(params.type);

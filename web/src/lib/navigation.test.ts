@@ -24,6 +24,7 @@ describe("navigation tree", () => {
         expect(HOME_ITEM.children?.map((c) => c.label)).toEqual([
             "Diagnostic",
             "Plan d'actions",
+            "Signalements",
             "Veille réglementaire",
         ]);
         const topLevel = NAV_ITEMS.map((item) => item.label);

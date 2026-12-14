@@ -23,10 +23,13 @@ import type {
     DomainDetail,
     EvidenceDocument,
     ExpiringDocument,
+    IncidentReport,
     Invitation,
     Member,
+    PublicReportingPlace,
     Questionnaire,
     RegulatoryText,
+    ReportingPlace,
     ThemeScore,
     TrainingDetail,
     TrainingSummary,
@@ -925,8 +928,78 @@ export const mockActionDetails: ActionDetail[] = mockActions.map((action) => {
         documents: mockDocuments.filter((document) =>
             document.actions.some((linked) => linked.id === action.id),
         ),
+        report: null,
     };
 });
+
+/** Reports sent from the QR codes (US-20): one of each status. */
+export const mockReports: IncidentReport[] = [
+    {
+        id: "1",
+        placeName: "Atelier A",
+        kind: "danger",
+        description:
+            "Flaque d'huile devant la presse 3, quelqu'un a failli glisser.",
+        contact: "Paul, poste 214",
+        hasPhoto: false,
+        status: "new",
+        createdAt: "2026-10-15T07:40:00.000Z",
+        handledAt: null,
+        handledBy: null,
+        dismissReason: null,
+        action: null,
+    },
+    {
+        id: "2",
+        placeName: "Quai de chargement",
+        kind: "near_miss",
+        description: "Un chariot a reculé sans voir un piéton.",
+        contact: null,
+        hasPhoto: false,
+        status: "converted",
+        createdAt: "2026-10-12T13:05:00.000Z",
+        handledAt: "2026-10-12T15:20:00.000Z",
+        handledBy: person(camille),
+        dismissReason: null,
+        action: { id: mockActions[0].id, title: mockActions[0].title },
+    },
+    {
+        id: "3",
+        placeName: "Atelier A",
+        kind: "other",
+        description: "Le distributeur de gants est vide.",
+        contact: null,
+        hasPhoto: false,
+        status: "dismissed",
+        createdAt: "2026-10-09T09:00:00.000Z",
+        handledAt: "2026-10-09T10:00:00.000Z",
+        handledBy: person(hugo),
+        dismissReason: "Rempli dans la matinée.",
+        action: null,
+    },
+];
+
+export const mockReportingPlaces: ReportingPlace[] = [
+    {
+        id: "1",
+        name: "Atelier A",
+        active: true,
+        url: "http://localhost:3000/signaler/0123456789abcdef0123456789abcdef",
+        createdAt: "2026-10-01T08:00:00.000Z",
+    },
+    {
+        id: "2",
+        name: "Quai de chargement",
+        active: false,
+        url: "http://localhost:3000/signaler/fedcba9876543210fedcba9876543210",
+        createdAt: "2026-10-01T08:05:00.000Z",
+    },
+];
+
+export const mockPublicPlace: PublicReportingPlace = {
+    placeName: "Atelier A",
+    organizationName: "Atelier Démo",
+};
 
 /** Who opened a document (US-12): the same lines for every document. */
 export const mockDocumentAccesses: DocumentAccess[] = [

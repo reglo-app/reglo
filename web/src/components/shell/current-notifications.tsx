@@ -1,7 +1,7 @@
 import { unstable_rethrow } from "next/navigation";
 
 import { NotificationsMenu } from "@/components/shell/notifications-menu";
-import { api } from "@/lib/api";
+import { api, canEdit } from "@/lib/api";
 import { loadRegulatoryTexts } from "@/lib/news/load";
 import { buildNotifications, type AppNotification } from "@/lib/notifications";
 
@@ -10,16 +10,19 @@ async function loadNotifications(): Promise<AppNotification[]> {
     // The REGLO team has no organization: nothing to follow.
     if (user.organization === null) return [];
 
-    const [overview, documentsToRenew, news] = await Promise.all([
+    const [overview, documentsToRenew, news, reports] = await Promise.all([
         api.getActionsOverview(),
         api.getDocuments({ validity: "to_renew", sort: "validity" }),
         loadRegulatoryTexts(),
+        // Readers cannot handle a report: nothing to tell them.
+        canEdit(user.role) ? api.getReports("new") : [],
     ]);
     return buildNotifications({
         today: overview.today,
         overview,
         documentsToRenew,
         news: news?.items ?? [],
+        reports,
     });
 }
 

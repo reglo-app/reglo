@@ -48,6 +48,11 @@ export const HOME_ITEM: NavItem = {
             pageLabels: { nouvelle: "Nouvelle action" },
         },
         {
+            href: "/signalements",
+            label: "Signalements",
+            pageLabels: { lieux: "QR codes et affiches" },
+        },
+        {
             href: "/news",
             label: "Veille réglementaire",
         },

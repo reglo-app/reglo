@@ -1,6 +1,7 @@
 import { StatusControl } from "@/components/action-plan/action-controls";
 import { DueBadge, StatusBadge } from "@/components/action-plan/action-list";
 import { DomainBadge } from "@/components/domain-badge";
+import { ReportPhoto } from "@/components/reports/report-list";
 import { Card, CardContent } from "@/components/ui/card";
 import {
     personName,
@@ -13,6 +14,7 @@ import {
     type ActionStatusChange,
 } from "@/lib/api/types";
 import { formatDate, formatDueIn } from "@/lib/format";
+import { REPORT_KIND_LABELS } from "@/lib/reports/labels";
 import { cn } from "@/lib/utils";
 import { Tick02Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
@@ -93,6 +95,7 @@ export function ActionDetailView({
                         </p>
                     </CardContent>
                 </Card>
+                {action.report && <ReportCard report={action.report} />}
                 {evidence}
             </div>
 
@@ -187,6 +190,37 @@ export function ActionDetailView({
                 </Card>
             </div>
         </div>
+    );
+}
+
+/** The report of a QR code the action answers (US-20). */
+function ReportCard({
+    report,
+}: {
+    report: NonNullable<ActionDetail["report"]>;
+}) {
+    return (
+        <Card>
+            <CardContent className="flex flex-col gap-3">
+                <h2 className="text-lg font-semibold">
+                    Signalement d&apos;origine
+                </h2>
+                <p className="text-sm text-ink-muted">
+                    {REPORT_KIND_LABELS[report.kind]} · {report.placeName} ·
+                    reçu le {formatDate(report.createdAt)}
+                </p>
+                <p className="text-base whitespace-pre-line wrap-break-word">
+                    {report.description}
+                </p>
+                {report.hasPhoto && (
+                    <ReportPhoto
+                        id={report.id}
+                        label={`${REPORT_KIND_LABELS[report.kind]}, ${report.placeName}`}
+                        className="max-w-sm"
+                    />
+                )}
+            </CardContent>
+        </Card>
     );
 }
 

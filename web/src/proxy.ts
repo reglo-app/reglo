@@ -33,7 +33,9 @@ export function proxy(request: NextRequest) {
     // whether the cookie is there or not.
     if (
         pathname === "/session-expired" ||
-        ALWAYS_PUBLIC_PATHS.includes(pathname)
+        ALWAYS_PUBLIC_PATHS.includes(pathname) ||
+        // Form behind the QR codes (US-20): anyone on site, without account
+        pathname.startsWith("/signaler/")
     ) {
         return NextResponse.next();
     }
@@ -60,8 +62,9 @@ export const config = {
     // Skip the API (served by Symfony behind Caddy), Next.js assets and
     // files from public/ (anything with an extension). Also document-files:
     // through the proxy, the body of an upload would be held in memory and
-    // cut at 10 MB; these routes check the session themselves.
+    // cut at 10 MB; these routes check the session themselves. Same for
+    // report-files, which is public (US-20).
     matcher: [
-        "/((?!api|bundles|document-files|_next/static|_next/image|.*\\.[\\w]+$).*)",
+        "/((?!api|bundles|document-files|report-files|_next/static|_next/image|.*\\.[\\w]+$).*)",
     ],
 };

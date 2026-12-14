@@ -41,8 +41,13 @@ const PROCESSINGS = [
         basis: "Contrat, pour le compte de votre employeur",
     },
     {
+        purpose: "Recevoir les signalements faits par QR code",
+        data: "Type, description et lieu du problème, photo si vous en ajoutez une, nom ou contact si vous choisissez de le donner. Aucune adresse IP n'est enregistrée avec le signalement",
+        basis: "Intérêt légitime (sécurité des personnes), pour le compte de votre employeur",
+    },
+    {
         purpose: "Vous envoyer les e-mails du service",
-        data: "E-mail, prénom : activation, invitation, changement d'adresse ou de mot de passe, action confiée, rappels d'échéance",
+        data: "E-mail, prénom : activation, invitation, changement d'adresse ou de mot de passe, action confiée, rappels d'échéance, nouveau signalement",
         basis: "Contrat",
     },
     {
