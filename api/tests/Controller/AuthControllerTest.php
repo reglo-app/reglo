@@ -39,7 +39,8 @@ final class AuthControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         $data = $this->responseData();
-        self::assertSame(['token', 'platformAdmin'], array_keys($data));
+        self::assertSame(['token', 'platformAdmin', 'onboardingPending'], array_keys($data));
+        self::assertFalse($data['onboardingPending']);
         self::assertIsString($data['token']);
         self::assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $data['token']);
         self::assertFalse($data['platformAdmin']);
@@ -172,7 +173,14 @@ final class AuthControllerTest extends WebTestCase
         $data = $this->responseData();
         self::assertSame('Jeanne', $data['firstName']);
         self::assertSame('Martin', $data['lastName']);
-        self::assertSame(['id' => (string) $organization->getId(), 'name' => 'Acme'], $data['organization']);
+        self::assertSame([
+            'id' => (string) $organization->getId(),
+            'name' => 'Acme',
+            'sector' => null,
+            'headcount' => null,
+            'siteCount' => null,
+            'onboardingCompleted' => true,
+        ], $data['organization']);
     }
 
     /**
