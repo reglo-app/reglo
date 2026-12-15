@@ -111,7 +111,7 @@ curl -X POST http://localhost:8000/api/auth/login \
 # {"token": "..."}
 
 curl http://localhost:8000/api/auth/me -H 'Authorization: Bearer <token>'
-# {"id": "1", "email": "...", "firstName": "Jeanne", "lastName": "Martin", "role": "admin", "organization": {"id": "1", "name": "Acme SAS"}}
+# {"id": "1", "email": "...", "firstName": "Jeanne", "lastName": "Martin", "role": "admin", "organization": {"id": "1", "name": "Acme SAS", "sector": "industry", "headcount": "10_49", "siteCount": "1", "onboardingCompleted": true}}
 
 curl -X POST http://localhost:8000/api/auth/logout -H 'Authorization: Bearer <token>'
 # 204: the token no longer works
@@ -153,6 +153,15 @@ Every demo account has the same password. The command only touches "Atelier Dém
 The questionnaire of the diagnostic (US-05) is `api/config/questionnaire/qhse-v1.json`, in the format of the data service (`data-service/service/reglo_data/questionnaire_example.json`, checked by its `validate_questionnaire()`). The current one is **provisional**: replace the file with the one of DATA-01, no code change needed. Its `version` is stored on each diagnostic.
 
 Each organization has at most one draft, shared by its members and saved answer by answer (`PUT /api/diagnostics/current/answers`); `POST /api/diagnostics/current/submit` validates it once every mandatory question is answered. Readers only consult.
+
+## Onboarding of a new organization
+An organization created by the back office or `app:create-organization` starts with `onboarding_pending = true` (organizations that already existed are not affected). Its first administrator goes through four steps on `/onboarding` before anything else: welcome, profile of the organization (`PATCH /api/organization`: name, sector, headcount, number of sites; administrators only), the QHSE diagnostic and the score. Submitting the first diagnostic ends the onboarding (`onboarding_completed_at`).
+
+Until then the API refuses everything else (`OnboardingGateListener`):
+- to the administrators, with 403 `onboarding_required`, except the routes of the four steps;
+- to the members and readers, with 403 `onboarding_pending`: they only keep their own account (`/api/auth/*`, `/api/me/*`) and `GET /api/organization`. The web app shows them `/onboarding/attente` until the diagnostic is validated.
+
+The login answer carries `onboardingPending`; the web app keeps it in the `reglo_onboarding` cookie and `proxy.ts` sends every page to `/onboarding` while it is set. The cookie only saves a round trip: the API decides, and a 403 `onboarding_*` sends the user back to the onboarding.
 
 ## Documents to renew
 
