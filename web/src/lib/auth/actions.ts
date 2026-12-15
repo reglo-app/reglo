@@ -4,7 +4,12 @@ import { redirect } from "next/navigation";
 
 import { requestAccessToken, revokeAccessToken } from "./api";
 import { safeRedirectPath } from "./redirect";
-import { clearSession, getSessionToken, setSessionToken } from "./session";
+import {
+    clearSession,
+    getSessionToken,
+    setOnboardingPending,
+    setSessionToken,
+} from "./session";
 
 export type LoginField = "email" | "password";
 
@@ -58,6 +63,11 @@ export async function login(
     }
 
     await setSessionToken(result.token);
+    if (result.onboardingPending) {
+        // New client: the onboarding comes before any other page.
+        await setOnboardingPending();
+        redirect("/onboarding");
+    }
     // Without a page to go back to, the REGLO team starts on the back office.
     const next = formData.get("next");
     redirect(!next && result.platformAdmin ? "/admin" : safeRedirectPath(next));

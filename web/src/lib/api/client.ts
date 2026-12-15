@@ -191,6 +191,11 @@ export type ApiOptions = {
     getToken: () => Promise<string | null>;
     /** Called when the API refuses the token: must not return. */
     onUnauthorized: () => never;
+    /**
+     * Called when the API refuses a page because the onboarding of the
+     * organization is unfinished: must not return.
+     */
+    onOnboardingRequired: () => never;
 };
 
 const defaultOptions: ApiOptions = {
@@ -199,10 +204,12 @@ const defaultOptions: ApiOptions = {
     getToken: getSessionToken,
     // Forgets the refused token, then shows the login page.
     onUnauthorized: () => redirect("/session-expired"),
+    // Sets the cookie of the proxy, then opens the onboarding.
+    onOnboardingRequired: () => redirect("/onboarding/reprendre"),
 };
 
 export function createApi(overrides: Partial<ApiOptions> = {}): Api {
-    const { mocks, baseUrl, getToken, onUnauthorized } = {
+    const { mocks, baseUrl, getToken, onUnauthorized, onOnboardingRequired } = {
         ...defaultOptions,
         ...overrides,
     };
@@ -220,6 +227,9 @@ export function createApi(overrides: Partial<ApiOptions> = {}): Api {
         });
 
         if (response.status === 401) onUnauthorized();
+        if (response.status === 403 && (await isOnboardingRefusal(response))) {
+            onOnboardingRequired();
+        }
         if (!response.ok) {
             throw new ApiError(response.status, `GET ${path} failed`);
         }
@@ -476,6 +486,20 @@ export function createApi(overrides: Partial<ApiOptions> = {}): Api {
                     ),
             ),
     };
+}
+
+/** 403 of the onboarding gate of the API (OnboardingGateListener). */
+export async function isOnboardingRefusal(
+    response: Response,
+): Promise<boolean> {
+    const body = (await response
+        .clone()
+        .json()
+        .catch(() => null)) as { code?: unknown } | null;
+    return (
+        body?.code === "onboarding_required" ||
+        body?.code === "onboarding_pending"
+    );
 }
 
 /** null instead of a 404: the page shows "not found". */

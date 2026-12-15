@@ -32,10 +32,8 @@ final class CurrentUserView
             // REGLO team: the web app opens the back office for them
             'platformAdmin' => $user->isPlatformAdmin(),
             // Null for accounts outside any client (REGLO team)
-            'organization' => null === $organization ? null : [
-                'id' => (string) $organization->getId(),
-                'name' => $organization->getName(),
-            ],
+            // onboardingCompleted false: the web app opens the onboarding
+            'organization' => null === $organization ? null : OrganizationController::view($organization),
         ];
     }
 }

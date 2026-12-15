@@ -99,7 +99,9 @@ final class AccountProvisioner
      */
     public function createOrganization(string $name, string $email, string $firstName, string $lastName): User
     {
-        $organization = new Organization($name);
+        // Its first administrator fills in the profile and the diagnostic
+        // before anything else (onboarding).
+        $organization = (new Organization($name))->requireOnboarding();
         $this->entityManager->persist($organization);
 
         return $this->createMember($organization, $email, $firstName, $lastName, OrganizationRole::Admin);
