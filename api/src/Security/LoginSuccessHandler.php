@@ -30,6 +30,8 @@ final class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
             'token' => $this->tokenManager->issue($user),
             // The web app opens the back office for the REGLO team
             'platformAdmin' => $user->isPlatformAdmin(),
+            // The web app opens the onboarding instead of the dashboard
+            'onboardingPending' => true === $user->getOrganization()?->isOnboardingPending(),
         ]);
     }
 }

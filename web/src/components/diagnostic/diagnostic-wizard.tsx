@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { QuestionField } from "@/components/diagnostic/question-field";
+import { OnboardingNav } from "@/components/onboarding/onboarding-frame";
 import { LinkedDocuments } from "@/components/documents/linked-documents";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -75,6 +76,12 @@ export type DiagnosticWizardProps = {
     documents?: EvidenceDocument[];
     linkDocument?: typeof linkDocumentAction;
     unlinkDocument?: typeof unlinkDocumentAction;
+    /**
+     * Step 3 of the onboarding: no introduction and no side panel, the
+     * buttons follow the onboarding (fixed at the bottom on mobile), "Retour"
+     * on the first question goes back to step 2 and the score opens step 4.
+     */
+    onboarding?: boolean;
 };
 
 /**
@@ -92,13 +99,14 @@ export function DiagnosticWizard({
     documents,
     linkDocument = linkDocumentAction,
     unlinkDocument = unlinkDocumentAction,
+    onboarding = false,
 }: DiagnosticWizardProps) {
     const steps = useMemo(() => questionSteps(questionnaire), [questionnaire]);
     const [answers, setAnswers] = useState<Answers>(
         current.draft?.answers ?? {},
     );
     const [mode, setMode] = useState<Mode>(
-        current.draft ? "questions" : "intro",
+        current.draft || onboarding ? "questions" : "intro",
     );
     const [index, setIndex] = useState(() =>
         fromStart ? 0 : resumeIndex(steps, current.draft?.answers ?? {}),
@@ -166,10 +174,15 @@ export function DiagnosticWizard({
         setIsSubmitting(true);
         setSubmitError(null);
         const result = await submit();
-        setIsSubmitting(false);
         if ("error" in result) {
+            setIsSubmitting(false);
             setSubmitError(result.error);
+        } else if (onboarding) {
+            // Step 4 of the onboarding shows the score; the button keeps
+            // loading until it opens.
+            router.push("/onboarding/score");
         } else {
+            setIsSubmitting(false);
             setSubmittedAt(result.submittedAt);
             setMode("done");
             // The score is ready: show it (US-06).
@@ -250,11 +263,12 @@ export function DiagnosticWizard({
 
     if (mode === "review") {
         return (
-            <Layout aside={sidePanel}>
-                <Panel>
+            <Layout aside={sidePanel} plain={onboarding}>
+                <Panel plain={onboarding}>
                     <ProgressSegments
                         progress={progress}
                         currentPillar={null}
+                        withCounts={onboarding}
                     />
                     <div className="mt-8 flex flex-col gap-6 duration-300 animate-in fade-in-0 slide-in-from-bottom-1 motion-reduce:animate-none">
                         <div className="flex flex-col gap-2">
@@ -325,7 +339,7 @@ export function DiagnosticWizard({
                             </Alert>
                         )}
                     </div>
-                    <Footer>
+                    <Footer plain={onboarding}>
                         <Button
                             variant="outline"
                             onClick={() => goTo(steps.length - 1)}
@@ -359,11 +373,12 @@ export function DiagnosticWizard({
     const headingId = `question-${index}`;
 
     return (
-        <Layout aside={sidePanel}>
-            <Panel>
+        <Layout aside={sidePanel} plain={onboarding}>
+            <Panel plain={onboarding}>
                 <ProgressSegments
                     progress={progress}
                     currentPillar={step.pillar.id}
+                    withCounts={onboarding}
                 />
                 {!canEdit && (
                     <p className="mt-6 rounded-md bg-surface-subtle px-4 py-3 text-sm text-ink-muted">
@@ -477,11 +492,15 @@ export function DiagnosticWizard({
                         </section>
                     )}
                 </div>
-                <Footer>
+                <Footer plain={onboarding}>
                     <Button
                         variant="outline"
                         onClick={() =>
-                            index === 0 ? setMode("intro") : goTo(index - 1)
+                            index > 0
+                                ? goTo(index - 1)
+                                : onboarding
+                                  ? router.push("/onboarding/organisation")
+                                  : setMode("intro")
                         }
                     >
                         <Icon icon={ArrowLeft02Icon} aria-hidden="true" />
@@ -512,11 +531,15 @@ export function DiagnosticWizard({
 
 function Layout({
     aside,
+    plain = false,
     children,
 }: {
     aside: React.ReactNode;
+    /** Onboarding: no side panel, the frame is the onboarding's. */
+    plain?: boolean;
     children: React.ReactNode;
 }) {
+    if (plain) return children;
     return (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
             {children}
@@ -527,7 +550,16 @@ function Layout({
     );
 }
 
-function Panel({ children }: { children: React.ReactNode }) {
+function Panel({
+    plain = false,
+    children,
+}: {
+    plain?: boolean;
+    children: React.ReactNode;
+}) {
+    if (plain) {
+        return <section className="flex flex-1 flex-col">{children}</section>;
+    }
     return (
         <section className="flex min-h-[32rem] flex-col rounded-xl border border-border bg-white p-5 sm:p-8">
             {children}
@@ -535,7 +567,15 @@ function Panel({ children }: { children: React.ReactNode }) {
     );
 }
 
-function Footer({ children }: { children: React.ReactNode }) {
+function Footer({
+    plain = false,
+    children,
+}: {
+    plain?: boolean;
+    children: React.ReactNode;
+}) {
+    if (plain)
+        return <OnboardingNav className="mt-auto">{children}</OnboardingNav>;
     return (
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-8">
             {children}
@@ -547,9 +587,12 @@ function Footer({ children }: { children: React.ReactNode }) {
 function ProgressSegments({
     progress,
     currentPillar,
+    withCounts = false,
 }: {
     progress: PillarProgress[];
     currentPillar: string | null;
+    /** "Qualité · 6/6" under each segment, and the total on mobile. */
+    withCounts?: boolean;
 }) {
     const answered = progress.reduce((sum, p) => sum + p.answered, 0);
     const total = progress.reduce((sum, p) => sum + p.total, 0);
@@ -587,9 +630,18 @@ function ProgressSegments({
                         )}
                     >
                         {pillar.label}
+                        {withCounts && ` · ${done}/${count}`}
                     </span>
                 </div>
             ))}
+            {withCounts && (
+                <span
+                    aria-hidden="true"
+                    className="col-span-full text-xs text-ink-muted sm:hidden"
+                >
+                    {answered} questions répondues sur {total}
+                </span>
+            )}
         </div>
     );
 }
