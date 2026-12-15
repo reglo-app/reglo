@@ -8,6 +8,19 @@ framework:
             interval: '1 hour'
             # Emptied by the tests (InvitationControllerTest)
             cache_pool: cache.rate_limiter_state
+        # Reports sent without account from one QR code (US-20): limits abuse
+        # of the public form without keeping any IP address.
+        public_report:
+            policy: sliding_window
+            limit: 30
+            interval: '1 hour'
+            cache_pool: cache.rate_limiter_state
+        # "New report" e-mails of one organization (US-20)
+        report_notice:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+            cache_pool: cache.rate_limiter_state
 
     cache:
         pools:

@@ -1,0 +1,21 @@
+{% extends 'emails/layout.html.twig' %}
+
+{% block title %}Nouveau signalement{% endblock %}
+
+{% block content %}
+    <p style="margin: 0 0 16px; font-size: 16px;">Bonjour{% if first_name %} {{ first_name }}{% endif %},</p>
+    <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.5;">
+        Un signalement vient d'être envoyé depuis un QR code de votre entreprise :
+    </p>
+    <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.5;">
+        <strong>{{ kind }}</strong><br>
+        Lieu : {{ place }}
+    </p>
+    <p style="margin: 24px 0; text-align: center;">
+        <a href="{{ reports_url }}" style="display: inline-block; padding: 12px 24px; background: #0f6b63; color: #ffffff; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 8px;">Voir le signalement</a>
+    </p>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4b5856;">
+        Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :<br>
+        <a href="{{ reports_url }}" style="color: #0f6b63; word-break: break-all;">{{ reports_url }}</a>
+    </p>
+{% endblock %}

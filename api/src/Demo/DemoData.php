@@ -6,6 +6,7 @@ use App\Entity\ActionStatus;
 use App\Entity\ActionType;
 use App\Entity\OrganizationRole;
 use App\Entity\QhsePillar;
+use App\Entity\ReportKind;
 
 /**
  * Content of the demo organization: the team, the answers of two
@@ -198,5 +199,22 @@ final class DemoData
         ['hugo', 'duerp-2026.pdf', 'download', -4],
         ['oceane', 'procedure-non-conformites.pdf', 'view', -14],
         ['ines', 'contrat-enlevement-dechets.pdf', 'view', -2],
+    ];
+
+    /** Places with a QR code (US-20). */
+    public const PLACES = ['Atelier', 'Magasin', 'Vestiaires'];
+
+    /**
+     * Reports sent from the QR codes (US-20): place, kind, description,
+     * contact, received day, then key of the action made from it or reason
+     * why it was closed. Both null: still to handle.
+     *
+     * @var list<array{string, ReportKind, string, ?string, int, ?string, ?string}>
+     */
+    public const REPORTS = [
+        ['Atelier', ReportKind::Danger, "Flaque d'huile devant la presse 3 : on glisse facilement en passant avec une caisse.", null, 0, null, null],
+        ['Magasin', ReportKind::NearMiss, "Le chariot élévateur a reculé sans voir quelqu'un qui sortait de l'allée B. Personne n'est blessé.", 'Équipe du matin, poste 12', -1, null, null],
+        ['Vestiaires', ReportKind::Other, 'Le distributeur de savon est vide depuis deux jours.', null, -6, null, 'Rempli le jour même, et ajouté à la tournée de nettoyage.'],
+        ['Atelier', ReportKind::Pollution, 'Les chutes de métal partent avec les déchets ordinaires, il manque un bac.', null, -46, 'tri-metaux', null],
     ];
 }

@@ -1,10 +1,12 @@
 import type {
     ActionsOverview,
     EvidenceDocument,
+    IncidentReport,
     RegulatoryText,
 } from "@/lib/api/types";
 import { validityLabel } from "@/lib/documents/validity";
 import { daysUntil, formatDate, formatDueIn } from "@/lib/format";
+import { REPORT_KIND_LABELS } from "@/lib/reports/labels";
 
 /** How long a new regulatory text stays in the notifications. */
 export const NEWS_NOTIFICATION_DAYS = 14;
@@ -12,7 +14,7 @@ export const NEWS_NOTIFICATION_DAYS = 14;
 /** At most this many items in the menu, most urgent first. */
 export const MAX_NOTIFICATIONS = 10;
 
-export type NotificationKind = "action" | "document" | "news";
+export type NotificationKind = "report" | "action" | "document" | "news";
 
 export type AppNotification = {
     /**
@@ -35,19 +37,32 @@ type Sources = {
     overview: ActionsOverview | null;
     documentsToRenew: EvidenceDocument[];
     news: RegulatoryText[];
+    /** Reports of the QR codes waiting to be handled (US-20). */
+    reports?: IncidentReport[];
 };
 
 /**
  * The notifications of the topbar, built from what the dashboard already
- * shows: late or soon due actions, documents to renew and the texts of the
- * regulatory watch published lately.
+ * shows: reports to handle, late or soon due actions, documents to renew and
+ * the texts of the regulatory watch published lately.
  */
 export function buildNotifications({
     today,
     overview,
     documentsToRenew,
     news,
+    reports = [],
 }: Sources): AppNotification[] {
+    const newReports = reports.map((report) => ({
+        id: `report-${report.id}`,
+        kind: "report" as const,
+        title: `${REPORT_KIND_LABELS[report.kind]} : ${report.placeName}`,
+        detail: `Reçu le ${formatDate(report.createdAt)}, à traiter`,
+        href: "/signalements?statut=new",
+        external: false,
+        urgent: true,
+    }));
+
     const actions = (overview?.urgent ?? []).map((action) => {
         const late = daysUntil(action.dueDate, today) < 0;
         return {
@@ -93,7 +108,7 @@ export function buildNotifications({
         }));
 
     // Late items first, then the rest in their own order.
-    const ordered = [...actions, ...documents];
+    const ordered = [...newReports, ...actions, ...documents];
     return [
         ...ordered.filter((item) => item.urgent),
         ...ordered.filter((item) => !item.urgent),

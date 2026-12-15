@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Affiche de signalement – {{ place }}</title>
+    <style>
+        @page { margin: 16mm 18mm; }
+        body { font-family: "DejaVu Sans", sans-serif; font-size: 13pt; color: #1f2a28; line-height: 1.4; text-align: center; }
+        h1 { font-size: 27pt; line-height: 1.15; margin: 0 0 4mm 0; color: #0f6b63; }
+        p { margin: 0 0 3mm 0; }
+        .muted { color: #5b6b67; }
+        .place { margin: 0 0 6mm 0; font-size: 16pt; font-weight: bold; }
+        .code { width: 96mm; height: 96mm; }
+        .steps { width: 100%; margin: 5mm 0 6mm 0; border-collapse: collapse; }
+        .steps td { width: 33%; padding: 0 3mm; vertical-align: top; font-size: 12pt; }
+        .step { font-size: 20pt; font-weight: bold; color: #0f6b63; }
+        .emergency { padding: 4mm 6mm; border: 2px solid #b42318; color: #b42318; font-weight: bold; }
+        .url { margin-top: 5mm; font-size: 8.5pt; color: #5b6b67; }
+    </style>
+</head>
+<body>
+    <h1>Un danger ? Un accident évité de justesse ?<br>Signalez-le en 1 minute</h1>
+    <p class="place">{{ place }}</p>
+    <img class="code" src="{{ qrCode }}" alt="">
+    <table class="steps">
+        <tr>
+            <td><div class="step">1</div>Scannez le code avec votre téléphone</td>
+            <td><div class="step">2</div>Décrivez ce que vous avez vu, avec une photo si possible</td>
+            <td><div class="step">3</div>Envoyez : l'équipe QHSE est prévenue</td>
+        </tr>
+    </table>
+    <p>Sans compte et sans application. Vous pouvez rester anonyme.</p>
+    <p class="emergency">Urgence ou blessé : appelez le 15, le 18 ou le 112.</p>
+    <p class="url">
+        {{ url }}<br>
+        {% if logo %}<img src="{{ logo }}" width="18" height="14" alt="" style="vertical-align: middle;">{% endif %}
+        REGLO · {{ organization }}
+    </p>
+</body>
+</html>

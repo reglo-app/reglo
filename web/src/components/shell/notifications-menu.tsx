@@ -17,6 +17,7 @@ import {
     CheckListIcon,
     File02Icon,
     LinkSquare02Icon,
+    Megaphone01Icon,
     News01Icon,
     Notification01Icon,
 } from "@hugeicons/core-free-icons";
@@ -24,6 +25,7 @@ import {
 export const READ_KEY = "reglo.notifications.read";
 
 const KINDS: Record<NotificationKind, { label: string; icon: IconSvg }> = {
+    report: { label: "Signalement", icon: Megaphone01Icon },
     action: { label: "Action", icon: CheckListIcon },
     document: { label: "Justificatif", icon: File02Icon },
     news: { label: "Veille réglementaire", icon: News01Icon },

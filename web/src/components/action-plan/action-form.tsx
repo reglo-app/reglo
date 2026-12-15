@@ -50,6 +50,8 @@ export type ActionFormProps = {
     action?: Action;
     /** Prefilled values of a new action (e.g. from the diagnostic result). */
     defaults?: Partial<ActionFormValues>;
+    /** The report a new action answers (US-20): handled once it is saved. */
+    reportId?: string;
     /** Members of the organization: those who can be responsible are offered. */
     members: Member[];
     /** "YYYY-MM-DD": the earliest due date (the API refuses the past). */
@@ -75,6 +77,7 @@ const ORDER: ActionField[] = [
 export function ActionForm({
     action,
     defaults = {},
+    reportId,
     members,
     today,
     save = saveAction,
@@ -153,6 +156,10 @@ export function ActionForm({
                     <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
+            )}
+
+            {reportId && (
+                <input type="hidden" name="reportId" value={reportId} />
             )}
 
             <Field
@@ -263,7 +270,15 @@ export function ActionForm({
 
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <Button asChild variant="outline">
-                    <Link href={action ? `/actions/${action.id}` : "/actions"}>
+                    <Link
+                        href={
+                            action
+                                ? `/actions/${action.id}`
+                                : reportId
+                                  ? "/signalements"
+                                  : "/actions"
+                        }
+                    >
                         Annuler
                     </Link>
                 </Button>

@@ -139,6 +139,59 @@ export type ActionStatusChange = {
 export type ActionDetail = Action & {
     history: ActionStatusChange[];
     documents: EvidenceDocument[];
+    /** The report the action answers (US-20), if any. */
+    report: Pick<
+        IncidentReport,
+        "id" | "placeName" | "kind" | "description" | "hasPhoto" | "createdAt"
+    > | null;
+};
+
+export const REPORT_KINDS = [
+    "danger",
+    "near_miss",
+    "pollution",
+    "other",
+] as const;
+export type ReportKind = (typeof REPORT_KINDS)[number];
+
+export const REPORT_STATUSES = ["new", "converted", "dismissed"] as const;
+export type ReportStatus = (typeof REPORT_STATUSES)[number];
+
+/** `GET /api/reports`: sent from a QR code without account (US-20). */
+export type IncidentReport = {
+    id: string;
+    /** Kept even if the place is deleted. */
+    placeName: string;
+    kind: ReportKind;
+    description: string;
+    /** Null when anonymous, and always null for readers. */
+    contact: string | null;
+    /** Shown by app/report-photos/[id]. */
+    hasPhoto: boolean;
+    status: ReportStatus;
+    createdAt: string;
+    handledAt: string | null;
+    handledBy: ActionPerson | null;
+    dismissReason: string | null;
+    /** Null while not converted, or once the action is deleted. */
+    action: { id: string; title: string } | null;
+};
+
+/** `GET /api/reporting-places`: a place with its QR code (US-20). */
+export type ReportingPlace = {
+    id: string;
+    name: string;
+    /** False: the QR code no longer works. */
+    active: boolean;
+    /** Address behind the QR code. */
+    url: string;
+    createdAt: string;
+};
+
+/** `GET /api/public/reporting-places/{token}`: shown above the form. */
+export type PublicReportingPlace = {
+    placeName: string;
+    organizationName: string;
 };
 
 /** `GET /api/actions/overview`: the action plan on the dashboard (US-10). */
