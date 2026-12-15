@@ -142,7 +142,10 @@ export function ScoreOverview({
                     </div>
                 </div>
                 {children && (
-                    <div className="flex flex-wrap gap-2">{children}</div>
+                    // Mobile: one action per full-width row.
+                    <div className="mt-2 grid gap-2 sm:flex sm:flex-wrap">
+                        {children}
+                    </div>
                 )}
             </div>
 
