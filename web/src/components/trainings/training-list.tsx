@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Clock, Lock } from "lucide-react";
 
 import { DomainBadge } from "@/components/domain-badge";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +7,8 @@ import type { TrainingSummary } from "@/lib/api/types";
 import { formatDuration, TRAINING_LEVEL_LABELS } from "@/lib/trainings/filters";
 
 import { TrainingProgress } from "./training-progress";
+import { Clock01Icon, SquareLock02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /** Cards of the catalog (US-13). The title is the link to the course. */
 export function TrainingList({ trainings }: { trainings: TrainingSummary[] }) {
@@ -32,7 +33,11 @@ function TrainingCard({ training }: { training: TrainingSummary }) {
                         <Badge variant="success">Gratuite</Badge>
                     ) : (
                         <Badge variant="secondary">
-                            <Lock aria-hidden="true" className="size-3.5" />
+                            <Icon
+                                icon={SquareLock02Icon}
+                                aria-hidden="true"
+                                className="size-3.5"
+                            />
                             Payante
                         </Badge>
                     )}
@@ -50,7 +55,8 @@ function TrainingCard({ training }: { training: TrainingSummary }) {
                 <dl className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     <div className="flex items-center gap-1.5">
                         <dt className="sr-only">Durée</dt>
-                        <Clock
+                        <Icon
+                            icon={Clock01Icon}
                             aria-hidden="true"
                             className="size-4 text-ink-muted"
                         />

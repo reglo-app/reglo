@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BellRing, ListChecks } from "lucide-react";
 
 import { BlockHeader, EmptyLine } from "@/components/dashboard/block";
 import { Badge } from "@/components/ui/badge";
@@ -14,13 +13,16 @@ import { DOMAIN_ICON_CLASSES, DOMAINS, type DomainKey } from "@/lib/domains";
 import { validityLabel } from "@/lib/documents/validity";
 import { daysUntil, formatDueIn } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { CheckListIcon, Notification02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /** Coloured domain icon; its name is read by screen readers only. */
 function DomainIcon({ domain }: { domain: DomainKey }) {
-    const { label, icon: Icon } = DOMAINS[domain];
+    const { label, icon: domainIcon } = DOMAINS[domain];
     return (
         <>
             <Icon
+                icon={domainIcon}
                 aria-hidden="true"
                 className={cn("size-4 shrink-0", DOMAIN_ICON_CLASSES[domain])}
             />
@@ -59,33 +61,42 @@ export function ActionCountsCard({
             value: counts.overdue,
             query: "due=overdue",
             tone: "text-danger-700",
+            tile: "bg-danger-50",
         },
         {
             label: "Échéance proche",
             value: counts.dueSoon,
             query: "due=soon",
             tone: "text-yellow-900",
+            tile: "bg-yellow-50",
         },
     ];
 
     return (
         <Card>
             <BlockHeader
-                icon={ListChecks}
+                icon={CheckListIcon}
                 title="Suivi des actions"
-                seeAll={{ href: "/actions", label: "plan d'actions" }}
+                seeAll={{ href: "/actions", text: "Ouvrir le plan d'actions" }}
             />
             <CardContent>
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    {items.map(({ label, value, query, tone }) => (
+                    {items.map(({ label, value, query, tone, tile }) => (
                         <li key={label}>
                             <Link
                                 href={`/actions?${query}`}
-                                className="flex h-full flex-col gap-0.5 rounded-md border border-border px-3 py-2.5 transition-colors hover:bg-green-50/40"
+                                // Late and due soon tiles take their colour
+                                // when they count something.
+                                className={cn(
+                                    "flex h-full flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-[background-color,filter] duration-200",
+                                    value > 0 && tile
+                                        ? `${tile} hover:brightness-95`
+                                        : "bg-surface-subtle hover:bg-green-100",
+                                )}
                             >
                                 <span
                                     className={cn(
-                                        "text-2xl font-semibold text-ink",
+                                        "text-2xl font-light text-ink",
                                         value > 0 && tone,
                                     )}
                                 >
@@ -114,7 +125,7 @@ export function AlertsCard({
     return (
         <Card>
             <BlockHeader
-                icon={BellRing}
+                icon={Notification02Icon}
                 title="Alertes"
                 seeAll={{ href: "/actions", label: "alertes" }}
             />
@@ -177,7 +188,7 @@ export function UpcomingActionsCard({
     return (
         <Card>
             <BlockHeader
-                icon={ListChecks}
+                icon={CheckListIcon}
                 title="Prochaines actions"
                 extra={
                     onTimeRate !== null && (

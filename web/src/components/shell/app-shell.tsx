@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { AppBreadcrumb } from "@/components/shell/app-breadcrumb";
 import { SearchDialog } from "@/components/shell/search-dialog";
@@ -14,16 +13,23 @@ import {
     SheetTitle,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import {
+    PanelLeftOpenIcon,
+    PanelRightCloseIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const COLLAPSED_KEY = "reglo.sidebar.collapsed";
 
 type AppShellProps = {
     /** User menu slot, rendered by the layout (it loads the current user). */
     userMenu: React.ReactNode;
+    /** Notifications bell slot, rendered by the layout. */
+    notifications?: React.ReactNode;
     children: React.ReactNode;
 };
 
-export function AppShell({ userMenu, children }: AppShellProps) {
+export function AppShell({ userMenu, notifications, children }: AppShellProps) {
     const [collapsed, setCollapsed] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -48,7 +54,9 @@ export function AppShell({ userMenu, children }: AppShellProps) {
     }
 
     return (
-        <div className="flex min-h-screen w-full">
+        // Large screens: dark sidebar, content panel laid over it like a layer
+        // (rounded on the left, light shadow) that scrolls on its own.
+        <div className="flex min-h-screen w-full lg:h-screen lg:overflow-hidden lg:bg-sidebar">
             <a
                 href="#main-content"
                 className="sr-only z-50 rounded-md bg-brand-teal px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
@@ -60,8 +68,9 @@ export function AppShell({ userMenu, children }: AppShellProps) {
             <aside
                 id="app-sidebar"
                 className={cn(
-                    "sticky top-0 hidden h-screen shrink-0 border-r border-border bg-white transition-[width] duration-200 lg:block",
-                    collapsed ? "w-20" : "w-64",
+                    // The right padding goes under the content panel.
+                    "hidden h-screen shrink-0 pr-6 transition-[width] duration-200 lg:block",
+                    collapsed ? "w-26" : "w-70",
                 )}
             >
                 <SidebarNav collapsed={collapsed} />
@@ -69,7 +78,10 @@ export function AppShell({ userMenu, children }: AppShellProps) {
 
             {/* Mobile drawer */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-                <SheetContent side="left" className="w-72 p-0">
+                <SheetContent
+                    side="left"
+                    className="w-72 border-none bg-sidebar p-0 text-white [&_[data-slot=sheet-close]]:text-white"
+                >
                     <SheetTitle className="sr-only">Menu</SheetTitle>
                     <SheetDescription className="sr-only">
                         Navigation principale de REGLO
@@ -78,8 +90,8 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                 </SheetContent>
             </Sheet>
 
-            <div className="flex min-w-0 flex-1 flex-col">
-                <header className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-border bg-surface-subtle px-4 sm:px-6">
+            <div className="flex min-w-0 flex-1 flex-col bg-app-panel lg:relative lg:z-10 lg:my-2.5 lg:mr-2.5 lg:-ml-6 lg:overflow-y-auto lg:rounded-l-[2rem] lg:rounded-r-[1.25rem] lg:shadow-panel">
+                <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-2 border-b border-ink/10 bg-[#eaf3ef]/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
                     <Button
                         variant="toolbar"
                         size="toolbar-icon"
@@ -88,7 +100,7 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                         aria-expanded={mobileOpen}
                         onClick={() => setMobileOpen(true)}
                     >
-                        <PanelLeftOpen />
+                        <Icon icon={PanelRightCloseIcon} />
                     </Button>
                     <Button
                         variant="toolbar"
@@ -101,20 +113,20 @@ export function AppShell({ userMenu, children }: AppShellProps) {
                         aria-expanded={!collapsed}
                         onClick={toggleCollapsed}
                     >
-                        {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+                        <Icon
+                            icon={
+                                collapsed
+                                    ? PanelRightCloseIcon
+                                    : PanelLeftOpenIcon
+                            }
+                        />
                     </Button>
 
                     <AppBreadcrumb />
 
                     <div className="ml-auto flex items-center gap-1 sm:gap-2">
                         <SearchDialog />
-                        <Button
-                            variant="toolbar"
-                            size="toolbar-icon"
-                            aria-label="Notifications"
-                        >
-                            <Bell />
-                        </Button>
+                        {notifications}
                         {userMenu}
                     </div>
                 </header>

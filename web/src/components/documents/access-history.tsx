@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { CircleAlert, History, LoaderCircle } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,12 @@ import {
 import { personName } from "@/lib/action-plan/labels";
 import type { DocumentAccess, DocumentAccessKind } from "@/lib/api/types";
 import { loadDocumentAccesses } from "@/lib/documents/actions";
+import {
+    AlertCircleIcon,
+    Loading03Icon,
+    WorkHistoryIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const KIND_LABELS: Record<DocumentAccessKind, string> = {
     download: "Téléchargé",
@@ -68,7 +73,7 @@ export function AccessHistoryButton({
                     size="row"
                     aria-label={`Historique des accès à ${name}`}
                 >
-                    <History aria-hidden="true" />
+                    <Icon icon={WorkHistoryIcon} aria-hidden="true" />
                     Historique
                 </Button>
             </DialogTrigger>
@@ -85,7 +90,8 @@ export function AccessHistoryButton({
                         className="flex items-center gap-2 text-ink-muted"
                         aria-busy="true"
                     >
-                        <LoaderCircle
+                        <Icon
+                            icon={Loading03Icon}
                             aria-hidden="true"
                             className="size-4 animate-spin"
                         />
@@ -93,7 +99,7 @@ export function AccessHistoryButton({
                     </p>
                 ) : error ? (
                     <Alert variant="destructive">
-                        <CircleAlert aria-hidden="true" />
+                        <Icon icon={AlertCircleIcon} aria-hidden="true" />
                         <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 ) : accesses?.length === 0 ? (

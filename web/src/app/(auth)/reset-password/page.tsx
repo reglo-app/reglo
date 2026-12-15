@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { CircleAlert } from "lucide-react";
 
 import { ActivationForm } from "@/components/auth/activation-form";
 import { AuthHeading, AuthLayout } from "@/components/auth/auth-layout";
@@ -9,6 +8,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { checkPasswordResetToken } from "@/lib/auth/api";
 import { resetPassword } from "@/lib/auth/password-reset";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = {
     title: "Nouveau mot de passe",
@@ -45,7 +46,7 @@ async function ResetContent({ searchParams }: { searchParams: SearchParams }) {
             <>
                 <AuthHeading title="Nouveau mot de passe" />
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>
                         La réinitialisation est impossible pour le moment.
                         Réessayez plus tard.

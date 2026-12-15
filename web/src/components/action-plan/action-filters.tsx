@@ -2,7 +2,6 @@
 
 import { useId, useOptimistic, useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -26,6 +25,8 @@ import {
     type ActionPerson,
 } from "@/lib/api/types";
 import { DOMAIN_KEYS, DOMAINS } from "@/lib/domains";
+import { RotateLeft01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 type Option = { value: string; label: string };
 
@@ -158,7 +159,7 @@ export function ActionFilters({
                         size="toolbar"
                         onClick={reset}
                     >
-                        <RotateCcw aria-hidden="true" />
+                        <Icon icon={RotateLeft01Icon} aria-hidden="true" />
                         Effacer les filtres
                     </Button>
                 )}

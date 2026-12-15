@@ -1,11 +1,12 @@
 "use client";
 
 import { useId, useState } from "react";
-import { FolderArchive } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { DOMAIN_KEYS, DOMAINS, isDomainKey } from "@/lib/domains";
+import { FolderZipIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /** The address of the ZIP: the whole organization, or one pillar. */
 export function auditDossierHref(domain: string): string {
@@ -51,7 +52,7 @@ export function AuditDossier() {
                 </div>
                 <Button asChild>
                     <a href={auditDossierHref(domain)} download>
-                        <FolderArchive aria-hidden="true" />
+                        <Icon icon={FolderZipIcon} aria-hidden="true" />
                         Télécharger le dossier (ZIP)
                     </a>
                 </Button>

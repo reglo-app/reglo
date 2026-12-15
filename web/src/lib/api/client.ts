@@ -46,6 +46,8 @@ import {
     mockInvitations,
     mockMembers,
     mockRegulatoryTexts,
+    mockReportingPlaces,
+    mockReports,
     mockQuestionnaire,
     mockTrainingDetails,
     mockTrainings,
@@ -66,10 +68,13 @@ import type {
     DomainDetail,
     DocumentAccess,
     EvidenceDocument,
+    IncidentReport,
     Invitation,
     Member,
     Questionnaire,
     RegulatoryTextPage,
+    ReportingPlace,
+    ReportStatus,
     TrainingDetail,
     TrainingSummary,
 } from "./types";
@@ -86,6 +91,7 @@ export const API_FEATURES = [
     "domains",
     "news",
     "trainings",
+    "reports",
 ] as const;
 export type ApiFeature = (typeof API_FEATURES)[number];
 
@@ -170,6 +176,12 @@ export type Api = {
     getTrainings(filters?: TrainingFilters): Promise<TrainingSummary[]>;
     /** null when the course does not exist. */
     getTraining(id: string): Promise<TrainingDetail | null>;
+    /** Reports sent from the QR codes (US-20), latest first. */
+    getReports(status?: ReportStatus): Promise<IncidentReport[]>;
+    /** null when the report does not exist (or is not visible). */
+    getReport(id: string): Promise<IncidentReport | null>;
+    /** Places with a QR code: 403 for readers. */
+    getReportingPlaces(): Promise<ReportingPlace[]>;
 };
 
 export type ApiOptions = {
@@ -385,6 +397,35 @@ export function createApi(overrides: Partial<ApiOptions> = {}): Api {
                             `/api/trainings/${encodeURIComponent(id)}`,
                         ),
                     ),
+            ),
+        getReports: (status) =>
+            load(
+                "reports",
+                () =>
+                    mockReports.filter(
+                        (report) => !status || report.status === status,
+                    ),
+                () =>
+                    request<IncidentReport[]>(
+                        `/api/reports${status ? `?status=${status}` : ""}`,
+                    ),
+            ),
+        getReport: (id) =>
+            load(
+                "reports",
+                () => mockReports.find((report) => report.id === id) ?? null,
+                () =>
+                    orNotFound(
+                        request<IncidentReport>(
+                            `/api/reports/${encodeURIComponent(id)}`,
+                        ),
+                    ),
+            ),
+        getReportingPlaces: () =>
+            load(
+                "reports",
+                () => mockReportingPlaces,
+                () => request<ReportingPlace[]>("/api/reporting-places"),
             ),
         getDashboardSummary: () =>
             load(

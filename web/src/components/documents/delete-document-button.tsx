@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { CircleAlert, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -17,6 +16,8 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { deleteDocument } from "@/lib/documents/actions";
+import { AlertCircleIcon, Delete02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /** "Supprimer", confirmed in a dialog. */
 export function DeleteDocumentButton({
@@ -60,7 +61,7 @@ export function DeleteDocumentButton({
                     size="row"
                     aria-label={`Supprimer ${name}`}
                 >
-                    <Trash2 aria-hidden="true" />
+                    <Icon icon={Delete02Icon} aria-hidden="true" />
                     Supprimer
                 </Button>
             </DialogTrigger>
@@ -73,7 +74,7 @@ export function DeleteDocumentButton({
                 </DialogHeader>
                 {error && (
                     <Alert variant="destructive">
-                        <CircleAlert aria-hidden="true" />
+                        <Icon icon={AlertCircleIcon} aria-hidden="true" />
                         <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 )}

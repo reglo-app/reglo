@@ -1,13 +1,14 @@
 "use client";
 
-import {
-    CircleCheckIcon,
-    InfoIcon,
-    Loader2Icon,
-    OctagonXIcon,
-    TriangleAlertIcon,
-} from "lucide-react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
+import {
+    Alert02Icon,
+    CancelCircleIcon,
+    CheckmarkCircle02Icon,
+    InformationCircleIcon,
+    Loading03Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 // Charter: toast after save, at the bottom, 4 seconds. Use `toast()` from
 // "sonner" to show one.
@@ -19,13 +20,36 @@ function Toaster(props: ToasterProps) {
             duration={4000}
             containerAriaLabel="Notifications"
             icons={{
-                success: <CircleCheckIcon className="size-5 text-green-700" />,
-                info: <InfoIcon className="size-5 text-blue-700" />,
-                warning: (
-                    <TriangleAlertIcon className="size-5 text-yellow-900" />
+                success: (
+                    <Icon
+                        icon={CheckmarkCircle02Icon}
+                        className="size-5 text-green-700"
+                    />
                 ),
-                error: <OctagonXIcon className="size-5 text-danger" />,
-                loading: <Loader2Icon className="size-5 animate-spin" />,
+                info: (
+                    <Icon
+                        icon={InformationCircleIcon}
+                        className="size-5 text-blue-700"
+                    />
+                ),
+                warning: (
+                    <Icon
+                        icon={Alert02Icon}
+                        className="size-5 text-yellow-900"
+                    />
+                ),
+                error: (
+                    <Icon
+                        icon={CancelCircleIcon}
+                        className="size-5 text-danger"
+                    />
+                ),
+                loading: (
+                    <Icon
+                        icon={Loading03Icon}
+                        className="size-5 animate-spin"
+                    />
+                ),
             }}
             style={
                 {

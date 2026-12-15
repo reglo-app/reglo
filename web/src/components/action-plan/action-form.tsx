@@ -8,7 +8,6 @@ import {
     useState,
 } from "react";
 import Link from "next/link";
-import { CircleAlert, LoaderCircle } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -31,6 +30,8 @@ import {
     type Member,
 } from "@/lib/api/types";
 import { DOMAIN_KEYS, DOMAINS, type DomainKey } from "@/lib/domains";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const TITLE_MAX_LENGTH = 120;
 export const DESCRIPTION_MAX_LENGTH = 2000;
@@ -49,6 +50,8 @@ export type ActionFormProps = {
     action?: Action;
     /** Prefilled values of a new action (e.g. from the diagnostic result). */
     defaults?: Partial<ActionFormValues>;
+    /** The report a new action answers (US-20): handled once it is saved. */
+    reportId?: string;
     /** Members of the organization: those who can be responsible are offered. */
     members: Member[];
     /** "YYYY-MM-DD": the earliest due date (the API refuses the past). */
@@ -74,6 +77,7 @@ const ORDER: ActionField[] = [
 export function ActionForm({
     action,
     defaults = {},
+    reportId,
     members,
     today,
     save = saveAction,
@@ -149,9 +153,13 @@ export function ActionForm({
         >
             {state.error && (
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
+            )}
+
+            {reportId && (
+                <input type="hidden" name="reportId" value={reportId} />
             )}
 
             <Field
@@ -262,17 +270,19 @@ export function ActionForm({
 
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <Button asChild variant="outline">
-                    <Link href={action ? `/actions/${action.id}` : "/actions"}>
+                    <Link
+                        href={
+                            action
+                                ? `/actions/${action.id}`
+                                : reportId
+                                  ? "/signalements"
+                                  : "/actions"
+                        }
+                    >
                         Annuler
                     </Link>
                 </Button>
-                <Button type="submit" disabled={isPending}>
-                    {isPending && (
-                        <LoaderCircle
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
+                <Button loading={isPending} type="submit">
                     {isPending
                         ? "Enregistrement…"
                         : action
@@ -317,7 +327,8 @@ function Field({
                     id={`action-${name}-error`}
                     className="flex items-start gap-1.5 text-sm font-medium text-danger-700"
                 >
-                    <CircleAlert
+                    <Icon
+                        icon={AlertCircleIcon}
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0"
                     />

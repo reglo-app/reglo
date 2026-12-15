@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CircleAlert, UploadCloud } from "lucide-react";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -13,6 +12,8 @@ import { DOMAIN_KEYS, DOMAINS } from "@/lib/domains";
 import { checkDocumentFile, DOCUMENT_ACCEPT } from "@/lib/documents/documents";
 import { uploadDocument } from "@/lib/documents/upload";
 import { cn } from "@/lib/utils";
+import { AlertCircleIcon, CloudUploadIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * Upload of a document (US-11): a button, or drag and drop. The button is
@@ -128,7 +129,8 @@ export function DocumentUploader({
                     isDragging && "border-green-600 bg-green-50",
                 )}
             >
-                <UploadCloud
+                <Icon
+                    icon={CloudUploadIcon}
                     aria-hidden="true"
                     className="size-8 text-green-700"
                 />
@@ -189,7 +191,7 @@ export function DocumentUploader({
 
             {error && (
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{error}</AlertDescription>
                 </Alert>
             )}

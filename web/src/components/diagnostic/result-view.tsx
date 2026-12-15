@@ -1,12 +1,4 @@
 import Link from "next/link";
-import {
-    ArrowRight,
-    ChevronDown,
-    ClipboardCheck,
-    Download,
-    Lightbulb,
-    Plus,
-} from "lucide-react";
 
 import { RestartDiagnosticButton } from "@/components/diagnostic/restart-diagnostic";
 import { ScoreRing, Trend } from "@/components/score";
@@ -23,6 +15,15 @@ import {
 } from "@/lib/domains";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import {
+    ArrowDown01Icon,
+    ArrowRight02Icon,
+    Download01Icon,
+    Idea01Icon,
+    PlusSignIcon,
+    TaskDone01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const points = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
 
@@ -138,7 +139,7 @@ export function ResultView({
                         </h2>
                         <ul className="flex flex-col gap-4">
                             {pillars.map((pillar) => {
-                                const Icon = DOMAINS[pillar.id].icon;
+                                const domainIcon = DOMAINS[pillar.id].icon;
                                 const value = score.pillars[pillar.id];
                                 const before = previous?.pillars[pillar.id];
                                 return (
@@ -148,6 +149,7 @@ export function ResultView({
                                     >
                                         <span className="flex items-center gap-2 text-base">
                                             <Icon
+                                                icon={domainIcon}
                                                 aria-hidden="true"
                                                 className={cn(
                                                     "size-5 shrink-0",
@@ -196,7 +198,8 @@ export function ResultView({
                     <CardContent className="flex flex-col gap-4">
                         <div className="flex flex-col gap-1">
                             <h2 className="flex items-center gap-2 text-lg font-semibold">
-                                <Lightbulb
+                                <Icon
+                                    icon={Idea01Icon}
                                     aria-hidden="true"
                                     className="size-5 text-green-700"
                                 />
@@ -221,7 +224,8 @@ export function ResultView({
                                                 DOMAIN_TINT_CLASSES[gap.pillar],
                                             )}
                                         >
-                                            <domain.icon
+                                            <Icon
+                                                icon={domain.icon}
                                                 aria-hidden="true"
                                                 className={cn(
                                                     "size-4",
@@ -256,7 +260,10 @@ export function ResultView({
                                                     )}
                                                     aria-label={`Créer une action : ${gap.label}`}
                                                 >
-                                                    <Plus aria-hidden="true" />
+                                                    <Icon
+                                                        icon={PlusSignIcon}
+                                                        aria-hidden="true"
+                                                    />
                                                     Créer une action
                                                 </Link>
                                             </Button>
@@ -284,7 +291,8 @@ export function ResultView({
                                     <ScoreValue
                                         score={score.pillars[pillar.id]}
                                     />
-                                    <ChevronDown
+                                    <Icon
+                                        icon={ArrowDown01Icon}
                                         aria-hidden="true"
                                         className="size-4 text-ink-muted transition-transform group-open:rotate-180"
                                     />
@@ -429,7 +437,7 @@ export function ResultView({
                     <Button asChild variant="outline">
                         {/* An attachment: the page stays open (US-07). */}
                         <a href={`/diagnostic-files/${result.diagnosticId}`}>
-                            <Download aria-hidden="true" />
+                            <Icon icon={Download01Icon} aria-hidden="true" />
                             Télécharger la synthèse (PDF)
                         </a>
                     </Button>
@@ -438,7 +446,10 @@ export function ResultView({
                             <Button asChild variant="outline">
                                 <Link href="/diagnostic">
                                     Reprendre le diagnostic en cours
-                                    <ArrowRight aria-hidden="true" />
+                                    <Icon
+                                        icon={ArrowRight02Icon}
+                                        aria-hidden="true"
+                                    />
                                 </Link>
                             </Button>
                         ) : (
@@ -457,7 +468,11 @@ export function NoResult({ canEdit }: { canEdit: boolean }) {
     return (
         <Card tone="brand">
             <CardContent className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                <ClipboardCheck aria-hidden="true" className="size-8" />
+                <Icon
+                    icon={TaskDone01Icon}
+                    aria-hidden="true"
+                    className="size-8"
+                />
                 <div className="flex flex-1 flex-col gap-1">
                     <h2 className="text-lg font-semibold">
                         Aucun score pour l&apos;instant

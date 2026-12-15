@@ -7,7 +7,6 @@ import {
     useState,
     type ReactNode,
 } from "react";
-import { CircleAlert, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/profile/form-field";
@@ -29,6 +28,8 @@ import {
     ROLE_LABELS,
     type RoleKey,
 } from "@/lib/api/types";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 type AdminAction = (
     previous: AdminFormState,
@@ -230,7 +231,7 @@ export function FormError({
 
     return (
         <Alert variant="destructive" id={id}>
-            <CircleAlert aria-hidden="true" />
+            <Icon icon={AlertCircleIcon} aria-hidden="true" />
             <AlertDescription>{message}</AlertDescription>
         </Alert>
     );
@@ -241,23 +242,26 @@ export function SubmitRow({
     label,
     variant = "default",
     disabled = false,
+    pendingLabel = variant === "destructive"
+        ? "Suppression…"
+        : "Enregistrement…",
 }: {
     isPending: boolean;
     label: string;
     variant?: "default" | "destructive";
     disabled?: boolean;
+    /** Shown while the action runs. */
+    pendingLabel?: string;
 }) {
     return (
         <div className="flex justify-end">
             <Button
+                loading={isPending}
                 type="submit"
                 variant={variant}
                 disabled={isPending || disabled}
             >
-                {isPending && (
-                    <LoaderCircle aria-hidden="true" className="animate-spin" />
-                )}
-                {label}
+                {isPending ? pendingLabel : label}
             </Button>
         </div>
     );

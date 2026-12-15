@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { Pencil } from "lucide-react";
 
 import { DeleteActionButton } from "@/components/action-plan/action-controls";
 import { ActionDetailView } from "@/components/action-plan/action-detail";
@@ -18,6 +17,8 @@ import {
     linkActionDocument,
     unlinkActionDocument,
 } from "@/lib/documents/actions";
+import { PencilEdit02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 type Params = PageProps<"/actions/[id]">["params"];
 
@@ -51,7 +52,10 @@ async function ActionContent({ params }: { params: Params }) {
                         <div className="flex flex-wrap gap-3">
                             <Button asChild variant="outline">
                                 <Link href={`/actions/${action.id}/modifier`}>
-                                    <Pencil aria-hidden="true" />
+                                    <Icon
+                                        icon={PencilEdit02Icon}
+                                        aria-hidden="true"
+                                    />
                                     Modifier
                                 </Link>
                             </Button>

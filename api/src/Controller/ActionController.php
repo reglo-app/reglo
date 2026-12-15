@@ -12,9 +12,11 @@ use App\Entity\ActionType;
 use App\Entity\Document;
 use App\Entity\OrganizationRole;
 use App\Entity\QhsePillar;
+use App\Entity\ReportStatus;
 use App\Entity\User;
 use App\Mailer\ActionAssignedMailer;
 use App\Repository\ActionRepository;
+use App\Repository\IncidentReportRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -49,6 +51,7 @@ final class ActionController
         private readonly LoggerInterface $logger,
         private readonly ActionDueDates $dueDates,
         private readonly Questionnaire $questionnaire,
+        private readonly IncidentReportRepository $reports,
     ) {
     }
 
@@ -145,7 +148,8 @@ final class ActionController
     /**
      * Body: {"title", "description", "domain", "type", "assigneeId",
      * "dueDate": "YYYY-MM-DD"}. The assignee gets an e-mail, unless they
-     * created the action themselves.
+     * created the action themselves. With "reportId", the action answers a
+     * report received through a QR code (US-20), which is then handled.
      */
     #[Route('', name: 'create', methods: ['POST'])]
     public function create(Request $request, #[CurrentUser] User $user): JsonResponse
@@ -160,8 +164,21 @@ final class ActionController
             return $input;
         }
 
+        $reportId = JsonBody::string($request, 'reportId');
+        $report = null;
+        if ('' !== $reportId) {
+            $report = ctype_digit($reportId) && \strlen($reportId) < 10 ? $this->reports->find((int) $reportId) : null;
+            if (null === $report) {
+                return self::error('Ce signalement n\'existe pas ou a été supprimé.', 'report_not_found', Response::HTTP_NOT_FOUND);
+            }
+            if (ReportStatus::New !== $report->getStatus()) {
+                return self::error(IncidentReportController::ALREADY_HANDLED, 'already_handled', Response::HTTP_CONFLICT);
+            }
+        }
+
         $action = new Action($organization, $input['title'], $input['description'], $input['pillar'], $input['type'], $input['dueDate'], $input['assignee'], $user);
         $this->entityManager->persist($action);
+        $report?->convertTo($action, $user);
         $this->entityManager->flush();
 
         if ($input['assignee']->getId() !== $user->getId()) {
@@ -387,6 +404,15 @@ final class ActionController
                 'by' => self::person($change->getChangedBy()),
                 'at' => $change->getChangedAt()->format(\DATE_ATOM),
             ], $action->getStatusChanges()->getValues());
+            $report = $this->reports->findOneByAction($action);
+            $view['report'] = null === $report ? null : [
+                'id' => (string) $report->getId(),
+                'placeName' => $report->getPlaceName(),
+                'kind' => $report->getKind()->value,
+                'description' => $report->getDescription(),
+                'hasPhoto' => null !== $report->getPhotoFile(),
+                'createdAt' => $report->getCreatedAt()->format(\DATE_ATOM),
+            ];
             $view['documents'] = array_map(
                 fn (Document $document): array => DocumentView::of($document, $this->questionnaire),
                 $action->getDocuments()->getValues(),

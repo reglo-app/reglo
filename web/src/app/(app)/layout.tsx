@@ -6,6 +6,8 @@ import {
     CurrentUserMenuSkeleton,
 } from "@/components/shell/current-user-menu";
 import { AppShell } from "@/components/shell/app-shell";
+import { CurrentNotifications } from "@/components/shell/current-notifications";
+import { NotificationsMenuSkeleton } from "@/components/shell/notifications-menu";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
     return (
@@ -18,6 +20,11 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
                 shadow={false}
             />
             <AppShell
+                notifications={
+                    <Suspense fallback={<NotificationsMenuSkeleton />}>
+                        <CurrentNotifications />
+                    </Suspense>
+                }
                 userMenu={
                     <Suspense fallback={<CurrentUserMenuSkeleton />}>
                         <CurrentUserMenu />

@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Building2 } from "lucide-react";
 
 import { AccountDialog } from "@/components/admin/admin-form";
 import { OrganizationTable } from "@/components/admin/organization-table";
@@ -10,6 +9,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { orNotFoundWhenRefused } from "@/lib/admin/access";
 import { createOrganization } from "@/lib/admin/actions";
 import { api } from "@/lib/api";
+import { Building03Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Organisations" };
 
@@ -28,7 +29,7 @@ async function OrganizationsContent() {
                         description="Son premier administrateur reçoit un e-mail pour choisir son mot de passe. Le lien est valable 48 heures."
                         submitLabel="Créer l'organisation"
                         action={createOrganization}
-                        icon={<Building2 aria-hidden="true" />}
+                        icon={<Icon icon={Building03Icon} aria-hidden="true" />}
                         withOrganizationName
                     />
                 }

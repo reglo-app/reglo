@@ -2,7 +2,6 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -10,6 +9,11 @@ import {
     confirmNewEmail,
     type EmailConfirmationState,
 } from "@/lib/profile/actions";
+import {
+    AlertCircleIcon,
+    CheckmarkCircle02Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type EmailConfirmationFormProps = {
     token: string;
@@ -36,7 +40,7 @@ export function EmailConfirmationForm({
         return (
             <div className="flex flex-col gap-5">
                 <Alert variant="success">
-                    <CircleCheck aria-hidden="true" />
+                    <Icon icon={CheckmarkCircle02Icon} aria-hidden="true" />
                     <AlertDescription>
                         Votre adresse e-mail est maintenant {newEmail}. Vos
                         sessions ont été fermées : connectez-vous avec cette
@@ -54,7 +58,7 @@ export function EmailConfirmationForm({
         <form action={formAction} className="flex flex-col gap-5">
             {state.error && (
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>
                         {state.error}
                         {state.expired &&
@@ -65,14 +69,12 @@ export function EmailConfirmationForm({
 
             <input type="hidden" name="token" value={token} />
             <Button
+                loading={isPending}
                 type="submit"
                 size="lg"
                 disabled={isPending || state.expired}
                 className="text-base"
             >
-                {isPending && (
-                    <LoaderCircle aria-hidden="true" className="animate-spin" />
-                )}
                 {isPending ? "Confirmation…" : "Confirmer ma nouvelle adresse"}
             </Button>
         </form>

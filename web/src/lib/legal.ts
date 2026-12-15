@@ -18,4 +18,4 @@ export const LEGAL_PATHS: readonly string[] = LEGAL_PAGES.map(
 export const CONTACT_EMAIL = "contact@reglo.site";
 
 /** Date of the current version of the texts. */
-export const LEGAL_VERSION_DATE = "7 décembre 2026";
+export const LEGAL_VERSION_DATE = "14 décembre 2026";

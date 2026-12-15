@@ -3,7 +3,8 @@
 import * as React from "react";
 import { cn } from "cn";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
-import { CheckIcon, ChevronRightIcon } from "lucide-react";
+import { ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 function DropdownMenu({
     ...props
@@ -81,7 +82,7 @@ function DropdownMenuItem({
             data-inset={inset}
             data-variant={variant}
             className={cn(
-                "group/dropdown-menu-item hover:cursor-pointer relative flex min-h-10 cursor-default items-center gap-2 rounded-md px-3 py-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 data-[variant=destructive]:*:[svg]:text-destructive",
+                "group/dropdown-menu-item hover:cursor-pointer relative flex transition-colors duration-150 min-h-10 cursor-default items-center gap-2 rounded-md px-3 py-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 data-[variant=destructive]:*:[svg]:text-destructive",
                 className,
             )}
             {...props}
@@ -114,7 +115,7 @@ function DropdownMenuCheckboxItem({
                 data-slot="dropdown-menu-checkbox-item-indicator"
             >
                 <DropdownMenuPrimitive.ItemIndicator>
-                    <CheckIcon />
+                    <Icon icon={Tick02Icon} />
                 </DropdownMenuPrimitive.ItemIndicator>
             </span>
             {children}
@@ -156,7 +157,7 @@ function DropdownMenuRadioItem({
                 data-slot="dropdown-menu-radio-item-indicator"
             >
                 <DropdownMenuPrimitive.ItemIndicator>
-                    <CheckIcon />
+                    <Icon icon={Tick02Icon} />
                 </DropdownMenuPrimitive.ItemIndicator>
             </span>
             {children}
@@ -240,7 +241,7 @@ function DropdownMenuSubTrigger({
             {...props}
         >
             {children}
-            <ChevronRightIcon className="ml-auto" />
+            <Icon icon={ArrowRight01Icon} className="ml-auto" />
         </DropdownMenuPrimitive.SubTrigger>
     );
 }

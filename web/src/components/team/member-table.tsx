@@ -1,17 +1,6 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import {
-    ArrowDown,
-    ArrowUp,
-    ArrowUpDown,
-    ChevronLeft,
-    ChevronRight,
-    LoaderCircle,
-    MoreVertical,
-    Search,
-    UserMinus,
-} from "lucide-react";
 import { toast } from "sonner";
 
 import { UserAvatar } from "@/components/profile/user-avatar";
@@ -55,6 +44,17 @@ import {
 import { formatDate } from "@/lib/format";
 import { changeMemberRole, removeMember } from "@/lib/team/actions";
 import { cn } from "@/lib/utils";
+import {
+    ArrowDown02Icon,
+    ArrowLeft01Icon,
+    ArrowRight01Icon,
+    ArrowUp02Icon,
+    ArrowUpDownIcon,
+    MoreVerticalIcon,
+    Search01Icon,
+    UserRemove01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const PAGE_SIZE = 10;
 
@@ -244,12 +244,13 @@ export function MemberTable({
                             variant="destructive-outline"
                             onClick={() => setToRemove(selectedMembers)}
                         >
-                            <UserMinus aria-hidden="true" />
+                            <Icon icon={UserRemove01Icon} aria-hidden="true" />
                             Retirer ({selectedMembers.length})
                         </Button>
                     )}
                     <div className="relative w-full sm:w-64">
-                        <Search
+                        <Icon
+                            icon={Search01Icon}
                             aria-hidden="true"
                             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-muted"
                         />
@@ -456,17 +457,11 @@ export function MemberTable({
                             </Button>
                         </DialogClose>
                         <Button
+                            loading={isRemoving}
                             variant="destructive"
-                            disabled={isRemoving}
                             onClick={confirmRemoval}
                         >
-                            {isRemoving && (
-                                <LoaderCircle
-                                    aria-hidden="true"
-                                    className="animate-spin"
-                                />
-                            )}
-                            Retirer de l&apos;équipe
+                            {isRemoving ? "Retrait…" : "Retirer de l'équipe"}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -487,12 +482,12 @@ function SortableHead({
     onSort: (key: SortKey) => void;
 }) {
     const direction = sort?.key === sortKey ? sort.direction : null;
-    const Icon =
+    const sortIcon =
         direction === "asc"
-            ? ArrowUp
+            ? ArrowUp02Icon
             : direction === "desc"
-              ? ArrowDown
-              : ArrowUpDown;
+              ? ArrowDown02Icon
+              : ArrowUpDownIcon;
 
     return (
         <TableHead
@@ -510,7 +505,7 @@ function SortableHead({
                 className="inline-flex items-center gap-1 rounded-sm uppercase transition-colors hover:text-ink"
             >
                 {label}
-                <Icon aria-hidden="true" className="size-3.5" />
+                <Icon icon={sortIcon} aria-hidden="true" className="size-3.5" />
             </button>
         </TableHead>
     );
@@ -535,7 +530,7 @@ function RowMenu({
                     size="icon"
                     aria-label={`Actions pour ${name}`}
                 >
-                    <MoreVertical aria-hidden="true" />
+                    <Icon icon={MoreVerticalIcon} aria-hidden="true" />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
@@ -560,7 +555,7 @@ function RowMenu({
                     onSelect={onRemove}
                     className={cn(MENU_ITEM, "pr-2.5")}
                 >
-                    <UserMinus aria-hidden="true" />
+                    <Icon icon={UserRemove01Icon} aria-hidden="true" />
                     Retirer de l&apos;équipe
                 </DropdownMenuItem>
             </DropdownMenuContent>
@@ -591,7 +586,7 @@ export function Pagination({
                 disabled={page === 1}
                 onClick={() => onPage(page - 1)}
             >
-                <ChevronLeft aria-hidden="true" />
+                <Icon icon={ArrowLeft01Icon} aria-hidden="true" />
             </Button>
             {Array.from({ length: pageCount }, (_, index) => index + 1).map(
                 (number) => (
@@ -614,7 +609,7 @@ export function Pagination({
                 disabled={page === pageCount}
                 onClick={() => onPage(page + 1)}
             >
-                <ChevronRight aria-hidden="true" />
+                <Icon icon={ArrowRight01Icon} aria-hidden="true" />
             </Button>
         </nav>
     );

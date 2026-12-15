@@ -8,6 +8,7 @@ use App\Entity\ActionStatusChange;
 use App\Entity\DiagnosticAnswer;
 use App\Entity\Document;
 use App\Entity\DocumentAccess;
+use App\Entity\IncidentReport;
 use App\Entity\LessonCompletion;
 use App\Entity\User;
 use App\Training\TrainingCatalog;
@@ -75,6 +76,13 @@ final class PersonalDataExporter
                 'notApplicable' => $answer->isNotApplicable(),
                 'answeredAt' => self::date($answer->getAnsweredAt()),
             ], $this->findBy(DiagnosticAnswer::class, 'answeredBy', $user, 'answeredAt')),
+            'reportsHandled' => array_map(static fn (IncidentReport $report): array => [
+                'place' => $report->getPlaceName(),
+                'receivedAt' => self::date($report->getCreatedAt()),
+                'status' => $report->getStatus()->value,
+                'dismissReason' => $report->getDismissReason(),
+                'handledAt' => self::date($report->getHandledAt()),
+            ], $this->findBy(IncidentReport::class, 'handledBy', $user, 'handledAt')),
             'lessonsCompleted' => array_map(fn (LessonCompletion $completion): array => [
                 'training' => $this->trainingCatalog->course($completion->getCourseId())['title'] ?? $completion->getCourseId(),
                 'lesson' => $this->trainingCatalog->lesson($completion->getCourseId(), $completion->getLessonId())['title'] ?? $completion->getLessonId(),

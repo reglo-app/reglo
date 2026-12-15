@@ -44,6 +44,28 @@ describe("Button", () => {
         expect(button).toHaveClass("h-12");
         expect(button).not.toHaveClass("h-10");
     });
+
+    it("is busy and disabled while loading, with a decorative light band", () => {
+        render(<Button loading>Connexion…</Button>);
+        const button = screen.getByRole("button", { name: "Connexion…" });
+        expect(button).toBeDisabled();
+        expect(button).toHaveAttribute("aria-busy", "true");
+        // Disabled without fading: the label stays readable.
+        expect(button).toHaveClass("disabled:opacity-100");
+        const band = button.querySelector("span[aria-hidden='true']");
+        expect(band).toHaveClass(
+            "animate-button-shimmer",
+            "motion-reduce:hidden",
+        );
+    });
+
+    it("has no band and keeps its state when not loading", () => {
+        render(<Button disabled>Se connecter</Button>);
+        const button = screen.getByRole("button", { name: "Se connecter" });
+        expect(button).toBeDisabled();
+        expect(button).not.toHaveAttribute("aria-busy");
+        expect(button.querySelector("span")).toBeNull();
+    });
 });
 
 describe("Input", () => {

@@ -1,11 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import {
     NEWS_UNAVAILABLE,
-    RegulatoryTextList,
+    RegulatoryNewsFeed,
 } from "@/components/news/regulatory-news";
 import { NewsFilter } from "@/components/news/news-filter";
 import { PageHeader } from "@/components/page-header";
@@ -19,6 +18,8 @@ import {
 } from "@/lib/news/filters";
 import { api, canEdit } from "@/lib/api";
 import { loadRegulatoryTexts } from "@/lib/news/load";
+import { ArrowLeft02Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Veille réglementaire" };
 
@@ -53,21 +54,21 @@ async function NewsContent({ searchParams }: { searchParams: SearchParams }) {
                 Textes officiels
             </h2>
             <NewsFilter domain={filters.domain} total={texts.total} />
-            <Card>
-                <CardContent>
-                    {texts.items.length === 0 ? (
+            {texts.items.length === 0 ? (
+                <Card>
+                    <CardContent>
                         <p className="py-6 text-center text-ink-muted">
                             Aucune actualité pour ce thème pour le moment.
                         </p>
-                    ) : (
-                        <RegulatoryTextList
-                            texts={texts.items}
-                            canCreateAction={canEdit(user.role)}
-                            domain={filters.domain}
-                        />
-                    )}
-                </CardContent>
-            </Card>
+                    </CardContent>
+                </Card>
+            ) : (
+                <RegulatoryNewsFeed
+                    texts={texts.items}
+                    canCreateAction={canEdit(user.role)}
+                    domain={filters.domain}
+                />
+            )}
             {pages > 1 && (
                 <nav
                     aria-label="Pages de la veille"
@@ -78,7 +79,10 @@ async function NewsContent({ searchParams }: { searchParams: SearchParams }) {
                             <Link
                                 href={`/news${newsFiltersQuery({ ...filters, page: texts.page - 1 })}`}
                             >
-                                <ArrowLeft aria-hidden="true" />
+                                <Icon
+                                    icon={ArrowLeft02Icon}
+                                    aria-hidden="true"
+                                />
                                 Textes plus récents
                             </Link>
                         </Button>
@@ -94,7 +98,10 @@ async function NewsContent({ searchParams }: { searchParams: SearchParams }) {
                                 href={`/news${newsFiltersQuery({ ...filters, page: texts.page + 1 })}`}
                             >
                                 Textes plus anciens
-                                <ArrowRight aria-hidden="true" />
+                                <Icon
+                                    icon={ArrowRight02Icon}
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </Button>
                     ) : (
@@ -116,7 +123,10 @@ function NewsSkeleton() {
         <div className="flex flex-col gap-4" aria-busy="true">
             <span className="sr-only">Chargement…</span>
             <Skeleton className="h-16 w-full max-w-xs" />
-            <Skeleton className="h-96 rounded-lg" />
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+                <Skeleton className="h-[28rem] rounded-xl" />
+                <Skeleton className="h-[28rem] rounded-xl" />
+            </div>
         </div>
     );
 }

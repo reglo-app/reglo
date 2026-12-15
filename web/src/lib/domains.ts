@@ -1,10 +1,10 @@
 import {
-    BadgeCheck,
-    HardHat,
-    HeartPulse,
-    Leaf,
-    type LucideIcon,
-} from "lucide-react";
+    CheckmarkBadge01Icon,
+    HardHatIcon,
+    HealthIcon,
+    Leaf01Icon,
+} from "@hugeicons/core-free-icons";
+import { type IconSvg } from "@/components/ui/icon";
 
 /** The four QHSE pillars. Technical keys are shared with the API. */
 export const DOMAIN_KEYS = [
@@ -19,14 +19,18 @@ export type DomainKey = (typeof DOMAIN_KEYS)[number];
 export type Domain = {
     key: DomainKey;
     label: string;
-    icon: LucideIcon;
+    icon: IconSvg;
 };
 
 export const DOMAINS: Record<DomainKey, Domain> = {
-    quality: { key: "quality", label: "Qualité", icon: BadgeCheck },
-    hygiene: { key: "hygiene", label: "Hygiène-Santé", icon: HeartPulse },
-    safety: { key: "safety", label: "Sécurité", icon: HardHat },
-    environment: { key: "environment", label: "Environnement", icon: Leaf },
+    quality: { key: "quality", label: "Qualité", icon: CheckmarkBadge01Icon },
+    hygiene: { key: "hygiene", label: "Hygiène-Santé", icon: HealthIcon },
+    safety: { key: "safety", label: "Sécurité", icon: HardHatIcon },
+    environment: {
+        key: "environment",
+        label: "Environnement",
+        icon: Leaf01Icon,
+    },
 };
 
 /**
@@ -35,6 +39,17 @@ export const DOMAINS: Record<DomainKey, Domain> = {
  */
 export const DOMAIN_ICON_CLASSES: Record<DomainKey, string> = {
     quality: "text-quality",
+    hygiene: "text-hygiene",
+    safety: "text-safety",
+    environment: "text-environment",
+};
+
+/**
+ * Icon colour of each domain on the dark sidebar: Quality is drawn in teal,
+ * invisible there, so it takes a light green; the others keep their colour.
+ */
+export const DOMAIN_ICON_ON_DARK_CLASSES: Record<DomainKey, string> = {
+    quality: "text-green-50",
     hygiene: "text-hygiene",
     safety: "text-safety",
     environment: "text-environment",

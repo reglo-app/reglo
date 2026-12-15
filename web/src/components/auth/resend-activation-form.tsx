@@ -1,12 +1,16 @@
 "use client";
 
 import { useActionState } from "react";
-import { CircleAlert, LoaderCircle, MailCheck } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { resendActivationLink, type ResendState } from "@/lib/auth/activation";
+import {
+    AlertCircleIcon,
+    MailValidation01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type ResendActivationFormProps = {
     defaultEmail?: string;
@@ -28,7 +32,7 @@ export function ResendActivationForm({
         // Same message whether the account exists or not.
         return (
             <Alert variant="success">
-                <MailCheck aria-hidden="true" />
+                <Icon icon={MailValidation01Icon} aria-hidden="true" />
                 <AlertDescription>
                     Si un compte en attente d&apos;activation correspond à cette
                     adresse, un nouveau lien vient de lui être envoyé. Pensez à
@@ -42,7 +46,7 @@ export function ResendActivationForm({
         <form action={formAction} className="flex flex-col gap-5" noValidate>
             {state.error && (
                 <Alert variant="destructive" id="resend-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -65,14 +69,11 @@ export function ResendActivationForm({
             </div>
 
             <Button
+                loading={isPending}
                 type="submit"
                 size="lg"
-                disabled={isPending}
                 className="text-base transition duration-200"
             >
-                {isPending && (
-                    <LoaderCircle aria-hidden="true" className="animate-spin" />
-                )}
                 {isPending ? "Envoi…" : "Recevoir un nouveau lien"}
             </Button>
         </form>

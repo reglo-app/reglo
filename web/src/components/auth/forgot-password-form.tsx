@@ -1,13 +1,17 @@
 "use client";
 
 import { useActionState } from "react";
-import { CircleAlert, LoaderCircle, MailCheck } from "lucide-react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ResendState } from "@/lib/auth/activation";
 import { requestPasswordReset } from "@/lib/auth/password-reset";
+import {
+    AlertCircleIcon,
+    MailValidation01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type ForgotPasswordFormProps = {
     defaultEmail?: string;
@@ -29,7 +33,7 @@ export function ForgotPasswordForm({
         // Same message whether the account exists or not.
         return (
             <Alert variant="success">
-                <MailCheck aria-hidden="true" />
+                <Icon icon={MailValidation01Icon} aria-hidden="true" />
                 <AlertDescription>
                     Si un compte correspond à cette adresse, un lien pour
                     choisir un nouveau mot de passe vient de lui être envoyé. Il
@@ -44,7 +48,7 @@ export function ForgotPasswordForm({
         <form action={formAction} className="flex flex-col gap-5" noValidate>
             {state.error && (
                 <Alert variant="destructive" id="forgot-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -67,14 +71,11 @@ export function ForgotPasswordForm({
             </div>
 
             <Button
+                loading={isPending}
                 type="submit"
                 size="lg"
-                disabled={isPending}
                 className="text-base transition duration-200"
             >
-                {isPending && (
-                    <LoaderCircle aria-hidden="true" className="animate-spin" />
-                )}
                 {isPending ? "Envoi…" : "Recevoir un lien"}
             </Button>
         </form>

@@ -1,12 +1,16 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { CircleAlert, LoaderCircle, MailCheck } from "lucide-react";
 
 import { FormField } from "@/components/profile/form-field";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { requestEmailChange, type EmailState } from "@/lib/profile/actions";
+import {
+    AlertCircleIcon,
+    MailValidation01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type EmailFormProps = {
     currentEmail: string;
@@ -40,7 +44,7 @@ export function EmailForm({
 
             {state.sentTo && (
                 <Alert variant="success">
-                    <MailCheck aria-hidden="true" />
+                    <Icon icon={MailValidation01Icon} aria-hidden="true" />
                     <AlertDescription>
                         Si l&apos;adresse {state.sentTo} n&apos;est pas déjà
                         utilisée, un lien de confirmation vient d&apos;y être
@@ -52,7 +56,7 @@ export function EmailForm({
 
             {state.error && (
                 <Alert variant="destructive" id="email-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -87,13 +91,7 @@ export function EmailForm({
             </div>
 
             <div>
-                <Button type="submit" variant="outline" disabled={isPending}>
-                    {isPending && (
-                        <LoaderCircle
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
+                <Button loading={isPending} type="submit" variant="outline">
                     {isPending ? "Envoi…" : "Envoyer le lien de confirmation"}
                 </Button>
             </div>

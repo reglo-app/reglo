@@ -1,12 +1,17 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { CircleAlert, CircleCheck, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { setLessonCompleted } from "@/lib/trainings/actions";
+import {
+    AlertCircleIcon,
+    CheckmarkCircle02Icon,
+    RotateLeft01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * Marks the lesson as done, or no longer done (US-13). The page follows
@@ -49,7 +54,11 @@ export function LessonCompleteButton({
             {completed ? (
                 <div className="flex flex-wrap items-center gap-3">
                     <p className="flex items-center gap-2 font-medium text-green-700">
-                        <CircleCheck aria-hidden="true" className="size-5" />
+                        <Icon
+                            icon={CheckmarkCircle02Icon}
+                            aria-hidden="true"
+                            className="size-5"
+                        />
                         Leçon terminée
                     </p>
                     <Button
@@ -57,7 +66,7 @@ export function LessonCompleteButton({
                         disabled={isPending}
                         onClick={() => mark(false)}
                     >
-                        <RotateCcw aria-hidden="true" />
+                        <Icon icon={RotateLeft01Icon} aria-hidden="true" />
                         Marquer comme non terminée
                     </Button>
                 </div>
@@ -67,13 +76,13 @@ export function LessonCompleteButton({
                     disabled={isPending}
                     onClick={() => mark(true)}
                 >
-                    <CircleCheck aria-hidden="true" />
+                    <Icon icon={CheckmarkCircle02Icon} aria-hidden="true" />
                     Marquer comme terminée
                 </Button>
             )}
             {error && (
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{error}</AlertDescription>
                 </Alert>
             )}

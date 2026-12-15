@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { History } from "lucide-react";
 
 import { NoResult, ResultView } from "@/components/diagnostic/result-view";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api, canEdit } from "@/lib/api";
+import { WorkHistoryIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Résultat du diagnostic" };
 
@@ -54,7 +55,7 @@ export default function ResultPage() {
                 action={
                     <Button asChild variant="outline">
                         <Link href="/diagnostic/historique">
-                            <History aria-hidden="true" />
+                            <Icon icon={WorkHistoryIcon} aria-hidden="true" />
                             Historique des diagnostics
                         </Link>
                     </Button>

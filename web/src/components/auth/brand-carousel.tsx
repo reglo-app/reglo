@@ -9,9 +9,10 @@ import {
     type PointerEvent,
 } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 // Texts measured to wrap the same way: 2 lines of title (the first one
 // almost full) and 2 full lines of description. Check again after a change.
@@ -318,9 +319,17 @@ export function BrandCarousel() {
                         className="pointer-events-none absolute left-full ml-1 flex size-6 items-center justify-center rounded-full text-white/80 opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
                     >
                         {paused ? (
-                            <Play aria-hidden="true" className="size-3.5" />
+                            <Icon
+                                icon={PlayIcon}
+                                aria-hidden="true"
+                                className="size-3.5"
+                            />
                         ) : (
-                            <Pause aria-hidden="true" className="size-3.5" />
+                            <Icon
+                                icon={PauseIcon}
+                                aria-hidden="true"
+                                className="size-3.5"
+                            />
                         )}
                     </button>
                 )}

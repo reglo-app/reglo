@@ -35,6 +35,8 @@
     --color-green-600: #34806f;
     --color-green-700: #2c6e5f;
     --color-green-50: #e8f4f1;
+    /* Hover fill of controls already on a light fill (tiles, "Tout voir"). */
+    --color-green-100: #d5eae4;
     --color-blue-700: #1f5f9e;
     --color-blue-800: #174a7c;
     --color-blue-50: #eaf3ff;
@@ -68,11 +70,87 @@
     --radius-md: 8px;
     --radius-lg: 12px;
     --radius-xl: 16px;
-    /* Topbar controls (search, menu toggle, notifications, account). */
+    /* Small bordered controls ("Tout voir"). */
     --radius-control: 6px;
+    /* Topbar controls (menu toggle, notifications); the search field is
+       rounded-lg (12px) and the account button a pill. */
+    --radius-toolbar: 10px;
     --shadow-overlay: 0 8px 32px rgba(11, 62, 63, 0.18);
     /* Login: form panel sliding over the brand panel like a drawer. */
     --shadow-drawer: -16px 0 48px rgba(7, 42, 43, 0.35);
+    /* App: content panel laid over the dark sidebar (light shadow). */
+    --shadow-panel: -2px 0 12px rgba(7, 42, 43, 0.18);
+
+    /* Skeletons: a more visible pulse than Tailwind's animate-pulse, from
+       the light teal fill to the border colour and back. */
+    --animate-skeleton: skeleton-pulse 1.4s ease-in-out infinite;
+    @keyframes skeleton-pulse {
+        0%,
+        100% {
+            background-color: var(--color-teal-50);
+        }
+        50% {
+            background-color: var(--color-border);
+        }
+    }
+
+    /* Loading button: a band of light crosses it from left to right, then
+       a short pause. The band starts out of the button on the left (it is
+       half as wide, at left: -50%) and ends out of it on the right. */
+    --animate-button-shimmer: button-shimmer 1.6s ease-in-out infinite;
+    @keyframes button-shimmer {
+        0% {
+            transform: translateX(0) skewX(-20deg);
+        }
+        75%,
+        100% {
+            transform: translateX(400%) skewX(-20deg);
+        }
+    }
+}
+
+/* App sidebar: brand gradient from green at the top to very dark teal at
+   the bottom, with a faint blue glow rising from the bottom. Text on it:
+   white (90% at least for body text). */
+@utility bg-sidebar {
+    background-color: var(--color-teal-900);
+    background-image:
+        radial-gradient(
+            ellipse 62% 100% at 75% 170%,
+            rgba(163, 206, 255, 0.18),
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            var(--color-green-700),
+            var(--color-brand-teal) 35%,
+            #041516
+        );
+}
+
+/* App content panel: very light green to white, top to bottom, lit by a
+   faint blue glow at the top right. */
+@utility bg-app-panel {
+    background-color: var(--color-surface-subtle);
+    background-image:
+        radial-gradient(
+            ellipse 50% 30% at 100% 0%,
+            rgba(163, 206, 255, 0.18),
+            transparent 70%
+        ),
+        linear-gradient(to bottom, #eaf3ef, #f4f8f7 40%, #fafcfb);
+}
+
+/* Global score card of the dashboard: deep teal to green, lit at the top. */
+@utility bg-score-hero {
+    background-color: var(--color-brand-teal);
+    background-image:
+        radial-gradient(
+            ellipse at 85% 0%,
+            rgba(255, 255, 255, 0.12),
+            transparent 55%
+        ),
+        linear-gradient(135deg, var(--color-teal-900), var(--color-green-700));
 }
 
 /*
@@ -92,23 +170,19 @@
     -webkit-backdrop-filter: blur(16px) saturate(170%);
     backdrop-filter: blur(16px) saturate(170%);
 
-    /* Edge brighter on the light side (71°). */
+    /* Edge brighter on the light side (right). A real 1px border, not a
+       masked gradient: browsers snap borders to whole device pixels, so the
+       edge stays as thin at the bottom as at the top on scaled screens
+       (125 %, 150 %), where the masked ring looked thicker on one side. */
     &::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: -1;
-        padding: 1px;
+        border: 1px solid;
+        border-color: rgba(255, 255, 255, 0.18) rgba(255, 255, 255, 0.3)
+            rgba(255, 255, 255, 0.14) rgba(255, 255, 255, 0.1);
         border-radius: inherit;
-        background: linear-gradient(
-            71deg,
-            rgba(255, 255, 255, 0.1) 25%,
-            rgba(255, 255, 255, 0.45)
-        );
-        mask:
-            linear-gradient(#000 0 0) content-box,
-            linear-gradient(#000 0 0);
-        mask-composite: exclude;
         pointer-events: none;
     }
 
@@ -126,6 +200,83 @@
         );
         pointer-events: none;
     }
+}
+
+/*
+ * Covers of the regulatory watch (decorative, one per QHSE pillar): the
+ * pillar colour on a deep teal base, lit at the top right. The pillar icon
+ * is drawn over it by NewsCover. Text laid on a cover gets its own dark
+ * scrim (see bg-news-scrim).
+ */
+@utility bg-news-quality {
+    background-color: var(--color-brand-teal);
+    background-image:
+        radial-gradient(
+            ellipse 70% 80% at 90% 0%,
+            rgba(163, 206, 255, 0.45),
+            transparent 70%
+        ),
+        linear-gradient(
+            140deg,
+            var(--color-teal-900),
+            var(--color-brand-teal) 45%,
+            var(--color-green-600)
+        );
+}
+@utility bg-news-hygiene {
+    background-color: var(--color-blue-800);
+    background-image:
+        radial-gradient(
+            ellipse 70% 80% at 90% 0%,
+            rgba(255, 255, 255, 0.35),
+            transparent 70%
+        ),
+        linear-gradient(
+            140deg,
+            var(--color-teal-900),
+            var(--color-blue-700) 55%,
+            var(--color-brand-blue)
+        );
+}
+@utility bg-news-safety {
+    background-color: var(--color-teal-900);
+    background-image:
+        radial-gradient(
+            ellipse 70% 80% at 90% 0%,
+            rgba(247, 228, 25, 0.75),
+            transparent 70%
+        ),
+        linear-gradient(
+            140deg,
+            var(--color-teal-900),
+            var(--color-teal-700) 50%,
+            var(--color-yellow-800)
+        );
+}
+@utility bg-news-environment {
+    background-color: var(--color-green-700);
+    background-image:
+        radial-gradient(
+            ellipse 70% 80% at 90% 0%,
+            rgba(232, 244, 241, 0.45),
+            transparent 70%
+        ),
+        linear-gradient(
+            140deg,
+            var(--color-teal-900),
+            var(--color-green-700) 50%,
+            var(--color-brand-green)
+        );
+}
+
+/* Dark scrim at the bottom of a cover, under white text (AA contrast). */
+@utility bg-news-scrim {
+    background-image: linear-gradient(
+        to top,
+        rgba(7, 42, 43, 0.95),
+        rgba(7, 42, 43, 0.8) 45%,
+        rgba(7, 42, 43, 0) 80%
+    );
 }
 
 /* Login brand panel: deep teal with a soft green glow. */

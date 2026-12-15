@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useCallback, useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
 
 import {
     FormError,
@@ -23,6 +22,8 @@ import {
     renameOrganization,
     type AdminFormState,
 } from "@/lib/admin/actions";
+import { Delete02Icon, PencilEdit02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type OrganizationActionsProps = {
     id: string;
@@ -50,7 +51,7 @@ export function OrganizationActions({
             <Dialog open={renaming} onOpenChange={setRenaming}>
                 <DialogTrigger asChild>
                     <Button variant="outline">
-                        <Pencil aria-hidden="true" />
+                        <Icon icon={PencilEdit02Icon} aria-hidden="true" />
                         Renommer
                     </Button>
                 </DialogTrigger>
@@ -74,7 +75,7 @@ export function OrganizationActions({
             <Dialog open={deleting} onOpenChange={setDeleting}>
                 <DialogTrigger asChild>
                     <Button variant="destructive-outline">
-                        <Trash2 aria-hidden="true" />
+                        <Icon icon={Delete02Icon} aria-hidden="true" />
                         Supprimer
                     </Button>
                 </DialogTrigger>

@@ -3,15 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { ChartColumn, Building2, ShieldUser, UsersRound } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import {
+    Analytics01Icon,
+    Building03Icon,
+    UserGroupIcon,
+    UserShield01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const LINKS = [
-    { href: "/admin", label: "Organisations", icon: Building2 },
-    { href: "/admin/utilisateurs", label: "Utilisateurs", icon: UsersRound },
-    { href: "/admin/equipe", label: "Équipe Réglo", icon: ShieldUser },
-    { href: "/admin/statistiques", label: "Statistiques", icon: ChartColumn },
+    { href: "/admin", label: "Organisations", icon: Building03Icon },
+    { href: "/admin/utilisateurs", label: "Utilisateurs", icon: UserGroupIcon },
+    { href: "/admin/equipe", label: "Équipe Réglo", icon: UserShield01Icon },
+    {
+        href: "/admin/statistiques",
+        label: "Statistiques",
+        icon: Analytics01Icon,
+    },
 ];
 
 /** The page of an organization belongs to "Organisations". */
@@ -27,7 +37,7 @@ function AdminNavView({ pathname }: { pathname: string | null }) {
         <nav aria-label="Navigation du back office">
             {/* On a phone, one column per link with the icon above the name. */}
             <ul className="grid grid-cols-4 gap-1 sm:flex sm:justify-center">
-                {LINKS.map(({ href, label, icon: Icon }) => {
+                {LINKS.map(({ href, label, icon: itemIcon }) => {
                     const current = isCurrent(href, pathname);
                     return (
                         <li key={href}>
@@ -42,6 +52,7 @@ function AdminNavView({ pathname }: { pathname: string | null }) {
                                 )}
                             >
                                 <Icon
+                                    icon={itemIcon}
                                     aria-hidden="true"
                                     className={cn(
                                         "size-4 shrink-0",

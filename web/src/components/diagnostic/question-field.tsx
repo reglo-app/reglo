@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
 
 import type { AnswerValue, DiagnosticAnswer, Question } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
+import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 const YES_NO = [
     { value: "yes", label: "Oui" },
@@ -192,9 +193,9 @@ function ChoiceCard({
         <label
             className={cn(
                 "group flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-lg border bg-white px-4 py-3 text-base text-ink transition-colors duration-200",
-                "hover:border-border-strong has-checked:border-green-700 has-checked:bg-green-50",
+                "hover:bg-green-50/60 has-checked:border-green-700 has-checked:bg-green-50",
                 "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring",
-                "has-disabled:cursor-default has-disabled:hover:border-border has-disabled:has-checked:hover:border-green-700",
+                "has-disabled:cursor-default has-disabled:hover:bg-white has-disabled:has-checked:hover:bg-green-50",
                 secondary
                     ? "border-dashed border-border-strong"
                     : "border-border",
@@ -219,7 +220,8 @@ function ChoiceCard({
                 {type === "radio" ? (
                     <span className="size-2 rounded-full bg-white opacity-0 transition-opacity group-has-checked:opacity-100" />
                 ) : (
-                    <Check
+                    <Icon
+                        icon={Tick02Icon}
                         strokeWidth={3}
                         className="size-3.5 text-white opacity-0 transition-opacity group-has-checked:opacity-100"
                     />

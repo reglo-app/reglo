@@ -1,13 +1,6 @@
 "use client";
 
 import { startTransition, useActionState, useRef } from "react";
-import {
-    Camera,
-    CircleAlert,
-    ImageUp,
-    LoaderCircle,
-    Trash2,
-} from "lucide-react";
 
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -24,6 +17,14 @@ import {
     type AvatarState,
 } from "@/lib/profile/actions";
 import { AVATAR_TYPES, prepareAvatar } from "@/lib/profile/avatar";
+import {
+    AlertCircleIcon,
+    Camera01Icon,
+    Delete02Icon,
+    ImageUpload01Icon,
+    Loading03Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type AvatarFormProps = {
     user: Pick<CurrentUser, "id" | "avatarVersion">;
@@ -85,9 +86,13 @@ export function AvatarForm({
     }
 
     const cameraIcon = isBusy ? (
-        <LoaderCircle aria-hidden="true" className="animate-spin" />
+        <Icon
+            icon={Loading03Icon}
+            aria-hidden="true"
+            className="animate-spin"
+        />
     ) : (
-        <Camera aria-hidden="true" />
+        <Icon icon={Camera01Icon} aria-hidden="true" />
     );
 
     return (
@@ -121,7 +126,10 @@ export function AvatarForm({
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="start" className="w-52">
                                 <DropdownMenuItem onSelect={chooseFile}>
-                                    <ImageUp aria-hidden="true" />
+                                    <Icon
+                                        icon={ImageUpload01Icon}
+                                        aria-hidden="true"
+                                    />
                                     Changer la photo
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
@@ -129,7 +137,10 @@ export function AvatarForm({
                                         startTransition(() => removeAction())
                                     }
                                 >
-                                    <Trash2 aria-hidden="true" />
+                                    <Icon
+                                        icon={Delete02Icon}
+                                        aria-hidden="true"
+                                    />
                                     Supprimer la photo
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
@@ -160,7 +171,7 @@ export function AvatarForm({
 
             {error && (
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{error}</AlertDescription>
                 </Alert>
             )}

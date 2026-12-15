@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronRight, type LucideIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -9,23 +8,30 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { Icon, type IconSvg } from "@/components/ui/icon";
 
-/** Title row of a home page block: icon, title, extra, "Tout voir". */
+/** Title row of a home page block: icon, title, extra, link ("Tout voir"). */
 export function BlockHeader({
-    icon: Icon,
+    icon: headerIcon,
     title,
     extra,
     seeAll,
 }: {
-    icon: LucideIcon;
+    icon: IconSvg;
     title: string;
     extra?: React.ReactNode;
-    seeAll?: { href: string; label: string };
+    /** text replaces "Tout voir"; label completes it for screen readers. */
+    seeAll?: { href: string; label?: string; text?: string };
 }) {
     return (
         <CardHeader>
             <CardTitle className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <Icon aria-hidden="true" className="size-5 text-green-700" />
+                <Icon
+                    icon={headerIcon}
+                    aria-hidden="true"
+                    className="size-5 text-green-700"
+                />
                 <h2 className="whitespace-nowrap">{title}</h2>
                 {extra}
             </CardTitle>
@@ -33,9 +39,14 @@ export function BlockHeader({
                 <CardAction>
                     <Button asChild variant="seeAll" size="seeAll">
                         <Link href={seeAll.href}>
-                            Tout voir
-                            <span className="sr-only"> : {seeAll.label}</span>
-                            <ChevronRight aria-hidden="true" />
+                            {seeAll.text ?? "Tout voir"}
+                            {seeAll.label && (
+                                <span className="sr-only">
+                                    {" "}
+                                    : {seeAll.label}
+                                </span>
+                            )}
+                            <Icon icon={ArrowRight01Icon} aria-hidden="true" />
                         </Link>
                     </Button>
                 </CardAction>
@@ -57,7 +68,7 @@ export function ComingSoonCard({
     title,
     children,
 }: {
-    icon: LucideIcon;
+    icon: IconSvg;
     title: string;
     /** What the block will show. */
     children: React.ReactNode;

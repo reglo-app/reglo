@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useCallback, useEffect, useState } from "react";
-import { CircleAlert, LoaderCircle, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 
 import { FormField } from "@/components/profile/form-field";
@@ -27,6 +26,8 @@ import {
     type InviteField,
     type InviteState,
 } from "@/lib/team/actions";
+import { AlertCircleIcon, UserAdd01Icon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export type InviteDialogProps = {
     organizationName: string;
@@ -48,7 +49,7 @@ export function InviteDialog({
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <Button className="transition duration-200">
-                    <UserPlus aria-hidden="true" />
+                    <Icon icon={UserAdd01Icon} aria-hidden="true" />
                     Inviter un collaborateur
                 </Button>
             </DialogTrigger>
@@ -114,7 +115,7 @@ function InviteForm({
         <form action={formAction} className="flex flex-col gap-5" noValidate>
             {state.error && (
                 <Alert variant="destructive" id="invite-error">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
             )}
@@ -170,13 +171,7 @@ function InviteForm({
             </div>
 
             <div className="flex justify-end">
-                <Button type="submit" disabled={isPending}>
-                    {isPending && (
-                        <LoaderCircle
-                            aria-hidden="true"
-                            className="animate-spin"
-                        />
-                    )}
+                <Button loading={isPending} type="submit">
                     {isPending ? "Envoi…" : "Envoyer l'invitation"}
                 </Button>
             </div>

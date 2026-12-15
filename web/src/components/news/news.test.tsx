@@ -8,6 +8,7 @@ import { NewsFilter } from "./news-filter";
 import {
     NEWS_UNAVAILABLE,
     RegulatoryNewsCard,
+    RegulatoryNewsFeed,
     RegulatoryTextList,
 } from "./regulatory-news";
 
@@ -35,6 +36,21 @@ describe("RegulatoryNewsCard", () => {
         expect(screen.getByText("24 nov. 2026")).toBeInTheDocument();
         // Both pillars of the first text.
         expect(screen.getAllByText("Hygiène-Santé").length).toBeGreaterThan(0);
+    });
+
+    it("can show the latest text in large and the next two with covers", () => {
+        const { container } = render(
+            <RegulatoryNewsCard
+                texts={mockRegulatoryTexts}
+                seeAllHref="/news"
+                covers
+            />,
+        );
+
+        expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(3);
+        expect(screen.getAllByRole("article")).toHaveLength(1);
+        // One cover behind the latest text, one per text after it.
+        expect(container.querySelectorAll("[data-domain]")).toHaveLength(3);
     });
 
     it("says when there is no text, or when the watch does not answer", () => {
@@ -74,6 +90,35 @@ describe("creating an action from a text", () => {
         expect(
             screen.queryByRole("link", { name: /Créer une action/ }),
         ).toBeNull();
+    });
+});
+
+describe("RegulatoryNewsFeed", () => {
+    it("puts the latest text first and gives each text a cover of its pillar", () => {
+        const { container } = render(
+            <RegulatoryNewsFeed texts={mockRegulatoryTexts} canCreateAction />,
+        );
+
+        const [featured] = screen.getAllByRole("article");
+        expect(featured).toHaveTextContent(mockRegulatoryTexts[0].title);
+        // The covers are decorative: hidden from screen readers.
+        const covers = container.querySelectorAll("[data-domain]");
+        expect(covers).toHaveLength(mockRegulatoryTexts.length);
+        covers.forEach((cover, index) => {
+            expect(cover).toHaveAttribute("aria-hidden", "true");
+            expect(cover).toHaveAttribute(
+                "data-domain",
+                mockRegulatoryTexts[index].domains[0],
+            );
+        });
+        expect(
+            screen.getAllByRole("link", { name: /^Créer une action/ }),
+        ).toHaveLength(mockRegulatoryTexts.length);
+    });
+
+    it("shows nothing without a text", () => {
+        const { container } = render(<RegulatoryNewsFeed texts={[]} />);
+        expect(container).toBeEmptyDOMElement();
     });
 });
 

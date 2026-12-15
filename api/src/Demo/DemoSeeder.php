@@ -10,9 +10,11 @@ use App\Entity\Diagnostic;
 use App\Entity\Document;
 use App\Entity\DocumentAccess;
 use App\Entity\DocumentAccessKind;
+use App\Entity\IncidentReport;
 use App\Entity\LessonCompletion;
 use App\Entity\Organization;
 use App\Entity\QuestionDocument;
+use App\Entity\ReportingPlace;
 use App\Entity\User;
 use App\Pdf\PdfRenderer;
 use App\Platform\OrganizationEraser;
@@ -91,6 +93,7 @@ final class DemoSeeder
         $this->recordAccesses($users, $documents);
 
         $this->setDates($organization, $users, $first, $second, $actions, $documents);
+        $this->createReports($organization, $main, $actions);
 
         $accounts = [];
         foreach (DemoData::TEAM as $key => [$firstName, $lastName, , $role]) {
@@ -236,6 +239,44 @@ final class DemoSeeder
             $this->entityManager->persist(new DocumentAccess($documents[$fileName], $users[$userKey], DocumentAccessKind::from($kind)));
         }
         $this->entityManager->flush();
+    }
+
+    /**
+     * Places with their QR code and reports received from them (US-20),
+     * handled by the main user the day after.
+     *
+     * @param array<string, Action> $actions
+     */
+    private function createReports(Organization $organization, User $by, array $actions): void
+    {
+        $places = [];
+        foreach (DemoData::PLACES as $name) {
+            $places[$name] = new ReportingPlace($organization, $name);
+            $this->entityManager->persist($places[$name]);
+        }
+
+        $reports = [];
+        foreach (DemoData::REPORTS as $index => [$place, $kind, $description, $contact, , $actionKey, $reason]) {
+            $report = new IncidentReport($places[$place], $kind, $description, $contact, null);
+            if (null !== $actionKey) {
+                $report->convertTo($actions[$actionKey], $by);
+            } elseif (null !== $reason) {
+                $report->dismiss($reason, $by);
+            }
+            $this->entityManager->persist($report);
+            $reports[$index] = $report;
+        }
+        $this->entityManager->flush();
+
+        $connection = $this->entityManager->getConnection();
+        foreach (DemoData::REPORTS as $index => [, , , , $day]) {
+            // Today's report: a moment ago, never later in the day
+            $receivedAt = 0 === $day ? $this->clock->now()->modify('-10 minutes') : $this->moment($day, 8);
+            $connection->executeStatement(
+                'UPDATE incident_report SET created_at = :received, handled_at = CASE WHEN handled_at IS NULL THEN NULL ELSE CAST(:handled AS TIMESTAMP) END WHERE id = :id',
+                ['received' => $receivedAt->format('Y-m-d H:i:sP'), 'handled' => $this->moment($day + 1, 11)->format('Y-m-d H:i:sP'), 'id' => $reports[$index]->getId()],
+            );
+        }
     }
 
     /**

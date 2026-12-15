@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, ClipboardCheck, Download } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,6 +7,12 @@ import type { DiagnosticHistoryEntry } from "@/lib/api/types";
 import { roundScore } from "@/lib/diagnostic/result";
 import { DOMAIN_KEYS, DOMAINS } from "@/lib/domains";
 import { formatDate } from "@/lib/format";
+import {
+    ArrowRight02Icon,
+    Download01Icon,
+    TaskDone01Icon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * The submitted diagnostics, latest first (US-07): date and scores, with
@@ -24,7 +29,8 @@ export function DiagnosticHistory({
         return (
             <Card>
                 <CardContent className="flex flex-col items-center gap-3 py-8 text-center">
-                    <ClipboardCheck
+                    <Icon
+                        icon={TaskDone01Icon}
                         aria-hidden="true"
                         className="size-8 text-green-700"
                     />
@@ -109,7 +115,10 @@ export function DiagnosticHistory({
                                         href={`/diagnostic-files/${diagnostic.id}`}
                                         aria-label={`Télécharger la synthèse du ${date} (PDF)`}
                                     >
-                                        <Download aria-hidden="true" />
+                                        <Icon
+                                            icon={Download01Icon}
+                                            aria-hidden="true"
+                                        />
                                         Synthèse PDF
                                     </a>
                                 </Button>
@@ -119,7 +128,10 @@ export function DiagnosticHistory({
                                         aria-label={`Voir le résultat du ${date}`}
                                     >
                                         Voir le résultat
-                                        <ArrowRight aria-hidden="true" />
+                                        <Icon
+                                            icon={ArrowRight02Icon}
+                                            aria-hidden="true"
+                                        />
                                     </Link>
                                 </Button>
                             </div>

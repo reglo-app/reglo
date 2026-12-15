@@ -1,6 +1,10 @@
-import { Minus, TrendingDown, TrendingUp } from "lucide-react";
-
 import { cn } from "@/lib/utils";
+import {
+    ChartDecreaseIcon,
+    ChartIncreaseIcon,
+    MinusSignIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 /**
  * Words for a score, so the level is never given by a number alone. Same
@@ -28,7 +32,12 @@ export function Trend({
         return <span className="sr-only">Premier diagnostic</span>;
     }
     const delta = score - previousScore;
-    const Icon = delta > 0 ? TrendingUp : delta < 0 ? TrendingDown : Minus;
+    const trendIcon =
+        delta > 0
+            ? ChartIncreaseIcon
+            : delta < 0
+              ? ChartDecreaseIcon
+              : MinusSignIcon;
     return (
         <span
             className={cn(
@@ -41,7 +50,7 @@ export function Trend({
                     ),
             )}
         >
-            <Icon aria-hidden="true" className="size-4" />
+            <Icon icon={trendIcon} aria-hidden="true" className="size-4" />
             {delta > 0 ? "+" : delta < 0 ? "−" : ""}
             {Math.abs(delta)}
             <span className="sr-only">

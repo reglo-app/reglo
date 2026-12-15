@@ -1,14 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-    Building2,
-    Download,
-    KeyRound,
-    Mail,
-    ShieldCheck,
-    UserRound,
-} from "lucide-react";
 
 import { AvatarForm } from "@/components/profile/avatar-form";
 import { DeleteAccountButton } from "@/components/profile/delete-account";
@@ -22,6 +14,15 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { api, PLATFORM_ROLE_LABEL, ROLE_LABELS } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import {
+    Building03Icon,
+    Download01Icon,
+    Key01Icon,
+    Mail01Icon,
+    SecurityCheckIcon,
+    UserIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Paramètres" };
 
@@ -96,7 +97,10 @@ async function SettingsContent() {
                                     aria-hidden="true"
                                     className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-brand-teal"
                                 >
-                                    <Building2 className="size-6" />
+                                    <Icon
+                                        icon={Building03Icon}
+                                        className="size-6"
+                                    />
                                 </span>
                                 <div className="flex min-w-0 flex-col items-start gap-1">
                                     {organization && (
@@ -129,22 +133,25 @@ async function SettingsContent() {
                                 value="profile"
                                 className={TAB_TRIGGER}
                             >
-                                <UserRound aria-hidden="true" />
+                                <Icon icon={UserIcon} aria-hidden="true" />
                                 Profil
                             </TabsTrigger>
                             <TabsTrigger value="email" className={TAB_TRIGGER}>
-                                <Mail aria-hidden="true" />
+                                <Icon icon={Mail01Icon} aria-hidden="true" />
                                 Adresse e-mail
                             </TabsTrigger>
                             <TabsTrigger
                                 value="password"
                                 className={TAB_TRIGGER}
                             >
-                                <KeyRound aria-hidden="true" />
+                                <Icon icon={Key01Icon} aria-hidden="true" />
                                 Mot de passe
                             </TabsTrigger>
                             <TabsTrigger value="data" className={TAB_TRIGGER}>
-                                <ShieldCheck aria-hidden="true" />
+                                <Icon
+                                    icon={SecurityCheckIcon}
+                                    aria-hidden="true"
+                                />
                                 Mes données
                             </TabsTrigger>
                         </TabsList>
@@ -217,7 +224,10 @@ async function SettingsContent() {
                             <Button asChild variant="outline" className="w-fit">
                                 {/* An attachment: the page stays open. */}
                                 <a href="/account-data">
-                                    <Download aria-hidden="true" />
+                                    <Icon
+                                        icon={Download01Icon}
+                                        aria-hidden="true"
+                                    />
                                     Exporter mes données
                                 </a>
                             </Button>

@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CircleAlert } from "lucide-react";
 
 import { AuthHeading, AuthLayout } from "@/components/auth/auth-layout";
 import { AcceptInvitationForm } from "@/components/team/accept-invitation-form";
@@ -9,6 +8,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_DESCRIPTIONS, ROLE_LABELS } from "@/lib/api/types";
 import { checkInvitationToken } from "@/lib/team/api";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = {
     title: "Invitation",
@@ -49,7 +50,7 @@ async function InvitationContent({
             <>
                 <AuthHeading title="Invitation" />
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>
                         L&apos;invitation ne peut pas être ouverte pour le
                         moment. Réessayez plus tard.

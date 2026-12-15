@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CircleAlert } from "lucide-react";
 
 import { ActivationForm } from "@/components/auth/activation-form";
 import { AuthHeading, AuthLayout } from "@/components/auth/auth-layout";
@@ -9,6 +8,8 @@ import { ResendActivationForm } from "@/components/auth/resend-activation-form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 import { checkActivationToken } from "@/lib/auth/api";
+import { AlertCircleIcon } from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = {
     title: "Activation du compte",
@@ -49,7 +50,7 @@ async function ActivationContent({
             <>
                 <AuthHeading title="Activation du compte" />
                 <Alert variant="destructive">
-                    <CircleAlert aria-hidden="true" />
+                    <Icon icon={AlertCircleIcon} aria-hidden="true" />
                     <AlertDescription>
                         L&apos;activation est impossible pour le moment.
                         Réessayez plus tard.

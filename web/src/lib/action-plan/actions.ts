@@ -42,6 +42,10 @@ export async function saveAction(
         FIELDS.map((name) => [name, String(formData.get(name) ?? "").trim()]),
     );
 
+    // A new action that answers a report (US-20): the API closes the report.
+    const reportId = String(formData.get("reportId") ?? "");
+    if (actionId === null && reportId) body.reportId = reportId;
+
     const result =
         actionId === null
             ? await callApi<ActionDetail>("POST", "/api/actions", body)
