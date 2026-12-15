@@ -11,7 +11,10 @@ import {
     resumeIndex,
 } from "./questionnaire";
 
-vi.mock("@/lib/auth/session", () => ({ getSessionToken: vi.fn() }));
+vi.mock("@/lib/auth/session", () => ({
+    getSessionToken: vi.fn(),
+    clearOnboardingPending: vi.fn(),
+}));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next/navigation", () => ({
     redirect: vi.fn((url: string) => {

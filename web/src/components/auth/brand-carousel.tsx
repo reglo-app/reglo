@@ -10,26 +10,10 @@ import {
 } from "react";
 import Image from "next/image";
 
+import { LOGIN_SLIDES, type BrandSlide } from "@/lib/onboarding/steps";
 import { cn } from "@/lib/utils";
 import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
-
-// Texts measured to wrap the same way: 2 lines of title (the first one
-// almost full) and 2 full lines of description. Check again after a change.
-const SLIDES = [
-    {
-        title: "Toute votre QHSE au même endroit",
-        text: "Diagnostic, plan d'actions, justificatifs et formations : pilotez toute votre démarche depuis un seul outil.",
-    },
-    {
-        title: "Sachez exactement où vous en êtes",
-        text: "Un autodiagnostic guidé et un score par domaine pour identifier précisément vos actions prioritaires.",
-    },
-    {
-        title: "Gardez toujours un temps d'avance",
-        text: "Veille réglementaire et formations adaptées à votre activité : restez conforme sans y passer des heures.",
-    },
-] as const;
 
 const INTERVAL_MS = 6000;
 /** Horizontal distance (px) a swipe or drag needs to change slide. */
@@ -70,7 +54,17 @@ function usePrefersReducedMotion() {
  * Swipe (touch) and drag (mouse) change slide too; the bullets stay the
  * single-pointer alternative (WCAG 2.5.1).
  */
-export function BrandCarousel() {
+export function BrandCarousel({
+    slides = LOGIN_SLIDES,
+}: {
+    /**
+     * Messages, first one shown first (the onboarding passes the message of
+     * its step). Texts are measured to wrap the same way: 2 lines of title
+     * (the first one almost full) and 2 full lines of description. Check
+     * again after a change.
+     */
+    slides?: readonly BrandSlide[];
+} = {}) {
     const [{ current, leaving, direction, leavingOffset }, setSlides] =
         useState<SlideState>({
             current: 0,
@@ -91,13 +85,13 @@ export function BrandCarousel() {
 
     /** Bullet click: forward when the target is after the current slide. */
     function goTo(index: number) {
-        setSlides((slides) =>
-            index === slides.current
-                ? slides
+        setSlides((state) =>
+            index === state.current
+                ? state
                 : {
                       current: index,
-                      leaving: slides.current,
-                      direction: index > slides.current ? "next" : "previous",
+                      leaving: state.current,
+                      direction: index > state.current ? "next" : "previous",
                       leavingOffset: 0,
                   },
         );
@@ -105,9 +99,9 @@ export function BrandCarousel() {
 
     /** Swipe: one step, looping at both ends like the automatic rotation. */
     function step(delta: 1 | -1, offset: number) {
-        setSlides((slides) => ({
-            current: (slides.current + delta + SLIDES.length) % SLIDES.length,
-            leaving: slides.current,
+        setSlides((state) => ({
+            current: (state.current + delta + slides.length) % slides.length,
+            leaving: state.current,
             direction: delta === 1 ? "next" : "previous",
             leavingOffset: offset,
         }));
@@ -176,16 +170,16 @@ export function BrandCarousel() {
         if (!rotating) return;
         const id = window.setInterval(
             () =>
-                setSlides((slides) => ({
-                    current: (slides.current + 1) % SLIDES.length,
-                    leaving: slides.current,
+                setSlides((state) => ({
+                    current: (state.current + 1) % slides.length,
+                    leaving: state.current,
                     direction: "next",
                     leavingOffset: 0,
                 })),
             INTERVAL_MS,
         );
         return () => window.clearInterval(id);
-    }, [rotating]);
+    }, [rotating, slides.length]);
 
     return (
         <section
@@ -226,7 +220,7 @@ export function BrandCarousel() {
                 onPointerUp={handlePointerUp}
                 onPointerCancel={cancelDrag}
             >
-                {SLIDES.map((slide, index) => {
+                {slides.map((slide, index) => {
                     const active = index === current;
                     const isLeaving = animated && index === leaving;
                     const forward = direction === "next";
@@ -235,7 +229,7 @@ export function BrandCarousel() {
                             key={slide.title}
                             role="group"
                             aria-roledescription="diapositive"
-                            aria-label={`${index + 1} sur ${SLIDES.length}`}
+                            aria-label={`${index + 1} sur ${slides.length}`}
                             aria-hidden={!active}
                             inert={!active}
                             data-enter={
@@ -282,12 +276,12 @@ export function BrandCarousel() {
             </div>
 
             <div className="relative mt-7.5 flex items-center">
-                {SLIDES.map((slide, index) => (
+                {slides.map((slide, index) => (
                     <button
                         key={slide.title}
                         type="button"
                         onClick={() => goTo(index)}
-                        aria-label={`Afficher le message ${index + 1} sur ${SLIDES.length}`}
+                        aria-label={`Afficher le message ${index + 1} sur ${slides.length}`}
                         aria-current={index === current || undefined}
                         // The button follows the indicator width plus the same
                         // padding, so the visible gaps stay equal whether the
