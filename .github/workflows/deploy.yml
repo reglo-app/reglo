@@ -79,10 +79,13 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Copy compose file
+      - name: Copy compose file and scripts
         run: |
           scp -i ~/.ssh/deploy_key deploy/docker-compose.yml \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.TARGET_DIR }}/docker-compose.yml
+          # Backup and restore (TECH-04, see docs/backup.md)
+          scp -i ~/.ssh/deploy_key -p -r deploy/scripts \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.TARGET_DIR }}/
 
       - name: Deploy
         env:
