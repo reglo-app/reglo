@@ -205,6 +205,49 @@ describe("http api", () => {
         expect(onUnauthorized).toHaveBeenCalledOnce();
     });
 
+    it("opens the onboarding when the API refuses a page for it", async () => {
+        vi.stubGlobal(
+            "fetch",
+            vi
+                .fn()
+                .mockResolvedValue(
+                    Response.json(
+                        { error: "x", code: "onboarding_required" },
+                        { status: 403 },
+                    ),
+                ),
+        );
+        const onOnboardingRequired = vi.fn(() => {
+            throw new Error("redirected to /onboarding");
+        }) as unknown as ApiOptions["onOnboardingRequired"];
+
+        await expect(
+            httpApi({ onOnboardingRequired }).getActions(),
+        ).rejects.toThrow("redirected to /onboarding");
+        expect(onOnboardingRequired).toHaveBeenCalledOnce();
+    });
+
+    it("keeps a 403 for another reason as an error", async () => {
+        vi.stubGlobal(
+            "fetch",
+            vi
+                .fn()
+                .mockResolvedValue(
+                    Response.json(
+                        { error: "x", code: "forbidden" },
+                        { status: 403 },
+                    ),
+                ),
+        );
+        const onOnboardingRequired =
+            vi.fn() as unknown as ApiOptions["onOnboardingRequired"];
+
+        await expect(
+            httpApi({ onOnboardingRequired }).getInvitations(),
+        ).rejects.toBeInstanceOf(ApiError);
+        expect(onOnboardingRequired).not.toHaveBeenCalled();
+    });
+
     it("does not call the API without a session", async () => {
         const fetchMock = vi.fn();
         vi.stubGlobal("fetch", fetchMock);

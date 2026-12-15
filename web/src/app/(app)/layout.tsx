@@ -8,6 +8,7 @@ import {
 import { AppShell } from "@/components/shell/app-shell";
 import { CurrentNotifications } from "@/components/shell/current-notifications";
 import { NotificationsMenuSkeleton } from "@/components/shell/notifications-menu";
+import { OnboardingGate } from "@/components/onboarding/onboarding-gate";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
     return (
@@ -19,6 +20,10 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
                 showSpinner={false}
                 shadow={false}
             />
+            {/* New client: the onboarding comes first (see also proxy.ts). */}
+            <Suspense fallback={null}>
+                <OnboardingGate />
+            </Suspense>
             <AppShell
                 notifications={
                     <Suspense fallback={<NotificationsMenuSkeleton />}>
