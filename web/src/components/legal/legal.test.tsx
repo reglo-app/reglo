@@ -43,11 +43,25 @@ describe("legal pages", () => {
     });
 
     it("show what the team still has to give", () => {
+        render(<PrivacyPage />);
+
+        expect(
+            screen.getByText(/À compléter : service d'envoi des e-mails/),
+        ).toBeInTheDocument();
+    });
+
+    it("name the hosting provider and where the data is", () => {
         render(<LegalNoticePage />);
 
         expect(
-            screen.getByText(/À compléter : nom, adresse et téléphone/),
-        ).toBeInTheDocument();
+            screen.getByText(/Amazon Web Services EMEA SARL/),
+        ).toHaveTextContent("L-1855 Luxembourg");
+        expect(screen.getByText(/situés en France/)).toHaveTextContent(
+            "région AWS Europe (Paris)",
+        );
+        expect(
+            screen.getByRole("link", { name: "01 77 62 30 03" }),
+        ).toHaveAttribute("href", "tel:+33177623003");
     });
 
     it("lead to the self-service export and erasure", () => {

@@ -169,10 +169,10 @@ export default function PrivacyPage() {
                     </li>
                     <li>
                         Nos prestataires techniques, uniquement pour faire
-                        fonctionner le service :{" "}
+                        fonctionner le service : l&apos;hébergeur Amazon Web
+                        Services (serveurs en France, à Paris) et{" "}
                         <ToComplete>
-                            hébergeur et service d&apos;envoi des e-mails, avec
-                            leur pays
+                            service d&apos;envoi des e-mails, avec son pays
                         </ToComplete>
                     </li>
                 </LegalList>

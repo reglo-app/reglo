@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-    LegalLayout,
-    LegalSection,
-    ToComplete,
-} from "@/components/legal/legal-layout";
+import { LegalLayout, LegalSection } from "@/components/legal/legal-layout";
 import { CONTACT_EMAIL } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Mentions légales" };
@@ -27,9 +23,17 @@ export default function LegalNoticePage() {
 
             <LegalSection title="Hébergement">
                 <p>
-                    <ToComplete>
-                        nom, adresse et téléphone de l&apos;hébergeur du serveur
-                    </ToComplete>
+                    Amazon Web Services EMEA SARL, 38 avenue John F. Kennedy,
+                    L-1855 Luxembourg (registre du commerce de Luxembourg
+                    B186284).
+                </p>
+                <p>
+                    Les serveurs et les données de Réglo sont situés en France,
+                    dans la région AWS Europe (Paris).
+                </p>
+                <p>
+                    Téléphone : <a href="tel:+33177623003">01 77 62 30 03</a>{" "}
+                    (depuis l&apos;étranger : +33 1 77 62 30 03).
                 </p>
             </LegalSection>
 
