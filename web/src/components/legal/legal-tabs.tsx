@@ -22,7 +22,7 @@ const ICONS = {
 export function LegalTabs({ current }: { current: string }) {
     return (
         <nav aria-label="Informations légales">
-            <ul className="grid grid-cols-3 gap-1 sm:flex sm:justify-center">
+            <ul className="grid grid-cols-3 gap-1 sm:flex sm:justify-center md:justify-end">
                 {LEGAL_PAGES.map(({ href, label }) => {
                     const isCurrent = href === current;
                     return (

@@ -5,6 +5,13 @@ import Link from "next/link";
 import { LegalTabs } from "@/components/legal/legal-tabs";
 import { LegalToc, type TocEntry } from "@/components/legal/legal-toc";
 import { LEGAL_VERSION_DATE } from "@/lib/legal";
+import { cn } from "@/lib/utils";
+
+/**
+ * Width shared by the header and the page: the table of contents (15rem),
+ * the gap (3rem) and the text (48rem), plus the side padding.
+ */
+const COLUMNS = "mx-auto w-full max-w-[69rem] px-4 sm:px-6";
 
 /** "Qui y a accès ?" => "qui-y-a-acces": the anchor of a section. */
 export function sectionId(title: string): string {
@@ -47,39 +54,52 @@ export function LegalLayout({
             >
                 Aller au contenu
             </a>
-            {/* Same header as the back office: on a phone the tabs take
-                their own row, on large screens they are centered. */}
-            <header className="z-40 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-white px-4 py-3 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-                <Link
-                    href="/dashboard"
-                    className="flex min-h-10 items-center gap-2 justify-self-start rounded-md"
+            {/* Tabs styled like the back office. The logo lines up with the
+                table of contents, the tabs with the right edge of the text;
+                on a phone the tabs take their own row. */}
+            <header className="border-b border-border bg-white">
+                <div
+                    className={cn(
+                        COLUMNS,
+                        "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3",
+                    )}
                 >
-                    <Image
-                        src="/brand/reglo-symbol.png"
-                        alt="REGLO, retour à l'application"
-                        width={36}
-                        height={28}
-                    />
-                    <span
-                        aria-hidden="true"
-                        className="font-display text-2xl font-extrabold text-brand-teal"
+                    <Link
+                        href="/dashboard"
+                        className="flex min-h-10 items-center gap-2 justify-self-start rounded-md"
                     >
-                        REGLO
-                    </span>
-                </Link>
-                <div className="w-full lg:w-auto">
-                    <LegalTabs current={current} />
+                        <Image
+                            src="/brand/reglo-symbol.png"
+                            alt="REGLO, retour à l'application"
+                            width={36}
+                            height={28}
+                        />
+                        <span
+                            aria-hidden="true"
+                            className="font-display text-2xl font-extrabold text-brand-teal"
+                        >
+                            REGLO
+                        </span>
+                    </Link>
+                    <div className="w-full md:w-auto">
+                        <LegalTabs current={current} />
+                    </div>
                 </div>
             </header>
 
-            <div className="mx-auto grid w-full max-w-6xl flex-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-12">
+            <div
+                className={cn(
+                    COLUMNS,
+                    "grid flex-1 grid-cols-[minmax(0,1fr)] gap-8 py-8 lg:grid-cols-[15rem_minmax(0,48rem)] lg:gap-12 lg:py-12",
+                )}
+            >
                 <aside>
                     <LegalToc entries={tableOfContents(children)} />
                 </aside>
                 <main
                     id="legal-content"
                     tabIndex={-1}
-                    className="max-w-3xl outline-none lg:order-none"
+                    className="max-w-3xl outline-none"
                 >
                     <h1 className="font-display text-3xl font-extrabold text-ink">
                         {title}
