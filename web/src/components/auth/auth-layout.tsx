@@ -17,9 +17,7 @@ async function copyrightYear() {
  * Layout of the signed-out pages (login, account activation): brand panel
  * on the left on desktop, form panel on the right.
  */
-export async function AuthLayout({ children }: { children: ReactNode }) {
-    const year = await copyrightYear();
-
+export function AuthLayout({ children }: { children: ReactNode }) {
     return (
         <main className="grid min-h-full flex-1 bg-auth-panel lg:grid-cols-2">
             {/* Brand panel, desktop only. The right padding keeps the content
@@ -55,23 +53,34 @@ export async function AuthLayout({ children }: { children: ReactNode }) {
                     <div className="w-full max-w-sm">{children}</div>
                 </div>
 
-                {/* Same padding on both texts, so the separator sits in the
-                    middle. */}
-                <footer className="flex flex-col items-center gap-1 text-sm text-ink-muted">
-                    <div className="flex items-center justify-center gap-px">
-                        <span className="px-1">© {year} REGLO</span>
-                        <span aria-hidden="true">-</span>
-                        <a
-                            href={`mailto:${CONTACT_EMAIL}`}
-                            className="rounded-md px-1 py-1 transition-all duration-200 hover:text-brand-teal"
-                        >
-                            Contact
-                        </a>
-                    </div>
-                    <LegalLinks />
-                </footer>
+                <AuthFooter />
             </div>
         </main>
+    );
+}
+
+/**
+ * Copyright, contact and legal links at the bottom of the signed-out pages
+ * and of the onboarding. Same padding on both texts, so the separator sits
+ * in the middle.
+ */
+export async function AuthFooter() {
+    const year = await copyrightYear();
+
+    return (
+        <footer className="flex flex-col items-center gap-1 text-sm text-ink-muted">
+            <div className="flex items-center justify-center gap-px">
+                <span className="px-1">© {year} REGLO</span>
+                <span aria-hidden="true">-</span>
+                <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="rounded-md px-1 py-1 transition-all duration-200 hover:text-brand-teal"
+                >
+                    Contact
+                </a>
+            </div>
+            <LegalLinks />
+        </footer>
     );
 }
 

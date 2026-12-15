@@ -5,6 +5,11 @@ import { LEGAL_PATHS } from "@/lib/legal";
 // Same value as SESSION_COOKIE in lib/auth/session.ts (that module uses
 // next/headers, which the proxy cannot import).
 const SESSION_COOKIE = "reglo_session";
+// Same value as ONBOARDING_COOKIE in lib/auth/session.ts.
+const ONBOARDING_COOKIE = "reglo_onboarding";
+
+/** The onboarding of a new client and its steps (route group (onboarding)). */
+const ONBOARDING_PATH = "/onboarding";
 
 /** Pages reachable without being signed in. */
 const PUBLIC_PATHS = ["/login", "/forgot-password"];
@@ -53,6 +58,16 @@ export function proxy(request: NextRequest) {
 
     if (isSignedIn && isPublic) {
         return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
+
+    // New client: nothing but the onboarding until the first diagnostic is
+    // submitted. The (app) layout checks it again with the API, which
+    // refuses the other routes anyway.
+    const isOnboarding =
+        pathname === ONBOARDING_PATH ||
+        pathname.startsWith(`${ONBOARDING_PATH}/`);
+    if (isSignedIn && request.cookies.has(ONBOARDING_COOKIE) && !isOnboarding) {
+        return NextResponse.redirect(new URL(ONBOARDING_PATH, request.url));
     }
 
     return NextResponse.next();
