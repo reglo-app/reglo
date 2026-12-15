@@ -20,6 +20,48 @@ test.describe("legal pages", () => {
         });
     }
 
+    test("the table of contents leads to a section", async ({ page }) => {
+        await page.goto("/confidentialite");
+        const toc = page.getByRole("navigation", { name: "Sommaire" });
+
+        await toc.getByRole("link", { name: "Vos droits" }).click();
+
+        await expect(page).toHaveURL(/#vos-droits$/);
+        await expect(
+            page.getByRole("heading", { level: 2, name: "Vos droits" }),
+        ).toBeInViewport();
+        await expect(
+            toc.getByRole("link", { name: "Vos droits" }),
+        ).toHaveAttribute("aria-current", "location");
+    });
+
+    test("on a phone, the tabs fit and the table of contents folds", async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width: 375, height: 812 });
+        await page.goto("/charte-utilisation");
+
+        const tabs = page.getByRole("navigation", {
+            name: "Informations légales",
+        });
+        for (const label of ["Mentions légales", "Confidentialité"]) {
+            await expect(tabs.getByRole("link", { name: label })).toBeVisible();
+        }
+        expect(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(375);
+
+        await page.getByText("Sommaire").click();
+        await page
+            .getByRole("navigation", { name: "Sommaire" })
+            .getByRole("link", { name: "Bon usage" })
+            .click();
+        await expect(page).toHaveURL(/#bon-usage$/);
+        await expect(
+            page.getByRole("heading", { level: 2, name: "Bon usage" }),
+        ).toBeInViewport();
+    });
+
     test.describe("signed out", () => {
         test.use({ storageState: { cookies: [], origins: [] } });
 
