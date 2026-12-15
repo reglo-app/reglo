@@ -23,13 +23,11 @@ export default function LegalNoticePage() {
 
             <LegalSection title="Hébergement">
                 <p>
-                    Amazon Web Services EMEA SARL, 38 avenue John F. Kennedy,
-                    L-1855 Luxembourg (registre du commerce de Luxembourg
-                    B186284).
+                    LWS (Ligne Web Services), SAS, 10 rue Penthièvre, 75008
+                    Paris (RCS Paris B 851 993 683).
                 </p>
                 <p>
-                    Les serveurs et les données de Réglo sont situés en France,
-                    dans la région AWS Europe (Paris).
+                    Les serveurs et les données de Réglo sont situés en France.
                 </p>
                 <p>
                     Téléphone : <a href="tel:+33177623003">01 77 62 30 03</a>{" "}

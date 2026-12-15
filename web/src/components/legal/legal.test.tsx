@@ -54,11 +54,12 @@ describe("legal pages", () => {
         render(<LegalNoticePage />);
 
         expect(
-            screen.getByText(/Amazon Web Services EMEA SARL/),
-        ).toHaveTextContent("L-1855 Luxembourg");
-        expect(screen.getByText(/situés en France/)).toHaveTextContent(
-            "région AWS Europe (Paris)",
-        );
+            screen.getByText(/LWS \(Ligne Web Services\)/),
+        ).toHaveTextContent("10 rue Penthièvre, 75008 Paris");
+        expect(
+            screen.getByText(/Les serveurs et les données de Réglo/),
+        ).toHaveTextContent("situés en France.");
+        expect(screen.queryByText(/Amazon|AWS/)).not.toBeInTheDocument();
         expect(
             screen.getByRole("link", { name: "01 77 62 30 03" }),
         ).toHaveAttribute("href", "tel:+33177623003");
