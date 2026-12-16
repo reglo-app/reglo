@@ -1,7 +1,23 @@
 import type { NextConfig } from "next";
 
+import {
+    commonSecurityHeaders,
+    PAGE_SOURCE,
+    pageSecurityHeaders,
+} from "./src/lib/security-headers";
+
+const dev = process.env.NODE_ENV !== "production";
+
 const nextConfig: NextConfig = {
     output: "standalone",
+    // CYB-02: no "X-Powered-By: Next.js" header (do not reveal the stack)
+    poweredByHeader: false,
+    async headers() {
+        return [
+            { source: "/:path*", headers: commonSecurityHeaders() },
+            { source: PAGE_SOURCE, headers: pageSecurityHeaders(dev) },
+        ];
+    },
     cacheComponents: true,
     partialPrefetching: true,
     experimental: {

@@ -7,8 +7,10 @@ COPY docker/php/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+# CYB-02: no "Server: FrankenPHP Caddy" header (do not reveal the stack)
 ENV APP_ENV=prod \
     SERVER_NAME=:80 \
+    CADDY_SERVER_EXTRA_DIRECTIVES="header -Server" \
     COMPOSER_ALLOW_SUPERUSER=1
 
 WORKDIR /app
