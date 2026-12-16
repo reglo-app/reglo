@@ -1,8 +1,16 @@
 import { API_INTERNAL_URL } from "@/lib/api/internal-url";
 
 export type LoginResult =
-    /** platformAdmin: REGLO team, who land on the back office. */
-    | { status: "success"; token: string; platformAdmin: boolean }
+    /**
+     * platformAdmin: REGLO team, who land on the back office.
+     * onboardingPending: new client, who land on the onboarding.
+     */
+    | {
+          status: "success";
+          token: string;
+          platformAdmin: boolean;
+          onboardingPending: boolean;
+      }
     | { status: "invalid" }
     | { status: "throttled" }
     | { status: "unavailable" };
@@ -40,6 +48,7 @@ export async function requestAccessToken(
     const body = (await response.json().catch(() => null)) as {
         token?: unknown;
         platformAdmin?: unknown;
+        onboardingPending?: unknown;
     } | null;
 
     return typeof body?.token === "string"
@@ -47,6 +56,7 @@ export async function requestAccessToken(
               status: "success",
               token: body.token,
               platformAdmin: body.platformAdmin === true,
+              onboardingPending: body.onboardingPending === true,
           }
         : { status: "unavailable" };
 }

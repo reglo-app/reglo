@@ -4,6 +4,7 @@ namespace App\Diagnostic;
 
 use App\Entity\Diagnostic;
 use App\Pdf\PdfRenderer;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * The summary of a submitted diagnostic as a PDF (US-07), with the content
@@ -18,6 +19,8 @@ final class DiagnosticReport
     public function __construct(
         private readonly PdfRenderer $renderer,
         private readonly Questionnaire $questionnaire,
+        #[Autowire(env: 'APP_WEB_URL')]
+        private readonly string $webUrl,
     ) {
     }
 
@@ -92,6 +95,8 @@ final class DiagnosticReport
             'questionnaireVersion' => $diagnostic->getQuestionnaireVersion(),
             'algoVersion' => \is_string($score['algoVersion'] ?? null) ? $score['algoVersion'] : null,
             'logo' => $this->renderer->logo(),
+            // US-08: the full notice on how the score is computed
+            'methodUrl' => rtrim($this->webUrl, '/').'/diagnostic/methode',
         ];
     }
 

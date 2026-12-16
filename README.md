@@ -111,7 +111,7 @@ curl -X POST http://localhost:8000/api/auth/login \
 # {"token": "..."}
 
 curl http://localhost:8000/api/auth/me -H 'Authorization: Bearer <token>'
-# {"id": "1", "email": "...", "firstName": "Jeanne", "lastName": "Martin", "role": "admin", "organization": {"id": "1", "name": "Acme SAS"}}
+# {"id": "1", "email": "...", "firstName": "Jeanne", "lastName": "Martin", "role": "admin", "organization": {"id": "1", "name": "Acme SAS", "sector": "industry", "headcount": "10_49", "siteCount": "1", "onboardingCompleted": true}}
 
 curl -X POST http://localhost:8000/api/auth/logout -H 'Authorization: Bearer <token>'
 # 204: the token no longer works
@@ -130,7 +130,7 @@ Every user, readers included, has a "Mes données" tab in "Mon profil" (US-04):
 These two processings belong in the processing register (CYB-05).
 
 ### Legal pages
-`/mentions-legales`, `/confidentialite` and `/charte-utilisation` are public, signed in or not (`LEGAL_PATHS` in `web/src/lib/legal.ts`). They are linked from the footer of the signed-out pages, the user menu ("Informations légales") and the "Mes données" tab. The texts are provisional: the privacy policy and the charter come from the drafts of the data team (`data-service/docs/10` and `11`), limited to what the application really does. What the team still has to give (hosting provider, e-mail provider, retention periods) is shown on the page as "À compléter". Change `LEGAL_VERSION_DATE` with the texts.
+`/mentions-legales`, `/confidentialite` and `/charte-utilisation` are public, signed in or not (`LEGAL_PATHS` in `web/src/lib/legal.ts`). They are linked from the footer of the signed-out pages, the user menu ("Informations légales") and the "Mes données" tab. The texts are provisional: the privacy policy and the charter come from the drafts of the data team (`data-service/docs/10` and `11`), limited to what the application really does. The hosting provider is LWS (Ligne Web Services), servers in France. What the team still has to give (e-mail provider, retention periods) is shown on the page as "À compléter". Change `LEGAL_VERSION_DATE` with the texts.
 
 ### Mock data
 Features whose API endpoints do not exist yet still use the data of `web/src/lib/api/mocks.ts`. `API_MOCKS` (see `.env.example`) lists them; by default `dashboard`, while the signed-in user (`me`) comes from the API. The dashboard only keeps the mock base of its summary: its score, actions, documents to renew and regulatory watch are real. The QHSE pillar pages (`/domains/{key}`) are built from the real diagnostic, action plan, documents to renew and regulatory watch. It is read by the server at runtime. The Playwright tests start their own server with `API_MOCKS=all` on port 3100.
@@ -153,6 +153,15 @@ Every demo account has the same password. The command only touches "Atelier Dém
 The questionnaire of the diagnostic (US-05) is `api/config/questionnaire/qhse-v1.json`, in the format of the data service (`data-service/service/reglo_data/questionnaire_example.json`, checked by its `validate_questionnaire()`). The current one is **provisional**: replace the file with the one of DATA-01, no code change needed. Its `version` is stored on each diagnostic.
 
 Each organization has at most one draft, shared by its members and saved answer by answer (`PUT /api/diagnostics/current/answers`); `POST /api/diagnostics/current/submit` validates it once every mandatory question is answered. Readers only consult.
+
+## Onboarding of a new organization
+An organization created by the back office or `app:create-organization` starts with `onboarding_pending = true` (organizations that already existed are not affected). Its first administrator goes through four steps on `/onboarding` before anything else: welcome, profile of the organization (`PATCH /api/organization`: name, sector, headcount, number of sites; administrators only), the QHSE diagnostic and the score. Submitting the first diagnostic ends the onboarding (`onboarding_completed_at`).
+
+Until then the API refuses everything else (`OnboardingGateListener`):
+- to the administrators, with 403 `onboarding_required`, except the routes of the four steps;
+- to the members and readers, with 403 `onboarding_pending`: they only keep their own account (`/api/auth/*`, `/api/me/*`) and `GET /api/organization`. The web app shows them `/onboarding/attente` until the diagnostic is validated.
+
+The login answer carries `onboardingPending`; the web app keeps it in the `reglo_onboarding` cookie and `proxy.ts` sends every page to `/onboarding` while it is set. The cookie only saves a round trip: the API decides, and a 403 `onboarding_*` sends the user back to the onboarding.
 
 ## Documents to renew
 
