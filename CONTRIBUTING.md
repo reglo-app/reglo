@@ -141,23 +141,51 @@ One organization = one client company. A user must never read or write the data 
 
 ## 6. Continuous integration
 
-Every PR runs two workflows. Both must pass before merging, and the branch must be up to date with its target (use **Update branch** on the PR if needed).
+Every PR runs the workflows below. `API checks` and `Web checks` must pass before merging, and the branch must be up to date with its target (use **Update branch** on the PR if needed).
 
 | Check | What it runs |
 |---|---|
-| `API checks` | PHP-CS-Fixer, PHPStan, PHPUnit |
-| `Web checks` | Prettier, ESLint, Vitest, build, Playwright |
+| `API checks` | `composer audit`, PHP-CS-Fixer, PHPStan, PHPUnit |
+| `Web checks` | `npm audit`, Prettier, ESLint, Vitest, build, Playwright |
+| `Data service checks` | `pip-audit`, pytest, Docker build |
+| `Image scan (api / data / web)` | Trivy on the production images, only when an image or its dependencies change |
 
 The merge is blocked while a check is running or red, for everyone. Repository admins can skip the review requirement, but must never merge on a red CI.
+
+### Dependency scans
+
+Known vulnerabilities in our dependencies are checked automatically (CYB-03):
+
+| Where | Tool | Fails on |
+|---|---|---|
+| API CI | `composer audit` | a high or critical advisory |
+| Web CI | `npm audit --audit-level=high` | a high or critical advisory |
+| Data CI | `pip-audit` | any advisory |
+| Docker images (PR, every Monday, before each deploy) | Trivy | a critical vulnerability that has a fix |
+
+The Trivy report of each image (high and critical findings) is kept as an artifact of the run. A failing scan before a deploy stops the deploy.
+
+**Dependabot** opens pull requests every Monday against `develop`, one per ecosystem (Composer, npm, pip, Docker base images, GitHub Actions), and a security update as soon as an advisory is published. Review them like any other PR: CI green, read the changelog for anything unusual, squash and merge. Major versions come as separate PRs: test them more carefully.
+
+**When a scan fails:**
+
+1. Update the package (`composer update <package>`, `npm audit fix`, new version in `requirements.txt`, newer base image). This is the normal answer.
+2. If no fixed version exists yet, or the update breaks the application, ask the cyber referent (Florian) whether the vulnerability can be accepted for now. It can only be accepted if it does not affect us (the vulnerable code is not used, or not reachable by a user).
+3. An accepted vulnerability is written down with its reason, the person who decided and a review date of at most one month:
+   - Trivy: in `.trivyignore` (comment lines above the identifier).
+   - Composer: in `api/composer.json`, `config.audit.ignore`, with the reason as the value.
+   - npm and pip: there is no ignore file in the CI command. Change the command in the workflow with a comment (`pip-audit --ignore-vuln <id>`), in the same PR.
+4. At the review date, update or extend the exception with a new reason. Never leave an expired exception.
 
 ## 7. Deployment and releases
 
 ### How it works
 Deployment is automatic, with the **Deploy** workflow (GitHub Actions):
 
-1. Docker images of the API and the web app are built and pushed to GitHub Container Registry, tagged with the commit SHA.
-2. The compose file is copied to the server, the new images are pulled and the services restarted.
-3. Doctrine migrations are run (`doctrine:migrations:migrate`).
+1. Docker images of the API, the data service and the web app are built and pushed to GitHub Container Registry, tagged with the commit SHA.
+2. The images are scanned with Trivy (see "Dependency scans"). A fixable critical vulnerability stops the deployment.
+3. The compose file is copied to the server, the new images are pulled and the services restarted.
+4. Doctrine migrations are run (`doctrine:migrations:migrate`).
 
 | Event | Result |
 |---|---|
@@ -226,7 +254,7 @@ reglo/
   web/            Frontend: Next.js (TypeScript)
   data-service/   Data service: Python / FastAPI and other data tools
   deploy/         Compose files used on the server (pre-production and production, Adminer)
-  .github/        CI and deploy workflows, CODEOWNERS, PR template
+  .github/        CI, security and deploy workflows, Dependabot, CODEOWNERS, PR template
 ```
 
 Each application has a development `Dockerfile` (used by `docker-compose.yml`) and a `Dockerfile.prod` (used for deployment).

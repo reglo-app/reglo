@@ -1,0 +1,67 @@
+name: Security
+
+# CYB-03: scan the production Docker images for known vulnerabilities.
+# Runs on pull requests that change an image or its dependencies, every
+# Monday (new advisories appear without any code change) and on demand.
+# The deploy workflow runs the same scan on the images it deploys.
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - api/Dockerfile.prod
+      - api/composer.lock
+      - web/Dockerfile.prod
+      - web/package-lock.json
+      - data-service/service/Dockerfile
+      - data-service/service/requirements.txt
+      - .trivyignore
+      - .github/scripts/scan-image.sh
+      - .github/workflows/security.yml
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  images:
+    name: Image scan (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: api
+            context: api
+            file: api/Dockerfile.prod
+          - name: data
+            context: data-service/service
+            file: data-service/service/Dockerfile
+          - name: web
+            context: web
+            file: web/Dockerfile.prod
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          load: true
+          tags: reglo-${{ matrix.name }}:scan
+          cache-from: type=gha,scope=${{ matrix.name }}
+
+      - name: Scan image
+        run: .github/scripts/scan-image.sh reglo-${{ matrix.name }}:scan trivy-${{ matrix.name }}.txt
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-${{ matrix.name }}
+          path: trivy-${{ matrix.name }}.txt
+          if-no-files-found: ignore

@@ -44,6 +44,11 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      # CYB-03: known vulnerabilities in the PHP packages (high and critical
+      # fail the build). See "Dependency scans" in CONTRIBUTING.md.
+      - name: Dependency audit
+        run: composer audit --locked --abandoned=report --ignore-severity=low --ignore-severity=medium
+
       - name: PHP-CS-Fixer
         run: vendor/bin/php-cs-fixer fix --dry-run --diff
 

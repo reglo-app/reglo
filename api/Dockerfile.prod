@@ -1,5 +1,11 @@
 FROM dunglas/frankenphp:1-php8.3
 
+# Security updates of the Debian base image published after its release
+# (CYB-03: the image scan fails on a fixable critical vulnerability).
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 # gd: re-encodes uploaded profile photos (JPEG, PNG and WebP)
 RUN install-php-extensions intl pdo_pgsql zip opcache gd
 

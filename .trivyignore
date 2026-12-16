@@ -1,0 +1,8 @@
+# CYB-03: vulnerabilities accepted on purpose in the Docker image scan.
+# Only add one when it cannot be fixed now, never to make a build pass.
+# Each entry needs a reason, the person who decided and a review date
+# (see "Dependency scans" in CONTRIBUTING.md). Example:
+#
+# # Not reachable: we never parse untrusted XML. Decided by Florian.
+# # Review by 2027-01-31.
+# CVE-2026-00000
