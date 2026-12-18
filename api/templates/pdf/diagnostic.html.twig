@@ -109,7 +109,7 @@
         <h3 style="margin-top: 0;">Comment le score est calculé</h3>
         <p>Chaque réponse reçoit une note de 0 à 100. Les notes sont regroupées par thématique, puis par domaine, puis en un score global, avec les pondérations du questionnaire. Les questions « non concernées » sont exclues du calcul. Une question qui demande une preuve est limitée à 50 sans justificatif.</p>
         <p>Niveaux de maturité : moins de 25 Initial, moins de 50 En structuration, moins de 75 Maîtrisé, 75 et plus Exemplaire.</p>
-        <p class="muted" style="margin: 0;">Questionnaire {{ questionnaireVersion }}{% if algoVersion %} · méthode de calcul {{ algoVersion }}{% endif %}. Le détail de la méthode est disponible dans l'application REGLO.</p>
+        <p class="muted" style="margin: 0;">Questionnaire {{ questionnaireVersion }}{% if algoVersion %} · méthode de calcul {{ algoVersion }}{% endif %}. Le détail de la méthode : « Comment est calculé mon score ? » dans l'application REGLO, <a href="{{ methodUrl }}">{{ methodUrl }}</a>.</p>
     </div>
 </body>
 </html>

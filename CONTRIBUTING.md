@@ -122,7 +122,7 @@ Optional scope: `feat(api): add organization endpoint`, `fix(web): correct score
 
 - One PR = one user story (or one small task). Keep it small and easy to review.
 - The PR must link its user story (`Closes #12`).
-- Tests are added or updated with the code.
+- Tests are added or updated with the code: what to test, with which tool, and the Definition of Done are in [`docs/test-plan.md`](docs/test-plan.md).
 - Lint and tests must pass locally before pushing.
 - Never commit secrets, passwords, tokens or `.env` files. Use `.env.example` for variable names only.
 - Database changes go through Doctrine migrations (see section 7).
