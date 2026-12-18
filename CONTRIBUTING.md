@@ -218,6 +218,9 @@ If a release breaks production, redeploy the previous version:
 
 Database migrations are not rolled back automatically: ask the team before rolling back a release that contains one.
 
+### Backups and restore
+The database, the uploaded files and the regulatory watch of each environment are backed up every night by `deploy/scripts/backup.sh`. Setup on the server and restore procedure: [docs/backup.md](docs/backup.md).
+
 ## 8. Project structure
 
 ```
@@ -225,7 +228,7 @@ reglo/
   api/            Backend: Symfony + API Platform (PHP)
   web/            Frontend: Next.js (TypeScript)
   data-service/   Data service: Python / FastAPI and other data tools
-  deploy/         Compose files used on the server (pre-production and production, Adminer)
+  deploy/         Compose files used on the server (pre-production and production, Adminer), backup scripts
   .github/        CI and deploy workflows, CODEOWNERS, PR template
 ```
 
