@@ -27,6 +27,11 @@ services:
       MAILER_DSN: ${MAILER_DSN}
       MAILER_FROM: ${MAILER_FROM}
       APP_WEB_URL: ${APP_WEB_URL}
+      # CYB-02: the browser only calls the API from the same origin (Caddy
+      # routes /api to it), so no other origin is allowed. This pattern
+      # matches no origin (the default in api/.env allows localhost). "$$"
+      # is how Compose writes a single "$".
+      CORS_ALLOW_ORIGIN: "^$$"
       # Score of the diagnostic (US-06): the data service of this environment
       DATA_SERVICE_URL: http://data:8000
       DATA_SERVICE_TOKEN: ${DATA_SERVICE_TOKEN:?Set DATA_SERVICE_TOKEN in .env}

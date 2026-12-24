@@ -266,6 +266,8 @@ final class DocumentControllerTest extends ProfileTestCase
         self::assertResponseHeaderSame('Content-Type', $type);
         self::assertResponseHeaderSame('X-Content-Type-Options', 'nosniff');
         self::assertResponseHeaderSame('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'");
+        // CYB-02: the preview is framed by the web app, never by another site
+        self::assertResponseHeaderSame('X-Frame-Options', 'SAMEORIGIN');
         self::assertStringStartsWith('inline;', (string) $this->client->getResponse()->headers->get('Content-Disposition'));
         self::assertStringContainsString('no-store', (string) $this->client->getResponse()->headers->get('Cache-Control'));
     }

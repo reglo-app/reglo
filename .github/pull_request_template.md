@@ -12,7 +12,8 @@ Trello card:
 
 ## Checklist
 - [ ] Acceptance criteria of the user story are met
-- [ ] Tests added or updated
+- [ ] Tests added or updated: unit tests, an API integration test per new endpoint, an E2E test if a critical journey changed (see `docs/test-plan.md`)
+- [ ] Error and permission cases tested, not only the happy path
 - [ ] Isolation tested: new organization data uses `OrganizationOwnedInterface` and is in `TenantIsolationTest` (or not applicable)
 - [ ] Lint and tests pass locally
 - [ ] No secret or sensitive data in the code
