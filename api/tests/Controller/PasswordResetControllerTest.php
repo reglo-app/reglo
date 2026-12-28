@@ -3,6 +3,7 @@
 namespace App\Tests\Controller;
 
 use App\Controller\PasswordResetController;
+use App\Security\LoginRateLimiter;
 use App\Security\PasswordPolicy;
 use Symfony\Component\Mime\Email;
 
@@ -85,6 +86,22 @@ final class PasswordResetControllerTest extends ProfileTestCase
         self::assertFalse($this->isTokenValid($this->token));
         $this->client->jsonRequest('POST', '/api/auth/login', ['email' => self::EMAIL, 'password' => self::PASSWORD]);
         self::assertResponseStatusCodeSame(401);
+        $this->client->jsonRequest('POST', '/api/auth/login', ['email' => self::EMAIL, 'password' => self::NEW_PASSWORD]);
+        self::assertResponseIsSuccessful();
+    }
+
+    public function testANewPasswordLiftsTheBlockOfTheLogin(): void
+    {
+        for ($i = 0; $i < LoginRateLimiter::MAX_FAILURES; ++$i) {
+            $this->client->jsonRequest('POST', '/api/auth/login', ['email' => self::EMAIL, 'password' => 'wrong-password-123']);
+        }
+        $this->client->jsonRequest('POST', '/api/auth/login', ['email' => self::EMAIL, 'password' => self::PASSWORD]);
+        self::assertResponseStatusCodeSame(429);
+
+        $token = $this->requestLink();
+        $this->client->jsonRequest('POST', '/api/password/reset', ['token' => $token, 'password' => self::NEW_PASSWORD]);
+        self::assertResponseStatusCodeSame(204);
+
         $this->client->jsonRequest('POST', '/api/auth/login', ['email' => self::EMAIL, 'password' => self::NEW_PASSWORD]);
         self::assertResponseIsSuccessful();
     }
