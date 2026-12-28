@@ -192,6 +192,15 @@ The training catalog (US-13) is `api/config/trainings/catalog.json`: courses (ti
 - `GET /api/trainings` (filters `domain`, `access=free|paid`) and `GET /api/trainings/{id}`: a paid course gives its description and program, never the content of its lessons (no payment in the MVP).
 - `PUT|DELETE /api/me/trainings/{course}/lessons/{lesson}` marks a lesson as done, or no longer done. The progress is personal, so readers can follow trainings too. It is deleted with the account and part of the data export.
 
+## Installed app (PWA)
+
+The web app can be installed on a phone or a computer (`web/src/app/manifest.ts`, icons in `web/public/icons`). It needs HTTPS: use preprod or production.
+
+- **Android (Chrome):** menu, then "Installer l'application" (or "Ajouter à l'écran d'accueil").
+- **iPhone / iPad (Safari):** share button, then "Sur l'écran d'accueil".
+
+The service worker (`web/public/sw.js`, registered in production only) shows `offline.html` when there is no network. It never stores a page, a document or an API answer: the data of an organization must not stay on the device after signing out. Change the cache version in `sw.js` after an edit of `offline.html`.
+
 ## Database
 
 PostgreSQL 16, one separate database per environment. The schema only changes through Doctrine migrations (run automatically on each deployment, by hand in local).

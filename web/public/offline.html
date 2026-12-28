@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+    Shown by the service worker (sw.js) when there is no network. It must work
+    alone: no script, no font, no style sheet. The colours are those of
+    src/app/theme.css. Change the cache version in sw.js after an edit.
+-->
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#eaf3ef" />
+        <title>Hors connexion · REGLO</title>
+        <style>
+            body {
+                box-sizing: border-box;
+                display: flex;
+                min-height: 100vh;
+                min-height: 100dvh;
+                margin: 0;
+                padding: 24px;
+                align-items: center;
+                justify-content: center;
+                background: #ffffff;
+                color: #0b3e3f;
+                font-family: system-ui, sans-serif;
+                line-height: 1.5;
+                text-align: center;
+            }
+            main {
+                max-width: 360px;
+            }
+            h1 {
+                margin: 24px 0 8px;
+                font-size: 24px;
+                line-height: 1.25;
+            }
+            p {
+                margin: 0 0 24px;
+                color: #4a6665;
+            }
+            a {
+                display: inline-block;
+                padding: 12px 24px;
+                border-radius: 8px;
+                background: #0b3e3f;
+                color: #ffffff;
+                font-weight: 600;
+                text-decoration: none;
+            }
+            a:focus-visible {
+                outline: 3px solid #1f5f9e;
+                outline-offset: 3px;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <img
+                src="/brand/reglo-symbol.png"
+                alt="REGLO"
+                width="96"
+                height="74"
+            />
+            <h1>Vous êtes hors connexion</h1>
+            <p>
+                REGLO a besoin d’Internet pour afficher vos données. Vérifiez
+                votre connexion, puis réessayez.
+            </p>
+            <!-- Empty address: reloads the page the user asked for. -->
+            <a href="">Réessayer</a>
+        </main>
+    </body>
+</html>
