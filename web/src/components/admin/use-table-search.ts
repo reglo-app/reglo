@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 
-import { normalize, PAGE_SIZE } from "@/components/team/member-table";
+import { PAGE_SIZE } from "@/components/team/member-table";
+import { normalizeText } from "@/lib/search/normalize";
 
 /** Search in the browser and pages of PAGE_SIZE, for a back office table. */
 export function useTableSearch<T>(items: T[], toText: (item: T) => string) {
@@ -10,9 +11,11 @@ export function useTableSearch<T>(items: T[], toText: (item: T) => string) {
     const [page, setPage] = useState(1);
 
     const found = useMemo(() => {
-        const words = normalize(query.trim());
+        const words = normalizeText(query.trim());
         return words
-            ? items.filter((item) => normalize(toText(item)).includes(words))
+            ? items.filter((item) =>
+                  normalizeText(toText(item)).includes(words),
+              )
             : items;
     }, [items, query, toText]);
 
