@@ -76,8 +76,10 @@ Test names are shortened: `Auth::LoginWithWrongPasswordReturnsGenericError` mean
 | US02-5 | Signed out | Open a private page | Redirected to the login page | P | `login.spec.ts › a private page redirects to the login page` |
 | US02-6 | Database access | Read the stored token | Only a hash is stored, the hash is not a valid token | P | `Auth::TokenIsStoredHashed`, `Auth::MeWithTheStoredHashInsteadOfTheTokenIsUnauthorized` |
 | US02-7 | Forgotten password | Ask a reset link, set a new password | Same answer whether the account exists or not; the new password works | N/E | `PasswordReset::TheAnswerIsTheSameWhenNoEmailIsSent`, `PasswordReset::ANewPasswordReplacesTheOldOneAndClosesEverySession`, `password-reset.spec.ts` |
+| US02-8 | Active account | Fail the login 5 times in a row, then use the right password; same with an unknown e-mail | Blocked with the same message in both cases, for 1, then 5, then 15 minutes; the other accounts still log in | E | `Auth::AnAddressIsBlockedAfterFiveFailuresInARow`, `Auth::AnUnknownAddressIsBlockedInTheSameWay`, `Auth::TheBlockGetsLonger`, `Auth::ASuccessfulLoginForgetsTheFailures` |
+| US02-9 | Login blocked | Set a new password from the reset link | The new password works at once | N | `PasswordReset::ANewPasswordLiftsTheBlockOfTheLogin` |
 
-**Known gap**: the card asks for a protection against brute force. Login throttling was removed by a team decision (PR #36, "remove login throttling per ip"), so no test covers it today. US-02 stays in review until this is confirmed or rescheduled.
+**Known gap**: the limit is per e-mail address only. The login goes through the Next.js server, so the API does not see the IP of the user: a few passwords tried on many addresses are not limited.
 
 ### US-03 – Invitation of collaborators (Must)
 
