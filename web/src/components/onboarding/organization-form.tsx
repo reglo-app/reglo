@@ -71,8 +71,8 @@ export function OrganizationForm({
                         Parlez-nous de votre organisation
                     </h1>
                     <p className="text-ink-muted lg:text-lg lg:leading-7">
-                        Ces informations restent modifiables à tout moment dans
-                        les paramètres.
+                        Quatre informations sur votre entreprise, avant de
+                        passer au diagnostic.
                     </p>
                 </div>
 

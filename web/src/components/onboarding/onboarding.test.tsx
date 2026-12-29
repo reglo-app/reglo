@@ -64,7 +64,7 @@ describe("OnboardingFrame", () => {
         const visible = screen
             .getAllByRole("group", { hidden: true })
             .find((slide) => slide.getAttribute("aria-hidden") === "false");
-        expect(visible).toHaveTextContent("Un diagnostic à votre mesure");
+        expect(visible).toHaveTextContent("D'abord, votre organisation");
     });
 
     it("shows no step on the waiting page of the members", () => {

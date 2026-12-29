@@ -60,7 +60,7 @@ export const LOGIN_SLIDES: readonly BrandSlide[] = [
     },
     {
         title: "Gardez toujours un temps d'avance",
-        text: "Veille réglementaire et formations adaptées à votre activité : restez conforme sans y passer des heures.",
+        text: "Une veille réglementaire mise à jour chaque jour et des formations courtes, sans y passer des heures.",
     },
 ];
 
@@ -68,8 +68,8 @@ export const LOGIN_SLIDES: readonly BrandSlide[] = [
 const STEP_SLIDES: readonly BrandSlide[] = [
     LOGIN_SLIDES[0],
     {
-        title: "Un diagnostic à votre mesure",
-        text: "Votre secteur et votre effectif adaptent les questions, les formations et la veille réglementaire à votre activité.",
+        title: "D'abord, votre organisation",
+        text: "Quelques informations sur votre entreprise, puis le diagnostic et votre score.",
     },
     LOGIN_SLIDES[1],
     LOGIN_SLIDES[2],

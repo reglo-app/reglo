@@ -37,6 +37,9 @@ security:
                 password_path: password
                 success_handler: App\Security\LoginSuccessHandler
                 failure_handler: App\Security\LoginFailureHandler
+            # Too many failures in a row on one e-mail address (US-02)
+            login_throttling:
+                limiter: App\Security\LoginRateLimiter
         # Every other request: authenticated with "Authorization: Bearer <token>"
         main:
             stateless: true

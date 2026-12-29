@@ -52,7 +52,7 @@ export default async function WelcomePage() {
         {
             icon: DashboardSpeed02Icon,
             title: "Votre score",
-            text: "Un score par domaine et vos premières actions prioritaires.",
+            text: "Un score global et un score pour chaque domaine.",
             duration: "Immédiat",
         },
     ];
@@ -79,8 +79,8 @@ export default async function WelcomePage() {
                     <p className="text-ink-muted lg:text-lg lg:leading-7">
                         Avant d&apos;accéder à votre espace, faisons le point
                         sur la situation QHSE {ofName(user.organization.name)}.
-                        Cette étape est obligatoire : elle calcule votre score
-                        et prépare votre premier plan d&apos;actions.
+                        Cette étape est obligatoire : elle calcule votre premier
+                        score.
                     </p>
                 </div>
 

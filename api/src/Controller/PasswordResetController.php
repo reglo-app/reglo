@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Mailer\PasswordResetMailer;
 use App\Repository\UserRepository;
 use App\Security\AccessTokenManager;
+use App\Security\LoginRateLimiter;
 use App\Security\PasswordPolicy;
 use App\Security\PasswordResetManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -69,14 +70,15 @@ final class PasswordResetController
     }
 
     /**
-     * Body: {"token", "password"}. Every session of the user is closed and
-     * a notice is sent.
+     * Body: {"token", "password"}. Every session of the user is closed, the
+     * login is unblocked after too many failures and a notice is sent.
      */
     #[Route('/reset', name: 'reset', methods: ['POST'])]
     public function reset(
         Request $request,
         UserPasswordHasherInterface $passwordHasher,
         AccessTokenManager $accessTokens,
+        LoginRateLimiter $loginLimiter,
         EntityManagerInterface $entityManager,
         PasswordResetMailer $mailer,
         LoggerInterface $logger,
@@ -96,6 +98,7 @@ final class PasswordResetController
         $this->resetManager->consume($token);
         $accessTokens->revokeAllForUser($user);
         $entityManager->flush();
+        $loginLimiter->clear($user->getEmail());
 
         try {
             $mailer->sendPasswordChangedNotice($user);
