@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 
 // Installed app (PWA). The app only registers its service worker in
 // production and these tests may run on the dev server: they register it
@@ -19,6 +19,25 @@ async function startServiceWorker(page: Page) {
     });
 }
 
+// Playwright cuts the network of the page and of the service worker apart,
+// and says nothing when the second one fails: the worker would then load the
+// real page. Tries again until the worker itself has no network.
+async function goOffline(context: BrowserContext) {
+    await expect(async () => {
+        await context.setOffline(false);
+        await context.setOffline(true);
+        const worker = context.serviceWorkers().at(-1);
+        expect(worker).toBeDefined();
+        const online = await worker!.evaluate(() =>
+            fetch("/offline.html", { cache: "no-store" }).then(
+                () => true,
+                () => false,
+            ),
+        );
+        expect(online).toBe(false);
+    }).toPass({ timeout: 15_000 });
+}
+
 test("offline, a page is replaced by a clear message", async ({
     page,
     context,
@@ -26,7 +45,7 @@ test("offline, a page is replaced by a clear message", async ({
     await page.goto("/actions");
     await startServiceWorker(page);
 
-    await context.setOffline(true);
+    await goOffline(context);
     await page.goto("/documents");
     await expect(
         page.getByRole("heading", { name: "Vous êtes hors connexion" }),
