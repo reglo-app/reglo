@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b7c0d0d8b2788cbe56720262ba3d8c8d",
+    "content-hash": "a15e0190387bcc1d3d902424323b24cf",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/doctrine-common.git",
-                "reference": "a55ced55adbd3ae7f55fcad35f7c96f889830e94"
+                "reference": "f3ad64ed9af205c4dbbc02b20846016073820d52"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/doctrine-common/zipball/a55ced55adbd3ae7f55fcad35f7c96f889830e94",
-                "reference": "a55ced55adbd3ae7f55fcad35f7c96f889830e94",
+                "url": "https://api.github.com/repos/api-platform/doctrine-common/zipball/f3ad64ed9af205c4dbbc02b20846016073820d52",
+                "reference": "f3ad64ed9af205c4dbbc02b20846016073820d52",
                 "shasum": ""
             },
             "require": {
@@ -92,23 +92,23 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/doctrine-common/tree/v5.0.14"
+                "source": "https://github.com/api-platform/doctrine-common/tree/v5.0.16"
             },
-            "time": "2026-12-02T20:30:52+00:00",
-            "published-time": "2026-12-11T11:47:54+00:00"
+            "time": "2026-12-25T09:37:18+00:00",
+            "published-time": "2026-12-28T08:13:55+00:00"
         },
         {
             "name": "api-platform/doctrine-orm",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/doctrine-orm.git",
-                "reference": "c5c54d06a753d2d2365e55a3a2bd760109fb6e8a"
+                "reference": "4d41bb25a1b52bf3f2704c5ecc27f14bad95c2af"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/doctrine-orm/zipball/c5c54d06a753d2d2365e55a3a2bd760109fb6e8a",
-                "reference": "c5c54d06a753d2d2365e55a3a2bd760109fb6e8a",
+                "url": "https://api.github.com/repos/api-platform/doctrine-orm/zipball/4d41bb25a1b52bf3f2704c5ecc27f14bad95c2af",
+                "reference": "4d41bb25a1b52bf3f2704c5ecc27f14bad95c2af",
                 "shasum": ""
             },
             "require": {
@@ -184,14 +184,14 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/doctrine-orm/tree/v5.0.14"
+                "source": "https://github.com/api-platform/doctrine-orm/tree/v5.0.16"
             },
-            "time": "2026-12-01T10:29:47+00:00",
-            "published-time": "2026-12-11T11:47:48+00:00"
+            "time": "2026-12-25T09:02:54+00:00",
+            "published-time": "2026-12-28T08:14:01+00:00"
         },
         {
             "name": "api-platform/documentation",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/documentation.git",
@@ -248,14 +248,14 @@
             ],
             "description": "API Platform documentation controller.",
             "support": {
-                "source": "https://github.com/api-platform/documentation/tree/v5.0.14"
+                "source": "https://github.com/api-platform/documentation/tree/v5.0.16"
             },
             "time": "2026-09-22T14:19:04+00:00",
-            "published-time": "2026-12-11T11:47:13+00:00"
+            "published-time": "2026-12-28T08:13:51+00:00"
         },
         {
             "name": "api-platform/http-cache",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/http-cache.git",
@@ -329,14 +329,14 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/http-cache/tree/v5.0.14"
+                "source": "https://github.com/api-platform/http-cache/tree/v5.0.16"
             },
             "time": "2026-11-13T11:25:19+00:00",
-            "published-time": "2026-12-11T11:48:03+00:00"
+            "published-time": "2026-12-28T08:14:19+00:00"
         },
         {
             "name": "api-platform/hydra",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/hydra.git",
@@ -417,14 +417,14 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/hydra/tree/v5.0.14"
+                "source": "https://github.com/api-platform/hydra/tree/v5.0.16"
             },
             "time": "2026-11-06T08:24:20+00:00",
-            "published-time": "2026-12-11T11:48:14+00:00"
+            "published-time": "2026-12-28T08:13:37+00:00"
         },
         {
             "name": "api-platform/json-schema",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/json-schema.git",
@@ -499,14 +499,14 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/json-schema/tree/v5.0.14"
+                "source": "https://github.com/api-platform/json-schema/tree/v5.0.16"
             },
             "time": "2026-12-11T10:34:34+00:00",
-            "published-time": "2026-12-11T11:47:31+00:00"
+            "published-time": "2026-12-28T08:14:31+00:00"
         },
         {
             "name": "api-platform/jsonld",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/jsonld.git",
@@ -580,23 +580,23 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/jsonld/tree/v5.0.14"
+                "source": "https://github.com/api-platform/jsonld/tree/v5.0.16"
             },
             "time": "2026-12-07T10:08:31+00:00",
-            "published-time": "2026-12-11T11:47:27+00:00"
+            "published-time": "2026-12-28T08:13:41+00:00"
         },
         {
             "name": "api-platform/metadata",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/metadata.git",
-                "reference": "e753d0d62630e3fad459042597e3325eda2b99bd"
+                "reference": "a212543b7c0ab943083f8b7210258d19bf4b21fa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/metadata/zipball/e753d0d62630e3fad459042597e3325eda2b99bd",
-                "reference": "e753d0d62630e3fad459042597e3325eda2b99bd",
+                "url": "https://api.github.com/repos/api-platform/metadata/zipball/a212543b7c0ab943083f8b7210258d19bf4b21fa",
+                "reference": "a212543b7c0ab943083f8b7210258d19bf4b21fa",
                 "shasum": ""
             },
             "require": {
@@ -679,23 +679,23 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/metadata/tree/v5.0.14"
+                "source": "https://github.com/api-platform/metadata/tree/v5.0.16"
             },
-            "time": "2026-12-11T10:35:46+00:00",
-            "published-time": "2026-12-11T11:47:38+00:00"
+            "time": "2026-12-25T07:56:14+00:00",
+            "published-time": "2026-12-28T08:14:11+00:00"
         },
         {
             "name": "api-platform/openapi",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/openapi.git",
-                "reference": "864b05979319adce42597331e74a9360744b0b0e"
+                "reference": "e59292a27f1506ef3b9c06a769aa9d273e9e9ec3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/openapi/zipball/864b05979319adce42597331e74a9360744b0b0e",
-                "reference": "864b05979319adce42597331e74a9360744b0b0e",
+                "url": "https://api.github.com/repos/api-platform/openapi/zipball/e59292a27f1506ef3b9c06a769aa9d273e9e9ec3",
+                "reference": "e59292a27f1506ef3b9c06a769aa9d273e9e9ec3",
                 "shasum": ""
             },
             "require": {
@@ -771,23 +771,23 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/openapi/tree/v5.0.14"
+                "source": "https://github.com/api-platform/openapi/tree/v5.0.16"
             },
-            "time": "2026-12-01T15:43:53+00:00",
-            "published-time": "2026-12-11T11:48:06+00:00"
+            "time": "2026-12-25T10:59:34+00:00",
+            "published-time": "2026-12-28T08:14:05+00:00"
         },
         {
             "name": "api-platform/serializer",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/serializer.git",
-                "reference": "e96bd9a5c4907ee1571a4a2ce3938126a4dc0d0a"
+                "reference": "9a9a6c138d1ab7d9c720797a0408b41a4b088be7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/serializer/zipball/e96bd9a5c4907ee1571a4a2ce3938126a4dc0d0a",
-                "reference": "e96bd9a5c4907ee1571a4a2ce3938126a4dc0d0a",
+                "url": "https://api.github.com/repos/api-platform/serializer/zipball/9a9a6c138d1ab7d9c720797a0408b41a4b088be7",
+                "reference": "9a9a6c138d1ab7d9c720797a0408b41a4b088be7",
                 "shasum": ""
             },
             "require": {
@@ -866,23 +866,23 @@
                 "serializer"
             ],
             "support": {
-                "source": "https://github.com/api-platform/serializer/tree/v5.0.14"
+                "source": "https://github.com/api-platform/serializer/tree/v5.0.16"
             },
-            "time": "2026-12-04T18:14:35+00:00",
-            "published-time": "2026-12-11T11:47:19+00:00"
+            "time": "2026-12-28T07:59:41+00:00",
+            "published-time": "2026-12-28T08:13:47+00:00"
         },
         {
             "name": "api-platform/state",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/state.git",
-                "reference": "dfde42d1ff27ea0ac5c51839669508cb63e8dfd1"
+                "reference": "851ef5b863fa66319c0152d1be28d0ea3070cc26"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/state/zipball/dfde42d1ff27ea0ac5c51839669508cb63e8dfd1",
-                "reference": "dfde42d1ff27ea0ac5c51839669508cb63e8dfd1",
+                "url": "https://api.github.com/repos/api-platform/state/zipball/851ef5b863fa66319c0152d1be28d0ea3070cc26",
+                "reference": "851ef5b863fa66319c0152d1be28d0ea3070cc26",
                 "shasum": ""
             },
             "require": {
@@ -966,23 +966,23 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/state/tree/v5.0.14"
+                "source": "https://github.com/api-platform/state/tree/v5.0.16"
             },
-            "time": "2026-12-02T20:30:52+00:00",
-            "published-time": "2026-12-11T11:47:06+00:00"
+            "time": "2026-12-14T07:37:58+00:00",
+            "published-time": "2026-12-28T08:14:35+00:00"
         },
         {
             "name": "api-platform/symfony",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/symfony.git",
-                "reference": "55eb5354bee7e0bdbe0c3791aefd99d9af7e77a4"
+                "reference": "cef9493ac0d92ad539ebec37db487f6e95f15d3b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/symfony/zipball/55eb5354bee7e0bdbe0c3791aefd99d9af7e77a4",
-                "reference": "55eb5354bee7e0bdbe0c3791aefd99d9af7e77a4",
+                "url": "https://api.github.com/repos/api-platform/symfony/zipball/cef9493ac0d92ad539ebec37db487f6e95f15d3b",
+                "reference": "cef9493ac0d92ad539ebec37db487f6e95f15d3b",
                 "shasum": ""
             },
             "require": {
@@ -1104,23 +1104,23 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/api-platform/symfony/tree/v5.0.14"
+                "source": "https://github.com/api-platform/symfony/tree/v5.0.16"
             },
-            "time": "2026-12-11T10:00:06+00:00",
-            "published-time": "2026-12-11T11:47:44+00:00"
+            "time": "2026-12-25T07:56:14+00:00",
+            "published-time": "2026-12-28T08:14:16+00:00"
         },
         {
             "name": "api-platform/validator",
-            "version": "v5.0.14",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/validator.git",
-                "reference": "a833a02d1a24931c707741825429340d29687f73"
+                "reference": "b46c163892d2bdd3144286f2e770a4c4a16ef829"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/validator/zipball/a833a02d1a24931c707741825429340d29687f73",
-                "reference": "a833a02d1a24931c707741825429340d29687f73",
+                "url": "https://api.github.com/repos/api-platform/validator/zipball/b46c163892d2bdd3144286f2e770a4c4a16ef829",
+                "reference": "b46c163892d2bdd3144286f2e770a4c4a16ef829",
                 "shasum": ""
             },
             "require": {
@@ -1182,10 +1182,10 @@
                 "validator"
             ],
             "support": {
-                "source": "https://github.com/api-platform/validator/tree/v5.0.14"
+                "source": "https://github.com/api-platform/validator/tree/v5.0.16"
             },
-            "time": "2026-12-07T07:48:50+00:00",
-            "published-time": "2026-12-11T11:47:03+00:00"
+            "time": "2026-12-25T08:44:55+00:00",
+            "published-time": "2026-12-28T08:14:38+00:00"
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -2656,26 +2656,26 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "4.0.4",
+            "version": "4.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa"
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
-                "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
                 "shasum": ""
             },
             "require": {
-                "doctrine/lexer": "^2.0 || ^3.0",
+                "doctrine/lexer": "^3.0.3",
                 "php": ">=8.1",
-                "symfony/polyfill-intl-idn": "^1.26"
+                "symfony/polyfill-intl-idn": "^1.43"
             },
             "require-dev": {
-                "phpunit/phpunit": "^10.2",
-                "vimeo/psalm": "^5.12"
+                "phpunit/phpunit": "^10.5.67",
+                "vimeo/psalm": "^5.26.1"
             },
             "suggest": {
                 "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
@@ -2711,7 +2711,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/4.0.4"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.7"
             },
             "funding": [
                 {
@@ -2719,20 +2719,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-03-06T22:45:56+00:00"
+            "time": "2026-12-28T15:37:14+00:00",
+            "published-time": "2026-12-28T15:38:22+00:00"
         },
         {
             "name": "masterminds/html5",
-            "version": "2.13.0",
+            "version": "2.13.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Masterminds/html5-php.git",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd"
+                "reference": "9ee45debb39abe8b56c581c6f2d3e41e330ef4b1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/a0d4fa584963d60c6abef6606e1f11ad91df07fd",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/9ee45debb39abe8b56c581c6f2d3e41e330ef4b1",
+                "reference": "9ee45debb39abe8b56c581c6f2d3e41e330ef4b1",
                 "shasum": ""
             },
             "require": {
@@ -2785,10 +2786,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Masterminds/html5-php/issues",
-                "source": "https://github.com/Masterminds/html5-php/tree/2.13.0"
+                "source": "https://github.com/Masterminds/html5-php/tree/2.13.1"
             },
-            "time": "2026-12-08T21:56:46+00:00",
-            "published-time": "2026-12-08T21:57:45+00:00"
+            "time": "2026-12-28T12:11:48+00:00",
+            "published-time": "2026-12-28T12:12:40+00:00"
         },
         {
             "name": "nelmio/cors-bundle",
