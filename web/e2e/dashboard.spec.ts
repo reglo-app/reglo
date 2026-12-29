@@ -61,6 +61,35 @@ test("home page shows the four blocks", async ({ page }) => {
     await expect(page).toHaveURL(/\/domains\/environment$/);
 });
 
+for (const width of [768, 1024, 1280]) {
+    test(`the level of the score is not cut at ${width}px`, async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto("/dashboard");
+        const ring = page.getByRole("img", {
+            name: "Score global : 62 sur 100",
+        });
+        await expect(ring).toBeVisible();
+
+        // Longest level: the widest text this card has to hold.
+        const overflow = await page
+            .getByText("Maîtrisé", { exact: true })
+            .first()
+            .evaluate((level) => {
+                level.textContent = "En structuration";
+                const card = level.closest("[data-slot=card]")!;
+                const text = document.createRange();
+                text.selectNodeContents(level);
+                return (
+                    text.getBoundingClientRect().right -
+                    card.getBoundingClientRect().right
+                );
+            });
+        expect(overflow).toBeLessThan(0);
+    });
+}
+
 test("home page counts the late actions and opens them", async ({ page }) => {
     await page.goto("/dashboard");
     await page
