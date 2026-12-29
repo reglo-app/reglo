@@ -64,8 +64,8 @@ export default async function ScoreStepPage() {
                     </h1>
                     <p className="text-ink-muted lg:text-lg lg:leading-7">
                         Calculé à partir de vos{" "}
-                        {questionSteps(questionnaire).length} réponses, il
-                        évoluera avec vos actions.
+                        {questionSteps(questionnaire).length} réponses. Vous
+                        pourrez refaire le diagnostic pour mesurer vos progrès.
                     </p>
                 </div>
 

@@ -19,7 +19,7 @@ describe("stepIndex", () => {
 describe("brandSlides", () => {
     it("starts on the message of the step, three messages in all", () => {
         expect(brandSlides(0)).toEqual(LOGIN_SLIDES);
-        expect(brandSlides(1)[0].title).toBe("Un diagnostic à votre mesure");
+        expect(brandSlides(1)[0].title).toBe("D'abord, votre organisation");
         expect(brandSlides(2)[0]).toBe(LOGIN_SLIDES[1]);
         expect(brandSlides(3)[0]).toBe(LOGIN_SLIDES[2]);
         for (const index of [0, 1, 2, 3]) {
