@@ -122,7 +122,7 @@ Optional scope: `feat(api): add organization endpoint`, `fix(web): correct score
 
 - One PR = one user story (or one small task). Keep it small and easy to review.
 - The PR must link its user story (`Closes #12`).
-- Tests are added or updated with the code.
+- Tests are added or updated with the code: what to test, with which tool, and the Definition of Done are in [`docs/test-plan.md`](docs/test-plan.md).
 - Lint and tests must pass locally before pushing.
 - Never commit secrets, passwords, tokens or `.env` files. Use `.env.example` for variable names only.
 - Database changes go through Doctrine migrations (see section 7).
@@ -218,6 +218,9 @@ If a release breaks production, redeploy the previous version:
 
 Database migrations are not rolled back automatically: ask the team before rolling back a release that contains one.
 
+### Backups and restore
+The database, the uploaded files and the regulatory watch of each environment are backed up every night by `deploy/scripts/backup.sh`. Setup on the server and restore procedure: [docs/backup.md](docs/backup.md).
+
 ## 8. Project structure
 
 ```
@@ -225,7 +228,7 @@ reglo/
   api/            Backend: Symfony + API Platform (PHP)
   web/            Frontend: Next.js (TypeScript)
   data-service/   Data service: Python / FastAPI and other data tools
-  deploy/         Compose files used on the server (pre-production and production, Adminer)
+  deploy/         Compose files used on the server (pre-production and production, Adminer), backup scripts
   .github/        CI and deploy workflows, CODEOWNERS, PR template
 ```
 

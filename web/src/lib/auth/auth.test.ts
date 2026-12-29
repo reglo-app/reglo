@@ -7,13 +7,14 @@ import {
     revokeAccessToken,
 } from "./api";
 import { DEFAULT_AFTER_LOGIN, safeRedirectPath } from "./redirect";
-import { clearSession, getSessionToken } from "./session";
+import { clearSession, getSessionToken, setOnboardingPending } from "./session";
 
 // The session module needs a Next.js request (next/headers).
 vi.mock("./session", () => ({
     setSessionToken: vi.fn(),
     getSessionToken: vi.fn(),
     clearSession: vi.fn(),
+    setOnboardingPending: vi.fn(),
 }));
 
 // redirect() never returns: it throws, like in Next.js.
@@ -120,6 +121,33 @@ describe("login", () => {
     );
 });
 
+describe("login of a new client", () => {
+    it("opens the onboarding, whatever page was asked", async () => {
+        vi.stubGlobal(
+            "fetch",
+            vi.fn().mockResolvedValue(
+                Response.json({
+                    token: "abc",
+                    platformAdmin: false,
+                    onboardingPending: true,
+                }),
+            ),
+        );
+
+        await expect(
+            login(
+                {},
+                formData({
+                    email: "ana@demo.test",
+                    password: "x",
+                    next: "/actions",
+                }),
+            ),
+        ).rejects.toThrow("redirect:/onboarding");
+        expect(setOnboardingPending).toHaveBeenCalled();
+    });
+});
+
 describe("safeRedirectPath", () => {
     it("keeps a path on this site", () => {
         expect(safeRedirectPath("/actions?status=todo")).toBe(
@@ -161,6 +189,7 @@ describe("requestAccessToken", () => {
             status: "success",
             token: "abc",
             platformAdmin: false,
+            onboardingPending: false,
         });
         expect(fetchMock).toHaveBeenCalledWith(
             expect.stringMatching(/\/api\/auth\/login$/),

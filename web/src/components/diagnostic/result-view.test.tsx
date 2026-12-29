@@ -35,6 +35,16 @@ describe("ResultView", () => {
         );
     });
 
+    it("links to the notice on how the score is computed", () => {
+        renderResult();
+
+        expect(
+            screen.getByRole("link", {
+                name: "Comment est calculé mon score ?",
+            }),
+        ).toHaveAttribute("href", "/diagnostic/methode");
+    });
+
     it("gives each domain its score in words, not only a bar", () => {
         renderResult();
 

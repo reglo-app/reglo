@@ -47,6 +47,10 @@ export const mockCurrentUser: CurrentUser = {
     organization: {
         id: "0192f0c4-7a3e-7c3a-9b1e-5d2a1c0000a1",
         name: "Atelier Démo",
+        sector: "industry",
+        headcount: "10_49",
+        siteCount: "1",
+        onboardingCompleted: true,
     },
 };
 

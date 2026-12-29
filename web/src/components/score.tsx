@@ -75,6 +75,7 @@ export function ScoreRing({
     trackClassName = "stroke-white/25",
     valueClassName = "stroke-white",
     unitClassName = "text-white/85",
+    numberClassName = "text-5xl",
 }: {
     score: number;
     /** Accessible name, e.g. "Score global : 64 sur 100". */
@@ -83,6 +84,8 @@ export function ScoreRing({
     trackClassName?: string;
     valueClassName?: string;
     unitClassName?: string;
+    /** Size of the number, to follow a smaller ring. */
+    numberClassName?: string;
 }) {
     const clamped = Math.min(100, Math.max(0, score));
     return (
@@ -116,7 +119,12 @@ export function ScoreRing({
                 aria-hidden="true"
                 className="absolute inset-0 flex flex-col items-center justify-center"
             >
-                <span className="text-5xl leading-none font-semibold">
+                <span
+                    className={cn(
+                        "leading-none font-semibold",
+                        numberClassName,
+                    )}
+                >
                     {score}
                 </span>
                 <span className={cn("text-sm", unitClassName)}>/ 100</span>

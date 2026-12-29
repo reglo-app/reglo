@@ -39,7 +39,10 @@ export const HOME_ITEM: NavItem = {
             href: "/diagnostic",
             label: "Diagnostic",
             detailLabel: "Résultat",
-            pageLabels: { historique: "Historique" },
+            pageLabels: {
+                historique: "Historique",
+                methode: "Méthode de calcul",
+            },
         },
         {
             href: "/actions",

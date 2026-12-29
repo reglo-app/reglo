@@ -89,3 +89,10 @@
         cursor: pointer;
     }
 }
+
+/* Legal pages: the table of contents scrolls gently to a section. */
+@media (prefers-reduced-motion: no-preference) {
+    html:has(#legal-content) {
+        scroll-behavior: smooth;
+    }
+}

@@ -31,6 +31,8 @@ import { Icon } from "@/components/ui/icon";
 
 export type InviteDialogProps = {
     organizationName: string;
+    /** Opened at once ("Invitez votre équipe" at the end of the onboarding). */
+    defaultOpen?: boolean;
     /** Injected in tests; the server action by default. */
     action?: typeof inviteMember;
 };
@@ -38,9 +40,10 @@ export type InviteDialogProps = {
 /** "Inviter un collaborateur": the primary action of the "Équipe" page. */
 export function InviteDialog({
     organizationName,
+    defaultOpen = false,
     action = inviteMember,
 }: InviteDialogProps) {
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState(defaultOpen);
     // Stable: the form stays mounted while the dialog closes, and must not
     // see a new callback (and show its message again) meanwhile.
     const close = useCallback(() => setOpen(false), []);

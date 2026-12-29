@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { callApi } from "@/lib/api/call";
+import { clearOnboardingPending } from "@/lib/auth/session";
 import type { AnswerValue, Diagnostic } from "@/lib/api/types";
 
 /** Messages are shown as is: never a technical detail (rule 3). */
@@ -50,6 +51,9 @@ export async function submitDiagnostic(): Promise<
     );
 
     if (result.status === "success" && result.data?.submittedAt) {
+        // The first diagnostic ends the onboarding: the proxy no longer
+        // needs to keep the user on it.
+        await clearOnboardingPending();
         revalidatePath("/", "layout");
         return { submittedAt: result.data.submittedAt };
     }

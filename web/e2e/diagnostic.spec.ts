@@ -144,3 +144,27 @@ test("goes through the history to an older result", async ({ page }) => {
         page.getByRole("img", { name: "Score global : 57 sur 100" }),
     ).toBeVisible();
 });
+
+test("explains how the score is computed, from the result page", async ({
+    page,
+}) => {
+    await page.goto("/diagnostic/resultat");
+
+    await page
+        .getByRole("link", { name: "Comment est calculé mon score ?" })
+        .click();
+
+    await expect(page).toHaveURL(/\/diagnostic\/methode$/);
+    await expect(
+        page.getByRole("heading", {
+            name: "Comment est calculé mon score ?",
+            level: 1,
+        }),
+    ).toBeVisible();
+    await expect(
+        page.getByRole("heading", { name: "La pondération", level: 2 }),
+    ).toBeVisible();
+    await expect(
+        page.getByRole("navigation", { name: /fil d'ariane/i }),
+    ).toContainText("Méthode de calcul");
+});

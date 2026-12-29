@@ -30,6 +30,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class DiagnosticController
 {
     public const SCORE_UNAVAILABLE = 'Le calcul du score est temporairement indisponible. Vos réponses sont conservées : réessayez dans un instant.';
+    public const PROFILE_INCOMPLETE = 'Renseignez d\'abord le secteur, l\'effectif et le nombre de sites de votre organisation.';
     public const DRAFT_EXISTS = 'Un diagnostic est déjà en cours : reprenez-le avant d\'en commencer un autre.';
 
     public function __construct(
@@ -118,11 +119,17 @@ final class DiagnosticController
      * by the data service first: if it fails, the draft is kept as is.
      */
     #[Route('/api/diagnostics/current/submit', name: 'diagnostic_submit', methods: ['POST'])]
-    public function submit(ScoreCalculator $scoreCalculator): JsonResponse
+    public function submit(ScoreCalculator $scoreCalculator, #[CurrentUser] User $user): JsonResponse
     {
         $draft = $this->repository->findDraft();
         if (null === $draft) {
             return self::error('Aucun diagnostic n\'est en cours.', 'no_draft', Response::HTTP_CONFLICT);
+        }
+
+        // Onboarding: the profile of the organization comes first.
+        $organization = $user->getOrganization();
+        if (null !== $organization && $organization->isOnboardingPending() && !$organization->hasCompleteProfile()) {
+            return self::error(self::PROFILE_INCOMPLETE, 'organization_incomplete', Response::HTTP_CONFLICT);
         }
 
         $missing = $draft->missingAnswers($this->questionnaire->mandatoryIds());
@@ -141,6 +148,8 @@ final class DiagnosticController
         }
 
         $draft->submit($score);
+        // The first diagnostic ends the onboarding: the app opens to everyone.
+        $organization?->completeOnboarding(new \DateTimeImmutable());
         $this->entityManager->flush();
 
         return new JsonResponse($this->view($draft));

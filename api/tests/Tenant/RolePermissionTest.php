@@ -31,6 +31,8 @@ final class RolePermissionTest extends TenantIsolationTestCase
             'list invitations' => ['GET', '/api/invitations'],
             'invite' => ['POST', '/api/invitations'],
             'own profile' => ['PATCH', '/api/me'],
+            'read the organization' => ['GET', '/api/organization'],
+            'describe the organization' => ['PATCH', '/api/organization'],
         ];
         $expected = [
             //                    reader member admin
@@ -44,6 +46,8 @@ final class RolePermissionTest extends TenantIsolationTestCase
             'list invitations' => [403, 403, 200],
             'invite' => [403, 403, 201],
             'own profile' => [200, 200, 200],
+            'read the organization' => [200, 200, 200],
+            'describe the organization' => [403, 403, 200],
         ];
 
         foreach ($operations as $name => [$method, $uri]) {
@@ -107,6 +111,7 @@ final class RolePermissionTest extends TenantIsolationTestCase
             '/api/me' === $uri => ['firstName' => 'Léa', 'lastName' => 'Martin', 'jobTitle' => ''],
             str_starts_with($uri, '/api/users') => ['role' => 'reader'],
             '/api/invitations' === $uri => ['email' => 'new@a.test', 'firstName' => 'Nina', 'lastName' => 'Roux'],
+            '/api/organization' === $uri => ['name' => 'Organization A', 'sector' => 'services', 'headcount' => '1_9', 'siteCount' => '2_5'],
             default => ['label' => 'Changed'],
         };
     }

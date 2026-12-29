@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 
 import { getSessionToken } from "@/lib/auth/session";
 
+import { isOnboardingRefusal } from "./client";
 import { API_INTERNAL_URL } from "./internal-url";
 
 /**
@@ -60,6 +61,10 @@ export async function callApi<T = null>(
     }
 
     if (response.status === 401) redirect("/session-expired");
+    // Onboarding unfinished (OnboardingGateListener): back to it.
+    if (response.status === 403 && (await isOnboardingRefusal(response))) {
+        redirect("/onboarding/reprendre");
+    }
 
     return response.ok ? success<T>(response) : toRejection(response);
 }

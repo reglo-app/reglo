@@ -20,13 +20,18 @@ export const metadata: Metadata = { title: "Équipe" };
  * "Équipe" (US-03): every member sees the team; administrators also invite
  * collaborators and manage the pending invitations (checked by the API).
  */
-async function TeamContent() {
+async function TeamContent({
+    searchParams,
+}: {
+    searchParams: PageProps<"/team">["searchParams"];
+}) {
     const user = await api.getCurrentUser();
     const isAdmin = user.role === "admin";
     const organizationName = user.organization?.name ?? "votre organisation";
-    const [members, invitations] = await Promise.all([
+    const [members, invitations, params] = await Promise.all([
         api.getMembers(),
         isAdmin ? api.getInvitations() : Promise.resolve([]),
+        searchParams,
     ]);
 
     return (
@@ -50,6 +55,9 @@ async function TeamContent() {
                             isAdmin && (
                                 <InviteDialog
                                     organizationName={organizationName}
+                                    // "?inviter=1": from the end of the
+                                    // onboarding, the invitation opens at once.
+                                    defaultOpen={params.inviter === "1"}
                                 />
                             )
                         }
@@ -91,10 +99,10 @@ function TeamSkeleton() {
     );
 }
 
-export default function TeamPage() {
+export default function TeamPage({ searchParams }: PageProps<"/team">) {
     return (
         <Suspense fallback={<TeamSkeleton />}>
-            <TeamContent />
+            <TeamContent searchParams={searchParams} />
         </Suspense>
     );
 }

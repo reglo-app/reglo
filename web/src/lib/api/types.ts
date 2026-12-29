@@ -32,9 +32,43 @@ export function canEdit(role: RoleKey): boolean {
     return role !== "reader";
 }
 
+export const ORGANIZATION_SECTORS = [
+    "industry",
+    "construction",
+    "retail",
+    "health_social",
+    "food_service",
+    "services",
+    "transport_logistics",
+    "other",
+] as const;
+export type OrganizationSector = (typeof ORGANIZATION_SECTORS)[number];
+
+export const ORGANIZATION_HEADCOUNTS = [
+    "1_9",
+    "10_49",
+    "50_249",
+    "250_plus",
+] as const;
+export type OrganizationHeadcount = (typeof ORGANIZATION_HEADCOUNTS)[number];
+
+export const ORGANIZATION_SITE_COUNTS = ["1", "2_5", "6_plus"] as const;
+export type OrganizationSiteCount = (typeof ORGANIZATION_SITE_COUNTS)[number];
+
+/** `GET /api/organization`, also inside the current user. */
 export type Organization = {
     id: string;
     name: string;
+    /** Profile asked during the onboarding; null until then. */
+    sector: OrganizationSector | null;
+    headcount: OrganizationHeadcount | null;
+    siteCount: OrganizationSiteCount | null;
+    /**
+     * False for a new client until its first diagnostic is submitted: the
+     * app shows the onboarding instead of the other pages (the API refuses
+     * them too).
+     */
+    onboardingCompleted: boolean;
 };
 
 /**
@@ -359,7 +393,7 @@ export type AdminUser = {
     /** ISO 8601 date of the last activity (to 5 minutes); null if never. */
     lastSeenAt: string | null;
     /** null for an account outside any client. */
-    organization: Organization | null;
+    organization: Pick<Organization, "id" | "name"> | null;
 };
 
 /** `GET /api/admin/organizations/{id}`. */

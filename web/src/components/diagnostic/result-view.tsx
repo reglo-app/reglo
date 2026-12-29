@@ -428,11 +428,20 @@ export function ResultView({
             </Card>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-ink-muted">
-                    Questionnaire {result.questionnaireVersion}
-                    {score.algoVersion &&
-                        ` · méthode de calcul ${score.algoVersion}`}
-                </p>
+                <div className="flex flex-col gap-1 text-sm">
+                    {/* US-08: how the score is computed */}
+                    <Link
+                        href="/diagnostic/methode"
+                        className="link-underline w-fit font-medium text-green-700"
+                    >
+                        Comment est calculé mon score ?
+                    </Link>
+                    <p className="text-ink-muted">
+                        Questionnaire {result.questionnaireVersion}
+                        {score.algoVersion &&
+                            ` · méthode de calcul ${score.algoVersion}`}
+                    </p>
+                </div>
                 <div className="flex flex-wrap gap-3">
                     <Button asChild variant="outline">
                         {/* An attachment: the page stays open (US-07). */}

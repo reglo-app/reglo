@@ -52,9 +52,10 @@ export function SearchDialog() {
                     size="toolbar"
                     aria-label="Rechercher"
                     aria-keyshortcuts="Control+K Meta+K"
-                    className="w-auto justify-start font-normal text-ink-muted md:h-10 md:w-80 md:rounded-lg md:pr-2 md:pl-3.5"
+                    className="size-9 justify-center p-0 font-normal text-ink-muted md:h-10 md:w-80 md:justify-start md:rounded-lg md:pr-2 md:pl-3.5"
                 >
-                    <Icon icon={Search01Icon} />
+                    {/* Mobile: same 36px square as the other topbar icons. */}
+                    <Icon icon={Search01Icon} className="size-5 md:size-4" />
                     <span className="hidden md:inline">Rechercher…</span>
                     <kbd className="ml-auto hidden items-center gap-0.5 rounded-[6px] bg-ink/6 px-1.5 py-0.5 font-sans text-xs font-medium text-ink-muted md:inline-flex">
                         {isApple ? (
