@@ -1,6 +1,10 @@
 # CYB-03: weekly pull requests updating the dependencies, grouped per
 # ecosystem so the team reviews one PR instead of dozens. Security updates
 # are opened as soon as an advisory is published, outside this schedule.
+#
+# Major versions are ignored: they need a planned migration (Symfony 8 and
+# PHPUnit 13 require PHP 8.4, for example). "update-types" only filters the
+# version updates, never the security updates.
 version: 2
 updates:
   - package-ecosystem: composer
@@ -11,6 +15,9 @@ updates:
     target-branch: develop
     commit-message:
       prefix: chore(api)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       php:
         patterns: ["*"]
@@ -24,6 +31,9 @@ updates:
     target-branch: develop
     commit-message:
       prefix: chore(web)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         patterns: ["*"]
@@ -37,6 +47,9 @@ updates:
     target-branch: develop
     commit-message:
       prefix: chore(data)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       python:
         patterns: ["*"]
@@ -50,6 +63,15 @@ updates:
     target-branch: develop
     commit-message:
       prefix: chore(docker)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # A minor version of PHP or Python is a migration too, and it must be the
+      # same in development, in the CI and on the servers.
+      - dependency-name: php
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: python
+        update-types: ["version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /

@@ -165,7 +165,7 @@ Known vulnerabilities in our dependencies are checked automatically (CYB-03):
 
 The Trivy report of each image (high and critical findings) is kept as an artifact of the run. A failing scan before a deploy stops the deploy.
 
-**Dependabot** opens pull requests every Monday against `develop`, one per ecosystem (Composer, npm, pip, Docker base images, GitHub Actions), and a security update as soon as an advisory is published. Review them like any other PR: CI green, read the changelog for anything unusual, squash and merge. Major versions come as separate PRs: test them more carefully.
+**Dependabot** opens pull requests every Monday against `develop`, one per ecosystem (Composer, npm, pip, Docker base images, GitHub Actions), and a security update as soon as an advisory is published. Review them like any other PR: CI green, read the changelog for anything unusual, squash and merge. Major versions are ignored on purpose (also minor versions of the PHP and Python images): upgrade them by hand, in a planned PR. This does not filter the security updates.
 
 **When a scan fails:**
 
