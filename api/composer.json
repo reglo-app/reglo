@@ -10,7 +10,7 @@
         "api-platform/doctrine-orm": "^5.0.16",
         "api-platform/symfony": "^5.0.16",
         "bacon/bacon-qr-code": "^3.1",
-        "doctrine/doctrine-bundle": "^2.19",
+        "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^3.7",
         "doctrine/orm": "^3.7",
         "dompdf/dompdf": "^3.1",
