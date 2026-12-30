@@ -118,27 +118,31 @@ export function ScoreOverview({
                     aria-hidden="true"
                     className="absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-white/5"
                 />
-                <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-center">
-                    <ScoreRing
-                        score={globalScore}
-                        label={`Score global : ${globalScore} sur 100`}
-                        className="size-36"
-                        valueClassName="stroke-brand-yellow"
-                        trackClassName="stroke-white/15"
-                    />
-                    <div className="flex flex-col items-center gap-2 sm:items-start">
-                        <h2 className="text-sm font-medium text-white/85">
-                            Score QHSE
-                        </h2>
-                        <span className="sr-only">Score global</span>
-                        <span className="text-3xl font-semibold">
-                            {scoreLevel(globalScore)}
-                        </span>
-                        <Trend
+                {/* Side by side only when this card is wide enough for the
+                    longest level, whatever the size of the screen. */}
+                <div className="@container">
+                    <div className="flex flex-col items-center gap-5 @min-[22rem]:flex-row">
+                        <ScoreRing
                             score={globalScore}
-                            previousScore={summary.previousGlobalScore}
-                            className="rounded-full bg-white/10 px-2.5 py-0.5 text-white"
+                            label={`Score global : ${globalScore} sur 100`}
+                            className="size-36"
+                            valueClassName="stroke-brand-yellow"
+                            trackClassName="stroke-white/15"
                         />
+                        <div className="flex flex-col items-center gap-2 text-center @min-[22rem]:items-start @min-[22rem]:text-left">
+                            <h2 className="text-sm font-medium text-white/85">
+                                Score QHSE
+                            </h2>
+                            <span className="sr-only">Score global</span>
+                            <span className="text-3xl font-semibold">
+                                {scoreLevel(globalScore)}
+                            </span>
+                            <Trend
+                                score={globalScore}
+                                previousScore={summary.previousGlobalScore}
+                                className="rounded-full bg-white/10 px-2.5 py-0.5 text-white"
+                            />
+                        </div>
                     </div>
                 </div>
                 {children && (
