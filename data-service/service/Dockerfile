@@ -1,6 +1,6 @@
 # Service data (FastAPI). Same image in development and on the servers: it is
 # only reachable from the API, on the internal Docker network.
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
