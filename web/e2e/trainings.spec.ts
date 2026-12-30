@@ -9,13 +9,19 @@ test("filters the catalog and follows a free course to its last lesson", async (
     await expect(
         page.getByRole("heading", { name: "Formations", level: 1 }),
     ).toBeVisible();
-    await expect(page.getByRole("status")).toHaveText("3 formations");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "3 formations",
+    );
 
     await page.getByLabel("Accès").selectOption("paid");
     await expect(page).toHaveURL(/access=paid/);
-    await expect(page.getByRole("status")).toHaveText("1 formation");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "1 formation",
+    );
     await page.getByLabel("Accès").selectOption("");
-    await expect(page.getByRole("status")).toHaveText("3 formations");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "3 formations",
+    );
 
     await page.getByRole("link", { name: "Initiation au DUERP" }).click();
     await expect(
