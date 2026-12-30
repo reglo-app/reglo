@@ -25,6 +25,13 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # CYB-03: known vulnerabilities in the Python packages (any severity
+      # fails the build). See "Dependency scans" in CONTRIBUTING.md.
+      - name: Dependency audit
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
+
       - name: Tests
         run: python -m pytest -q
 
