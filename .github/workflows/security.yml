@@ -46,11 +46,17 @@ jobs:
 
       - uses: docker/setup-buildx-action@v4
 
+      # Refreshes the Debian security updates once a day (api/Dockerfile.prod)
+      - name: Date of the security updates
+        run: echo "SECURITY_UPDATES=$(date -u +%F)" >> "$GITHUB_ENV"
+
       - name: Build image
         uses: docker/build-push-action@v7
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
+          # Only the API image declares it
+          build-args: ${{ matrix.name == 'api' && format('SECURITY_UPDATES={0}', env.SECURITY_UPDATES) || '' }}
           load: true
           tags: reglo-${{ matrix.name }}:scan
           cache-from: type=gha,scope=${{ matrix.name }}
