@@ -30,11 +30,16 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Refreshes the Debian security updates once a day (api/Dockerfile.prod)
+      - name: Date of the security updates
+        run: echo "SECURITY_UPDATES=$(date -u +%F)" >> "$GITHUB_ENV"
+
       - name: Build and push API image
         uses: docker/build-push-action@v6
         with:
           context: api
           file: api/Dockerfile.prod
+          build-args: SECURITY_UPDATES=${{ env.SECURITY_UPDATES }}
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.OWNER }}/reglo-api:${{ github.sha }}
           cache-from: type=gha,scope=api
