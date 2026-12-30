@@ -42,11 +42,27 @@ describe("legal pages", () => {
         );
     });
 
-    it("show what the team still has to give", () => {
+    it.each([[LegalNoticePage], [PrivacyPage], [CharterPage]])(
+        "leave nothing to complete",
+        (Page) => {
+            render(<Page />);
+
+            expect(screen.queryByText(/À compléter/)).not.toBeInTheDocument();
+        },
+    );
+
+    it("name the providers and what happens after the contract", () => {
         render(<PrivacyPage />);
 
+        expect(screen.getByText(/Nos prestataires/)).toHaveTextContent(
+            "LWS (serveurs en France) et Brevo, société française",
+        );
+        expect(screen.getByText(/À la fin du contrat/)).toHaveTextContent(
+            "à la demande de votre entreprise",
+        );
+        // Counter of failed logins (US-02)
         expect(
-            screen.getByText(/À compléter : service d'envoi des e-mails/),
+            screen.getByText(/nombre de connexions échouées/),
         ).toBeInTheDocument();
     });
 

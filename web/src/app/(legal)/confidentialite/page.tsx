@@ -5,7 +5,6 @@ import {
     LegalLayout,
     LegalList,
     LegalSection,
-    ToComplete,
 } from "@/components/legal/legal-layout";
 import {
     Table,
@@ -52,7 +51,7 @@ const PROCESSINGS = [
     },
     {
         purpose: "Sécuriser les accès",
-        data: "Sessions et liens envoyés par e-mail (enregistrés sous forme chiffrée), actions de l'équipe Réglo dans son espace d'administration",
+        data: "Sessions et liens envoyés par e-mail (enregistrés sous forme chiffrée), nombre de connexions échouées par adresse e-mail (sous forme d'empreinte, effacé après 24 heures), actions de l'équipe Réglo dans son espace d'administration",
         basis: "Intérêt légitime (sécurité)",
     },
 ] as const;
@@ -130,10 +129,10 @@ export default function PrivacyPage() {
                     données et ses fichiers sont effacés.
                 </p>
                 <p>
-                    <ToComplete>
-                        durées de conservation après la fin du contrat, à
-                        valider en équipe
-                    </ToComplete>
+                    À la fin du contrat, cet effacement n&apos;est pas
+                    automatique : l&apos;équipe Réglo le fait à la demande de
+                    votre entreprise. D&apos;ici là, les données sont
+                    conservées.
                 </p>
             </LegalSection>
 
@@ -170,10 +169,8 @@ export default function PrivacyPage() {
                     <li>
                         Nos prestataires techniques, uniquement pour faire
                         fonctionner le service : l&apos;hébergeur LWS (serveurs
-                        en France) et{" "}
-                        <ToComplete>
-                            service d&apos;envoi des e-mails, avec son pays
-                        </ToComplete>
+                        en France) et Brevo, société française, pour
+                        l&apos;envoi des e-mails.
                     </li>
                 </LegalList>
             </LegalSection>
@@ -189,6 +186,10 @@ export default function PrivacyPage() {
                         Mots de passe d&apos;au moins 12 caractères, jamais
                         stockés en clair ; sessions limitées à 1 heure ; liens
                         envoyés par e-mail à usage unique.
+                    </li>
+                    <li>
+                        Connexion bloquée quelques minutes après 5 mots de passe
+                        faux.
                     </li>
                     <li>
                         Justificatifs contrôlés (type réel du fichier, 20 Mo au
