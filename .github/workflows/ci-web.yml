@@ -25,6 +25,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # CYB-03: known vulnerabilities in the npm packages (high and critical
+      # fail the build). See "Dependency scans" in CONTRIBUTING.md.
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+
       - name: Format check
         run: npm run format:check
 

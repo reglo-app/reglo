@@ -143,15 +143,6 @@ export function LegalSection({
     );
 }
 
-/** Information the team still has to give: shown, never hidden. */
-export function ToComplete({ children }: { children: ReactNode }) {
-    return (
-        <mark className="rounded bg-yellow-50 px-1 text-yellow-900 ring-1 ring-yellow-800/30">
-            À compléter : {children}
-        </mark>
-    );
-}
-
 /** Bulleted list with the spacing of the legal pages. */
 export function LegalList({ children }: { children: ReactNode }) {
     return <ul className="flex list-disc flex-col gap-1.5 pl-5">{children}</ul>;

@@ -43,6 +43,7 @@ import {
 } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 import { changeMemberRole, removeMember } from "@/lib/team/actions";
+import { normalizeText } from "@/lib/search/normalize";
 import { cn } from "@/lib/utils";
 import {
     ArrowDown02Icon,
@@ -79,11 +80,6 @@ export function memberName(
         [member.firstName, member.lastName].filter(Boolean).join(" ") ||
         member.email
     );
-}
-
-/** Lowercase and without accents: "Inès" is found with "ines". */
-export function normalize(text: string): string {
-    return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
 /** Dates in the chosen order; members without date always last. */
@@ -134,12 +130,12 @@ export function MemberTable({
     const [isRemoving, startRemoving] = useTransition();
 
     const visible = useMemo(() => {
-        const words = normalize(query.trim());
+        const words = normalizeText(query.trim());
         const found = words
             ? members.filter((member) =>
-                  normalize(`${memberName(member)} ${member.email}`).includes(
-                      words,
-                  ),
+                  normalizeText(
+                      `${memberName(member)} ${member.email}`,
+                  ).includes(words),
               )
             : members;
         return sort
