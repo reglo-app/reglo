@@ -7,13 +7,17 @@ test("filters the regulatory watch by pillar", async ({ page }) => {
     await expect(
         page.getByRole("heading", { level: 1, name: "Veille réglementaire" }),
     ).toBeVisible();
-    await expect(page.getByRole("status")).toHaveText("4 textes officiels");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "4 textes officiels",
+    );
 
     await page
         .getByLabel("Domaine", { exact: true })
         .selectOption("environment");
     await expect(page).toHaveURL(/domain=environment/);
-    await expect(page.getByRole("status")).toHaveText("2 textes officiels");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "2 textes officiels",
+    );
 
     // The text itself, not its "Créer une action à partir de : …" link.
     const text = page.getByRole("link", {
@@ -33,7 +37,9 @@ test("opens a pillar's watch from its page", async ({ page }) => {
     await expect(page.getByLabel("Domaine", { exact: true })).toHaveValue(
         "quality",
     );
-    await expect(page.getByRole("status")).toHaveText("1 texte officiel");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "1 texte officiel",
+    );
 });
 
 test("turns a text of the watch into a prefilled action", async ({ page }) => {

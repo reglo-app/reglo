@@ -141,7 +141,9 @@ test("finds documents with the filters, and keeps them on reload", async ({
     await page.getByLabel("Format").selectOption("spreadsheet");
 
     await expect(page).toHaveURL(/\/documents\?format=spreadsheet$/);
-    await expect(page.getByRole("status")).toHaveText("2 justificatifs");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "2 justificatifs",
+    );
     await expect(
         page.getByRole("button", { name: "Voir DUERP-2026.pdf" }),
     ).toHaveCount(0);
@@ -150,10 +152,14 @@ test("finds documents with the filters, and keeps them on reload", async ({
     await expect(page.getByLabel("Format")).toHaveValue("spreadsheet");
     await page.getByLabel("Nom").fill("extincteurs");
     await expect(page).toHaveURL(/q=extincteurs/);
-    await expect(page.getByRole("status")).toHaveText("1 justificatif");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "1 justificatif",
+    );
 
     await page.getByRole("button", { name: "Effacer les filtres" }).click();
-    await expect(page.getByRole("status")).toHaveText("4 justificatifs");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "4 justificatifs",
+    );
 });
 
 test("goes from a document to the action it proves, and back", async ({
