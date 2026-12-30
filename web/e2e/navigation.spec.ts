@@ -51,3 +51,44 @@ test("opens the search popup from the topbar", async ({ page }) => {
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+test("searches the content and opens a result", async ({ page }) => {
+    await page.goto("/dashboard");
+    await page.getByRole("button", { name: "Rechercher" }).click();
+    const dialog = page.getByRole("dialog", { name: "Rechercher" });
+    const field = dialog.getByRole("searchbox");
+
+    await field.fill("licorne");
+    await expect(dialog.getByRole("status")).toHaveText(
+        "Aucun résultat pour « licorne ».",
+    );
+
+    // Without accents nor capitals: an action, a document and a training.
+    await field.fill("duerp");
+    for (const title of ["Plan d'actions", "Justificatifs", "Formations"]) {
+        await expect(
+            dialog.getByRole("heading", { name: title }),
+        ).toBeVisible();
+    }
+    await dialog.getByRole("link", { name: /^Mettre à jour le DUERP/ }).click();
+    await expect(page).toHaveURL(/\/actions\/1$/);
+    await expect(dialog).toBeHidden();
+});
+
+test("a document found from the documents page filters the list", async ({
+    page,
+}) => {
+    await page.goto("/documents");
+    await page.getByRole("button", { name: "Rechercher" }).click();
+    const dialog = page.getByRole("dialog", { name: "Rechercher" });
+
+    await dialog.getByRole("searchbox").fill("verifications");
+    await dialog
+        .getByRole("link", { name: /^Vérifications-extincteurs\.csv/ })
+        .click();
+
+    await expect(page).toHaveURL(/\/documents\?q=/);
+    await expect(page.getByRole("searchbox", { name: "Nom" })).toHaveValue(
+        "Vérifications-extincteurs.csv",
+    );
+});
