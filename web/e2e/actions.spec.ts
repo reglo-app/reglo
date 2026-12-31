@@ -66,14 +66,18 @@ test("finds a late action with the filters, and keeps them on reload", async ({
             .getByRole("link", { name: /Vérifier les extincteurs/ })
             .getByText("Échéance proche"),
     ).toBeVisible();
-    await expect(page.getByRole("status")).toHaveText("4 actions");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "4 actions",
+    );
 
     const due = page.getByLabel("Échéance", { exact: true });
     await due.focus();
     await due.selectOption("overdue");
 
     await expect(page).toHaveURL(/\/actions\?due=overdue$/);
-    await expect(page.getByRole("status")).toHaveText("1 action");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "1 action",
+    );
     await expect(late).toBeVisible();
     await expect(
         page.getByRole("link", { name: /Vérifier les extincteurs/ }),
@@ -85,7 +89,9 @@ test("finds a late action with the filters, and keeps them on reload", async ({
     await expect(page.getByLabel("Échéance", { exact: true })).toHaveValue(
         "overdue",
     );
-    await expect(page.getByRole("status")).toHaveText("1 action");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "1 action",
+    );
 
     await page.getByLabel("Domaine").selectOption("quality");
     await expect(
@@ -94,6 +100,8 @@ test("finds a late action with the filters, and keeps them on reload", async ({
 
     await page.getByRole("button", { name: "Effacer les filtres" }).click();
     await expect(page).toHaveURL(/\/actions$/);
-    await expect(page.getByRole("status")).toHaveText("4 actions");
+    await expect(page.getByRole("main").getByRole("status")).toHaveText(
+        "4 actions",
+    );
     await expect(page.getByLabel("Statut")).toBeFocused();
 });

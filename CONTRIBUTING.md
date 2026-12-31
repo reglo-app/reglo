@@ -169,7 +169,7 @@ The Trivy report of each image (high and critical findings) is kept as an artifa
 
 **When a scan fails:**
 
-1. Update the package (`composer update <package>`, `npm audit fix`, new version in `requirements.txt`, newer base image). This is the normal answer.
+1. Update the package (`composer update <package>`, `npm audit fix`, new version in `requirements.txt`, newer base image). This is the normal answer. The Debian packages of the API image are updated by the build itself, once a day: run the workflow again the next day if the fix was published after today's first build.
 2. If no fixed version exists yet, or the update breaks the application, ask the cyber referent (Florian) whether the vulnerability can be accepted for now. It can only be accepted if it does not affect us (the vulnerable code is not used, or not reachable by a user).
 3. An accepted vulnerability is written down with its reason, the person who decided and a review date of at most one month:
    - Trivy: in `.trivyignore` (comment lines above the identifier).
