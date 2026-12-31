@@ -31,7 +31,7 @@ jobs:
       # Test credentials of the CI database only (the "_test" suffix is added by Doctrine)
       DATABASE_URL: postgresql://reglo:reglo@127.0.0.1:5432/reglo?serverVersion=16&charset=utf8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:

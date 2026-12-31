@@ -42,16 +42,16 @@ jobs:
             context: web
             file: web/Dockerfile.prod
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       # Refreshes the Debian security updates once a day (api/Dockerfile.prod)
       - name: Date of the security updates
         run: echo "SECURITY_UPDATES=$(date -u +%F)" >> "$GITHUB_ENV"
 
       - name: Build image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
@@ -66,7 +66,7 @@ jobs:
 
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-${{ matrix.name }}
           path: trivy-${{ matrix.name }}.txt
