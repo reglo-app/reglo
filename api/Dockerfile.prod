@@ -2,7 +2,11 @@ FROM dunglas/frankenphp:1-php8.3
 
 # Security updates of the Debian base image published after its release
 # (CYB-03: the image scan fails on a fixable critical vulnerability).
-RUN apt-get update \
+# The CI passes the date of the day: otherwise the build cache would keep the
+# packages of an older build, without the latest fixes.
+ARG SECURITY_UPDATES=none
+RUN echo "Security updates: ${SECURITY_UPDATES}" \
+    && apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
