@@ -19,6 +19,26 @@ test("opens my profile from the user menu", async ({ page }) => {
     await expect(page.getByLabel("Fonction")).toHaveValue("Responsable QHSE");
 });
 
+test("shows the profile of the company to an administrator", async ({
+    page,
+}) => {
+    await page.goto("/settings");
+    const form = page.getByRole("form", { name: "Fiche de l'entreprise" });
+
+    await expect(form.getByLabel("Nom de l'organisation")).toHaveValue(
+        "Atelier Démo",
+    );
+    await expect(form.getByRole("radio", { name: "Industrie" })).toBeChecked();
+
+    // The choices work with the keyboard alone.
+    await form.getByRole("radio", { name: "10 à 49" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(form.getByRole("radio", { name: "50 à 249" })).toBeChecked();
+    await expect(
+        form.getByRole("button", { name: "Enregistrer" }),
+    ).toBeVisible();
+});
+
 test("switches between the settings tabs with the keyboard", async ({
     page,
 }) => {
