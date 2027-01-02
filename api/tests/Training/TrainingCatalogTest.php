@@ -2,6 +2,7 @@
 
 namespace App\Tests\Training;
 
+use App\Entity\QhsePillar;
 use App\Training\TrainingCatalog;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -27,9 +28,11 @@ final class TrainingCatalogTest extends TestCase
         $courses = (new TrainingCatalog(self::REAL_FILE))->courses();
 
         self::assertNotEmpty($courses);
-        self::assertContains(true, array_column($courses, 'free'), 'At least one free course.');
-        foreach ($courses as $course) {
-            self::assertContains($course['domain'], ['quality', 'hygiene', 'safety', 'environment']);
+
+        // The free plan offers something to read in each of the four domains.
+        $free = array_column(array_filter($courses, static fn (array $course): bool => $course['free']), 'domain');
+        foreach (QhsePillar::cases() as $pillar) {
+            self::assertContains($pillar->value, $free, \sprintf('No free course for "%s".', $pillar->value));
         }
     }
 
