@@ -55,7 +55,7 @@ def bench_regulatory(tmp: Path) -> list[tuple]:
         engine = get_engine(f"sqlite:///{tmp / f'veille_{n}.sqlite'}")
         create_data_tables(engine)
         themes = ["loi_climat", "csrd", "dechets", "social"]
-        texts = [{"id": f"T{i}", "source": "JORF", "nature": "DECRET", "reference": f"N{i}", "title": f"Texte {i}",
+        texts = [{"id": f"T{i}", "source": "JORF", "nature": "DECRET", "reference": f"N{i}", "title": f"Décret n° {i} relatif à la santé au travail",
                   "authority": "Test", "published_at": date(2026, 10, 13) - timedelta(days=i % 365),
                   "url": f"https://x/{i}", "themes": [rng.choice(themes)], "naf_scope": rng.choice([[], ["F"], ["H"]])}
                  for i in range(n)]

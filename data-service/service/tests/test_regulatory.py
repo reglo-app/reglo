@@ -41,6 +41,37 @@ def test_classement_par_themes_clients():
     assert taxonomy.classify("Décision mettant en demeure l'association Radio Menergy") == []
 
 
+# Vrais titres affichés à tort dans l'application en décembre 2026
+def test_textes_hors_sujet_ecartes():
+    for title in (
+        "LOI n° 2026-1233 du 23 décembre 2026 visant à conforter la filière cinématographique en France (1)",
+        "LOI n° 2026-1234 du 23 décembre 2026 relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité (1)",
+        "Arrêté relatif à l'autorisation du protocole de coopération « Prise en charge des patients requérant des soins palliatifs par des infirmiers experts exerçant dans la filière soins palliatifs »",
+        "Arrêté relatif à la décision du comité interprofessionnel du vin de Champagne portant sur l'approvisionnement de la filière",
+        "Arrêté relatif au vote électronique par internet pour l'élection des représentants du personnel au sein du ministère de la transition écologique",
+        "Décret chargeant le ministre délégué auprès de la ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature d'une mission",
+        "Arrêté fixant les libellés figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail",
+        "Décret portant simplification et suppression de diverses formalités prévues par le code du travail",  # fin de contrat, règlement intérieur
+        "Décret relatif aux plans de prévention des risques naturels et à la gestion des risques d'inondation",
+        "Arrêté portant définition du brevet de technicien supérieur « Froid, climatisation et transition énergétique »",
+        "Arrêté relatif aux opérations de dépôt de déchets dans les ports",
+        "Arrêté relatif aux élections des chambres d'agriculture et au climat",
+    ):
+        assert taxonomy.relevant_themes(title) == [], title
+
+
+def test_textes_utiles_gardes():
+    for title, theme in (
+        ("Décret pris pour l'application de l'article L. 4121-3-1 du code du travail", "social"),
+        ("Arrêté relatif à la tarification des risques d'accidents du travail et de maladies professionnelles pour l'année 2027", "social"),
+        ("Examen analytique de l'acquis de l'UE dans le domaine de la sécurité et de la santé au travail", "social"),
+        ("Arrêté portant cahiers des charges des éco-organismes de la filière à responsabilité élargie des producteurs des emballages ménagers", "dechets"),
+        ("LOI visant à reconnaître une politique nationale d'adaptation au changement climatique", "loi_climat"),
+        ("Arrêté relatif au dispositif des certificats d'économies d'énergie", "loi_climat"),
+    ):
+        assert theme in taxonomy.relevant_themes(title), title
+
+
 def test_ciblage_sectoriel():
     assert taxonomy.naf_scope("Arrêté relatif à la prévention des risques sur les chantiers du BTP") == ["F"]
     assert taxonomy.naf_scope("Décret relatif aux installations classées") == ["C", "D", "E"]
@@ -108,9 +139,9 @@ def test_stockage_filtres_et_mise_a_jour(tmp_path):
     engine = get_engine(f"sqlite:///{tmp_path / 't.sqlite'}")
     create_data_tables(engine)
     texts = [
-        {"id": "A", "source": "JORF", "nature": "DECRET", "reference": "N1", "title": "Prévention BTP", "authority": "Travail",
+        {"id": "A", "source": "JORF", "nature": "DECRET", "reference": "N1", "title": "Prévention des risques professionnels dans le BTP", "authority": "Travail",
          "published_at": date(2026, 10, 1), "url": "https://x/A", "themes": ["social"], "naf_scope": ["F"]},
-        {"id": "B", "source": "JORF", "nature": "ARRETE", "reference": "N2", "title": "Déchets", "authority": "Écologie",
+        {"id": "B", "source": "JORF", "nature": "ARRETE", "reference": "N2", "title": "Décret relatif aux déchets", "authority": "Écologie",
          "published_at": date(2026, 10, 5), "url": "https://x/B", "themes": ["dechets"], "naf_scope": []},
     ]
     assert upsert_texts(engine, texts) == 2
@@ -119,3 +150,14 @@ def test_stockage_filtres_et_mise_a_jour(tmp_path):
     assert [t["id"] for t in list_texts(engine, theme="social", since=date(2026, 9, 1))] == ["A"]
     assert [t["id"] for t in list_texts(engine, naf_section="H", since=date(2026, 9, 1))] == ["B"]  # A cible le BTP seulement
     assert list_texts(engine, theme="csrd", since=date(2026, 9, 1)) == []
+
+
+def test_textes_deja_collectes_reclasses_a_la_lecture(tmp_path):
+    engine = get_engine(f"sqlite:///{tmp_path / 't.sqlite'}")
+    create_data_tables(engine)
+    common = {"source": "JORF", "nature": "LOI", "reference": "N", "authority": "Travail", "published_at": date(2026, 12, 24), "naf_scope": []}
+    upsert_texts(engine, [  # classés par d'anciennes règles
+        {**common, "id": "A", "url": "https://x/A", "themes": ["dechets"], "title": "LOI visant à conforter la filière cinématographique"},
+        {**common, "id": "B", "url": "https://x/B", "themes": ["csrd"], "title": "LOI relative à la santé au travail"},
+    ])
+    assert [(t["id"], t["themes"]) for t in list_texts(engine, since=date(2026, 12, 1))] == [("B", ["social"])]
