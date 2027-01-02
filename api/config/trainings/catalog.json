@@ -143,6 +143,529 @@
             ]
         },
         {
+            "id": "hygiene-locaux",
+            "title": "Hygiène des locaux et des postes de travail",
+            "summary": "Organiser le nettoyage, entretenir les installations sanitaires et garder des postes de travail propres et sains.",
+            "domain": "hygiene",
+            "level": "beginner",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "plan-nettoyage",
+                    "title": "Construire un plan de nettoyage",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Un plan de nettoyage répond à cinq questions : quelles zones et quels équipements nettoyer, avec quel produit, selon quelle méthode, à quelle fréquence et par qui.",
+                        "Parcourez l'entreprise zone par zone : ateliers, bureaux, vestiaires, sanitaires, espace de repas. Les poignées, rampes, claviers et outils partagés sont souvent oubliés.",
+                        "Affichez le plan là où il sert et faites signer chaque passage. Cette trace montre que le plan est réellement appliqué."
+                    ],
+                    "keyPoints": [
+                        "Décrire quoi, avec quoi, comment, quand et qui.",
+                        "Penser aux objets partagés.",
+                        "Garder une trace de chaque passage."
+                    ]
+                },
+                {
+                    "id": "installations",
+                    "title": "Sanitaires, vestiaires et repas",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "L'employeur met à disposition des toilettes, des lavabos et, lorsque les salariés portent une tenue de travail, des vestiaires. Le code du travail prévoit au moins un lavabo pour dix travailleurs, avec de quoi se laver et se sécher les mains.",
+                        "Ces locaux doivent être aérés, éclairés, chauffés et nettoyés régulièrement. De l'eau potable et fraîche est mise à la disposition de tous.",
+                        "Les repas se prennent dans un endroit propre, séparé des postes de travail, surtout si des produits dangereux y sont utilisés."
+                    ],
+                    "keyPoints": [
+                        "Au moins un lavabo pour dix travailleurs.",
+                        "Des locaux aérés et nettoyés régulièrement.",
+                        "Jamais de repas près de produits dangereux."
+                    ]
+                },
+                {
+                    "id": "routine",
+                    "title": "Tenir dans la durée",
+                    "type": "text",
+                    "durationMinutes": 4,
+                    "paragraphs": [
+                        "Un poste propre est aussi un poste plus sûr : un sol dégagé évite les chutes et un outil rangé évite les gestes dangereux.",
+                        "Prévoyez cinq minutes de rangement en fin de poste et un tour des locaux chaque mois avec une courte liste de points à vérifier.",
+                        "Notez chaque écart dans le plan d'actions REGLO avec un responsable et une date, puis ajoutez la photo du résultat comme justificatif."
+                    ],
+                    "keyPoints": [
+                        "Ranger à la fin de chaque poste.",
+                        "Faire un tour des locaux chaque mois.",
+                        "Transformer chaque écart en action."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "risque-chimique",
+            "title": "Produits chimiques : les bons réflexes",
+            "summary": "Lire une étiquette, utiliser une fiche de données de sécurité et réduire l'exposition des salariés.",
+            "domain": "hygiene",
+            "level": "beginner",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "reperer",
+                    "title": "Repérer les produits dangereux",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Les produits dangereux ne se trouvent pas seulement dans l'industrie : détergents, colles, peintures, carburants et produits de désinfection en font partie.",
+                        "L'étiquette donne l'essentiel : un ou plusieurs des neuf pictogrammes de danger, des mentions de danger et des conseils de prudence.",
+                        "Dressez la liste de tous les produits présents, y compris ceux du prestataire de nettoyage, et éliminez par la bonne filière ceux qui ne servent plus."
+                    ],
+                    "keyPoints": [
+                        "Lister tous les produits, même courants.",
+                        "Lire les pictogrammes et les mentions de danger.",
+                        "Se débarrasser correctement des produits inutiles."
+                    ]
+                },
+                {
+                    "id": "fds",
+                    "title": "Utiliser la fiche de données de sécurité",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Le fournisseur remet une fiche de données de sécurité (FDS) pour chaque produit dangereux. Elle précise les dangers, les premiers secours, le stockage et les protections à porter.",
+                        "Classez les fiches à un endroit connu de tous et transmettez-les au service de prévention et de santé au travail.",
+                        "Une fiche complète est longue : rédigez pour chaque poste une consigne d'une page, avec les gestes à faire et ceux à éviter."
+                    ],
+                    "keyPoints": [
+                        "Une fiche à jour par produit dangereux.",
+                        "Des fiches accessibles aux salariés.",
+                        "Une consigne courte à chaque poste."
+                    ]
+                },
+                {
+                    "id": "reduire",
+                    "title": "Réduire l'exposition",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Cherchez d'abord à supprimer le produit ou à le remplacer par un produit moins dangereux. Pour les produits cancérogènes, mutagènes ou toxiques pour la reproduction, ce remplacement est obligatoire lorsqu'il est techniquement possible.",
+                        "Si ce n'est pas possible, agissez à la source : travail en circuit fermé, captage des vapeurs, quantités limitées au poste. Les gants, lunettes et masques complètent ces mesures, ils ne les remplacent pas.",
+                        "Ne transvasez jamais un produit dans une bouteille alimentaire et étiquetez chaque nouveau contenant. Reportez ensuite le risque et les mesures prises dans le document unique."
+                    ],
+                    "keyPoints": [
+                        "Supprimer ou remplacer avant de protéger.",
+                        "Capter les vapeurs à la source.",
+                        "Ne jamais utiliser un contenant alimentaire."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "sante-au-travail",
+            "title": "Prévenir le stress et les douleurs au travail",
+            "summary": "Agir sur les risques psychosociaux et les troubles musculosquelettiques avant qu'ils ne provoquent des arrêts de travail.",
+            "domain": "hygiene",
+            "level": "intermediate",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "tms",
+                    "title": "Limiter les gestes pénibles",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Les troubles musculosquelettiques (TMS) touchent surtout le dos, les épaules, les coudes et les poignets. Ils viennent des gestes répétés, des efforts, des postures et du manque de récupération.",
+                        "Observez le travail réel : charges portées, hauteur des plans de travail, objets placés trop haut ou trop bas, cadence. Demandez aux salariés ce qui les gêne.",
+                        "Les solutions sont souvent simples : aide à la manutention, plan de travail réglable, écran à la bonne hauteur, alternance des tâches."
+                    ],
+                    "keyPoints": [
+                        "Observer le travail réel.",
+                        "Adapter le poste à la personne.",
+                        "Alterner les tâches et prévoir des pauses."
+                    ]
+                },
+                {
+                    "id": "rps",
+                    "title": "Comprendre les risques psychosociaux",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Les risques psychosociaux regroupent le stress, les violences internes, comme le harcèlement, et les violences externes, par exemple celles des clients.",
+                        "Ils s'évaluent comme les autres risques et figurent dans le document unique. Regardez la charge de travail, l'autonomie, les relations, la clarté des rôles et les changements à venir.",
+                        "Certains signaux doivent alerter : absences répétées, départs, conflits, erreurs inhabituelles."
+                    ],
+                    "keyPoints": [
+                        "Un risque professionnel à évaluer comme les autres.",
+                        "Chercher les causes dans l'organisation.",
+                        "Surveiller les signaux d'alerte."
+                    ]
+                },
+                {
+                    "id": "relais",
+                    "title": "S'appuyer sur les bons relais",
+                    "type": "text",
+                    "durationMinutes": 4,
+                    "paragraphs": [
+                        "Chaque entreprise adhère à un service de prévention et de santé au travail. Il suit les salariés, mais il conseille aussi l'employeur et peut étudier un poste.",
+                        "Un salarié peut demander un rendez-vous avec le médecin du travail à tout moment, sans attendre la prochaine visite.",
+                        "Faites connaître les coordonnées utiles : service de santé au travail, référents, représentants du personnel, numéros d'urgence."
+                    ],
+                    "keyPoints": [
+                        "Le service de santé au travail conseille aussi l'employeur.",
+                        "Le salarié peut demander une visite.",
+                        "Afficher les coordonnées utiles."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "reagir-accident",
+            "title": "Réagir en cas d'accident du travail",
+            "summary": "Porter secours, respecter les délais de déclaration et analyser l'accident pour qu'il ne se reproduise pas.",
+            "domain": "safety",
+            "level": "beginner",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "secourir",
+                    "title": "Protéger, alerter, secourir",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Protégez d'abord la zone pour éviter un deuxième accident : arrêt de la machine, coupure du courant, balisage. Ne déplacez pas la victime, sauf danger immédiat.",
+                        "Alertez le 15 ou le 112, en donnant l'adresse exacte, le nombre de victimes et leur état. Ne raccrochez pas avant d'y être invité.",
+                        "Le sauveteur secouriste du travail (SST) réalise les premiers gestes. Chacun doit savoir qui il est et où se trouve la trousse de secours."
+                    ],
+                    "keyPoints": [
+                        "Protéger avant de secourir.",
+                        "Appeler le 15 ou le 112.",
+                        "Connaître les secouristes de l'entreprise."
+                    ]
+                },
+                {
+                    "id": "declarer",
+                    "title": "Déclarer dans les délais",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Le salarié informe son employeur dans la journée, au plus tard dans les 24 heures, sauf force majeure ou motif légitime.",
+                        "L'employeur déclare l'accident à la caisse d'assurance maladie dans les 48 heures après en avoir eu connaissance, sans compter les dimanches et jours fériés. Il remet aussi une feuille d'accident au salarié.",
+                        "En cas de décès, l'inspection du travail est informée immédiatement, au plus tard dans les 12 heures.",
+                        "Un doute sur les circonstances ne dispense pas de déclarer : l'employeur peut joindre des réserves motivées."
+                    ],
+                    "keyPoints": [
+                        "24 heures pour le salarié.",
+                        "48 heures pour la déclaration de l'employeur.",
+                        "12 heures en cas d'accident mortel."
+                    ]
+                },
+                {
+                    "id": "analyser",
+                    "title": "Analyser pour éviter la répétition",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Recueillez les faits rapidement, sur place, avec les personnes présentes. Cherchez ce qui s'est passé, pas un coupable.",
+                        "Remontez aux causes en demandant plusieurs fois « pourquoi ? » : une chute vient d'un sol mouillé, qui vient d'une fuite, qui vient d'un entretien non fait.",
+                        "Décidez d'une action sur la cause la plus profonde et mettez à jour le document unique. Analysez aussi les presque-accidents : ils annoncent souvent le suivant."
+                    ],
+                    "keyPoints": [
+                        "Chercher les causes, pas un coupable.",
+                        "Agir sur la cause profonde.",
+                        "Analyser aussi les presque-accidents."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "prevention-incendie",
+            "title": "Prévenir l'incendie et évacuer",
+            "summary": "Réduire les risques de départ de feu, vérifier le matériel et préparer une évacuation efficace.",
+            "domain": "safety",
+            "level": "beginner",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "prevenir",
+                    "title": "Éviter le départ de feu",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Un feu a besoin de trois éléments : un combustible, de l'air et une source de chaleur. Il suffit d'en supprimer un.",
+                        "Faites vérifier les installations électriques, ne surchargez pas les multiprises, éloignez les cartons des sources de chaleur et videz les poubelles chaque jour.",
+                        "Les travaux par point chaud, comme la soudure ou le meulage, demandent une autorisation écrite appelée permis de feu et une surveillance après la fin des travaux."
+                    ],
+                    "keyPoints": [
+                        "Séparer combustibles et sources de chaleur.",
+                        "Faire vérifier l'électricité.",
+                        "Établir un permis de feu pour les points chauds."
+                    ]
+                },
+                {
+                    "id": "materiel",
+                    "title": "Extincteurs et alarme",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Le premier secours repose sur des extincteurs en nombre suffisant, visibles et accessibles. Le repère habituel est un extincteur à eau de 6 litres pour 200 m², avec au moins un appareil par niveau.",
+                        "Choisissez-les selon le risque : un extincteur à CO2 près d'un tableau électrique, un modèle adapté aux feux d'huile dans une cuisine.",
+                        "Faites-les contrôler régulièrement, en général une fois par an, et gardez le rapport de vérification dans vos justificatifs."
+                    ],
+                    "keyPoints": [
+                        "Un appareil visible et accessible à chaque niveau.",
+                        "Un extincteur adapté au risque.",
+                        "Un contrôle régulier avec un rapport conservé."
+                    ]
+                },
+                {
+                    "id": "evacuer",
+                    "title": "Organiser l'évacuation",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Gardez les issues et les dégagements libres à tout moment, affichez la consigne de sécurité et désignez un point de rassemblement.",
+                        "Nommez un guide qui ouvre la marche et une personne qui vérifie que les locaux sont vides. Prévoyez l'aide aux personnes à mobilité réduite et aux visiteurs.",
+                        "Lorsqu'une consigne de sécurité incendie est obligatoire, en particulier au-delà de cinquante personnes ou en présence de matières inflammables, des exercices ont lieu au moins tous les six mois et sont notés dans un registre."
+                    ],
+                    "keyPoints": [
+                        "Des issues toujours libres.",
+                        "Des rôles connus à l'avance.",
+                        "Un exercice tous les six mois, noté dans un registre."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "non-conformites",
+            "title": "Traiter réclamations et non-conformités",
+            "summary": "Enregistrer les défauts, trouver leurs causes et vérifier que les corrections fonctionnent.",
+            "domain": "quality",
+            "level": "beginner",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "enregistrer",
+                    "title": "Enregistrer chaque écart",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Une non-conformité est un écart par rapport à ce qui était prévu : produit défectueux, livraison en retard, consigne non suivie. Une réclamation est un écart signalé par un client.",
+                        "Notez toujours les mêmes informations : date, description, client ou produit concerné, conséquence, première réponse apportée.",
+                        "Un tableau partagé suffit pour commencer. L'important est que chacun puisse signaler un écart sans craindre de reproche."
+                    ],
+                    "keyPoints": [
+                        "Un seul endroit pour tout noter.",
+                        "Les mêmes informations à chaque fois.",
+                        "Signaler n'est pas dénoncer."
+                    ]
+                },
+                {
+                    "id": "causes",
+                    "title": "Corriger, puis chercher la cause",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Distinguez deux étapes. La correction règle le problème du jour : remplacer la pièce, rappeler le client. L'action corrective supprime la cause pour qu'il ne revienne pas.",
+                        "Pour trouver cette cause, passez en revue les matières, le matériel, les méthodes, l'environnement et les personnes, ou demandez cinq fois « pourquoi ? ».",
+                        "Traitez en priorité ce qui revient souvent ou ce qui coûte le plus cher : toutes les non-conformités ne demandent pas une analyse complète."
+                    ],
+                    "keyPoints": [
+                        "Corriger n'est pas supprimer la cause.",
+                        "Demander plusieurs fois « pourquoi ? ».",
+                        "Commencer par les écarts fréquents ou graves."
+                    ]
+                },
+                {
+                    "id": "efficacite",
+                    "title": "Vérifier l'efficacité",
+                    "type": "text",
+                    "durationMinutes": 4,
+                    "paragraphs": [
+                        "Une action n'est pas terminée lorsqu'elle est faite, mais lorsque le problème a disparu. Fixez dès le départ une date de vérification.",
+                        "Comparez avant et après avec un chiffre simple, par exemple le nombre de réclamations par mois.",
+                        "Suivez ces actions dans le plan d'actions REGLO et parlez des résultats en équipe : c'est ce qui donne envie de signaler les écarts suivants."
+                    ],
+                    "keyPoints": [
+                        "Fixer une date de vérification.",
+                        "Mesurer avant et après.",
+                        "Partager les résultats avec l'équipe."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "audit-interne",
+            "title": "Préparer un audit interne",
+            "summary": "Planifier, conduire et exploiter un audit interne pour progresser avant un contrôle ou une certification.",
+            "domain": "quality",
+            "level": "intermediate",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "preparer",
+                    "title": "Préparer l'audit",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Un audit interne compare ce que l'entreprise a prévu, ce qu'elle fait réellement et ce que demande la norme. Ce n'est pas une évaluation des personnes.",
+                        "Choisissez un périmètre limité, par exemple les achats ou la livraison, puis prévenez le service concerné de la date et des sujets abordés.",
+                        "L'auditeur n'audite pas son propre travail. Dans une petite équipe, deux services peuvent s'auditer l'un l'autre."
+                    ],
+                    "keyPoints": [
+                        "Un périmètre limité et annoncé.",
+                        "Auditer un processus, pas des personnes.",
+                        "Ne jamais auditer son propre travail."
+                    ]
+                },
+                {
+                    "id": "conduire",
+                    "title": "Conduire l'audit",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Commencez par une courte réunion qui rappelle l'objectif et le déroulement. Mettez les personnes à l'aise.",
+                        "Posez des questions ouvertes : « Montrez-moi comment vous faites », « Que se passe-t-il si… ? ». Demandez à voir des exemples et des documents.",
+                        "Notez des faits précis, avec la date et la référence du document. Relevez aussi les points forts."
+                    ],
+                    "keyPoints": [
+                        "Des questions ouvertes.",
+                        "Des constats appuyés sur des preuves.",
+                        "Relever aussi les points forts."
+                    ]
+                },
+                {
+                    "id": "exploiter",
+                    "title": "Exploiter les résultats",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Présentez les constats le jour même, avant de rédiger un rapport court : points forts, écarts, pistes d'amélioration.",
+                        "Chaque écart devient une action avec un responsable et une échéance. Gardez le rapport dans vos justificatifs : il sera demandé lors d'un audit de certification.",
+                        "Prévoyez un programme sur l'année, pour que chaque processus important soit vu régulièrement."
+                    ],
+                    "keyPoints": [
+                        "Un rapport court, rendu rapidement.",
+                        "Une action pour chaque écart.",
+                        "Un programme d'audits sur l'année."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "energie-eau",
+            "title": "Réduire ses consommations d'énergie et d'eau",
+            "summary": "Mesurer, repérer les gaspillages et engager des actions simples, avec les obligations des bâtiments tertiaires.",
+            "domain": "environment",
+            "level": "beginner",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "mesurer",
+                    "title": "Mesurer pour savoir où agir",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Commencez par rassembler douze mois de factures d'électricité, de gaz et d'eau, puis relevez les compteurs chaque mois.",
+                        "Rapportez la consommation à votre activité, par exemple par mètre carré ou par pièce produite. Vous pourrez ainsi comparer les mois entre eux.",
+                        "Relevez aussi les compteurs un soir et le lendemain matin : ce qui est consommé la nuit, sans activité, est souvent du gaspillage."
+                    ],
+                    "keyPoints": [
+                        "Relever les compteurs chaque mois.",
+                        "Rapporter la consommation à l'activité.",
+                        "Regarder ce qui est consommé la nuit."
+                    ]
+                },
+                {
+                    "id": "agir",
+                    "title": "Engager des actions simples",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Les premiers gains ne coûtent presque rien : éteindre les équipements le soir, régler la programmation du chauffage et de la climatisation, réparer les fuites d'eau et d'air comprimé.",
+                        "Viennent ensuite les petits investissements : éclairage LED, détecteurs de présence, robinets économes, isolation des tuyaux.",
+                        "Fixez un objectif chiffré, par exemple moins 10 % en un an, et affichez les résultats pour que chacun voie l'effet de ses gestes."
+                    ],
+                    "keyPoints": [
+                        "Commencer par les réglages et les fuites.",
+                        "Investir ensuite dans l'éclairage et l'isolation.",
+                        "Afficher un objectif chiffré."
+                    ]
+                },
+                {
+                    "id": "tertiaire",
+                    "title": "Connaître le décret tertiaire",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Les bâtiments ou ensembles de bâtiments qui abritent au moins 1 000 m² d'activités tertiaires, comme des bureaux ou des commerces, doivent réduire leur consommation d'énergie.",
+                        "L'objectif est de 40 % en moins en 2030, 50 % en 2040 et 60 % en 2050 par rapport à une année de référence, ou l'atteinte d'un niveau de consommation fixé selon l'activité.",
+                        "Les consommations de l'année précédente se déclarent chaque année sur la plateforme OPERAT de l'ADEME, au plus tard le 30 septembre. Le propriétaire et le locataire s'accordent sur qui déclare."
+                    ],
+                    "keyPoints": [
+                        "À partir de 1 000 m² d'activités tertiaires.",
+                        "40 % de consommation en moins en 2030.",
+                        "Une déclaration chaque année avant le 30 septembre."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "pollutions-accidentelles",
+            "title": "Prévenir les pollutions accidentelles",
+            "summary": "Stocker les produits dangereux sans risque, réagir à un déversement et connaître ses obligations environnementales.",
+            "domain": "environment",
+            "level": "intermediate",
+            "free": true,
+            "lessons": [
+                {
+                    "id": "stocker",
+                    "title": "Stocker sans risque",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Un bidon percé peut polluer un sol ou un cours d'eau. Placez chaque produit liquide dangereux sur un bac de rétention assez grand pour contenir une fuite.",
+                        "Séparez les produits qui réagissent entre eux, par exemple les acides et l'eau de Javel, et gardez-les dans un local aéré et fermé.",
+                        "Repérez les grilles et regards proches du stockage : sachez s'ils mènent aux eaux usées ou aux eaux de pluie, qui rejoignent souvent directement le milieu naturel."
+                    ],
+                    "keyPoints": [
+                        "Un bac de rétention sous chaque produit dangereux.",
+                        "Séparer les produits incompatibles.",
+                        "Savoir où mènent les grilles d'évacuation."
+                    ]
+                },
+                {
+                    "id": "deversement",
+                    "title": "Réagir à un déversement",
+                    "type": "text",
+                    "durationMinutes": 5,
+                    "paragraphs": [
+                        "Protégez-vous d'abord : gants, lunettes, aération, éloignement des personnes. Consultez la fiche de données de sécurité du produit.",
+                        "Arrêtez la fuite si c'est possible sans danger, puis empêchez le produit d'atteindre les évacuations avec un tapis obturateur ou un boudin absorbant.",
+                        "Ramassez avec un absorbant et traitez le tout comme un déchet dangereux. Ne rincez jamais à grande eau. Si la pollution sort du site, appelez les pompiers et prévenez la mairie."
+                    ],
+                    "keyPoints": [
+                        "Se protéger avant d'intervenir.",
+                        "Boucher les évacuations.",
+                        "Ne jamais rincer à grande eau."
+                    ]
+                },
+                {
+                    "id": "obligations",
+                    "title": "Connaître ses obligations",
+                    "type": "text",
+                    "durationMinutes": 6,
+                    "paragraphs": [
+                        "Certaines activités ou certains stockages relèvent des installations classées pour la protection de l'environnement (ICPE). Selon les seuils, l'entreprise doit se déclarer, s'enregistrer ou obtenir une autorisation.",
+                        "Vérifiez votre situation à partir de la nomenclature des installations classées, et refaites ce point à chaque nouvelle machine ou hausse des quantités stockées.",
+                        "Rejeter des eaux autres que domestiques dans le réseau d'assainissement demande aussi une autorisation de la collectivité. Gardez ces documents dans vos justificatifs REGLO."
+                    ],
+                    "keyPoints": [
+                        "Vérifier si l'activité est une installation classée.",
+                        "Refaire le point à chaque changement.",
+                        "Demander l'autorisation pour les eaux usées non domestiques."
+                    ]
+                }
+            ]
+        },
+        {
             "id": "hygiene-haccp",
             "title": "Hygiène alimentaire : la méthode HACCP",
             "summary": "Mettre en place une démarche HACCP pour maîtriser les dangers sanitaires en restauration et en production alimentaire.",
