@@ -51,6 +51,7 @@ def test_textes_hors_sujet_ecartes():
         "Arrêté relatif au vote électronique par internet pour l'élection des représentants du personnel au sein du ministère de la transition écologique",
         "Décret chargeant le ministre délégué auprès de la ministre de la transition écologique, de la biodiversité et des négociations internationales sur le climat et la nature d'une mission",
         "Arrêté fixant les libellés figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail",
+        "Décret portant simplification et suppression de diverses formalités prévues par le code du travail",  # fin de contrat, règlement intérieur
         "Décret relatif aux plans de prévention des risques naturels et à la gestion des risques d'inondation",
         "Arrêté portant définition du brevet de technicien supérieur « Froid, climatisation et transition énergétique »",
         "Arrêté relatif aux opérations de dépôt de déchets dans les ports",
@@ -62,7 +63,6 @@ def test_textes_hors_sujet_ecartes():
 def test_textes_utiles_gardes():
     for title, theme in (
         ("Décret pris pour l'application de l'article L. 4121-3-1 du code du travail", "social"),
-        ("Décret portant simplification et suppression de diverses formalités prévues par le code du travail", "social"),
         ("Arrêté relatif à la tarification des risques d'accidents du travail et de maladies professionnelles pour l'année 2027", "social"),
         ("Examen analytique de l'acquis de l'UE dans le domaine de la sécurité et de la santé au travail", "social"),
         ("Arrêté portant cahiers des charges des éco-organismes de la filière à responsabilité élargie des producteurs des emballages ménagers", "dechets"),

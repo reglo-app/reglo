@@ -36,8 +36,7 @@ THEMES: dict[str, dict] = {
         "label": "Social",
         # « code du travail » seul ramène la paie, le chômage ou la formation : on ne garde que sa
         # quatrième partie (articles L., R. et D. 4xxx), consacrée à la santé et à la sécurité.
-        "patterns": [r"articles? [lrd]\. ?4\d{3}\b.*code du travail", r"simplification.*code du travail",
-                     r"sante et (de la )?securite",
+        "patterns": [r"articles? [lrd]\. ?4\d{3}\b.*code du travail", r"sante et (de la )?securite",
                      r"securite et (de la )?sante", r"sante au travail", r"conditions de travail",
                      r"prevention des risques(?! naturels| concernant les aleas)", r"risques professionnels",
                      r"accidents? du travail", r"maladies? professionnelles?", r"penibilite", r"egalite professionnelle",
