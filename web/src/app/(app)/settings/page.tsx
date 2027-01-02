@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { OrganizationSettingsForm } from "@/components/organization/organization-settings-form";
 import { AvatarForm } from "@/components/profile/avatar-form";
 import { DeleteAccountButton } from "@/components/profile/delete-account";
 import { EmailForm } from "@/components/profile/email-form";
@@ -191,6 +192,17 @@ async function SettingsContent() {
                                         </dd>
                                     </div>
                                 </dl>
+                            </SettingsSection>
+                        )}
+                        {/* Only hides the form: the API checks the role. */}
+                        {user.role === "admin" && organization && (
+                            <SettingsSection
+                                title="Fiche de l'entreprise"
+                                description="Les informations données à l'inscription. Seul un administrateur peut les modifier."
+                            >
+                                <OrganizationSettingsForm
+                                    organization={organization}
+                                />
                             </SettingsSection>
                         )}
                     </TabsContent>
