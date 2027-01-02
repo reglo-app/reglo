@@ -82,9 +82,9 @@ def select(texts: list[dict]) -> tuple[list[dict], int]:
         if taxonomy.is_personal(t["title"]):
             personal += 1
             continue
-        if t["nature"] not in KEPT_NATURES or taxonomy.is_noise(t["title"]):
+        if t["nature"] not in KEPT_NATURES:
             continue
-        themes = taxonomy.classify(t["title"])
+        themes = taxonomy.relevant_themes(t["title"])
         if not themes:
             continue
         kept.append({**t, "source": "JORF", "themes": themes, "naf_scope": taxonomy.naf_scope(t["title"])})

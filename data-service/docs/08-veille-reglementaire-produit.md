@@ -60,6 +60,7 @@ de déchet, panneaux photovoltaïques, pompes à chaleur, règlements UE sur les
 | « énerg » trouvait « Radio M**energ**y », « mobilité » une prothèse médicale | motifs ancrés et plus précis |
 | Mesures nominatives non couvertes (« cessation de fonction », « liste d'aptitude ») | liste complétée + tests |
 | Extensions d'avenants de conventions collectives, élections, examens | liste de bruit administratif |
+| Textes hors sujet dans l'application (cinéma, soins palliatifs, votes de ministères, cotisations…) : 76 sur 97 en décembre 2026 | expressions plus précises, liste de bruit élargie, thèmes recalculés à la lecture (les textes déjà collectés sont reclassés) + tests sur les vrais titres |
 | Enregistrement en échec au-delà de 30 000 textes (limite SQLite) | traitement par lots de 500 (révélé par le banc de charge) |
 
 ## 5. Mesure de la qualité du classement

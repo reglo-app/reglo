@@ -48,7 +48,7 @@ def parse_bindings(rows: list[dict]) -> list[dict]:
         if celex in seen or key in seen:
             continue
         seen.update({celex, key})
-        themes = taxonomy.classify(title)
+        themes = taxonomy.relevant_themes(title)
         if not themes:
             continue
         texts.append({

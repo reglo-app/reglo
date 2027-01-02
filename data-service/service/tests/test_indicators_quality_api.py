@@ -56,7 +56,8 @@ def engine(tmp_path):
         ])
         c.execute(regulatory_alert.insert(), [{"organization_id": "org1", "text_id": "T1", "read_at": None},
                                               {"organization_id": "org1", "text_id": "T2", "read_at": ts("2026-10-05")}])
-        c.execute(regulatory_text.insert(), [{"id": "T1", "source": "JORF", "nature": "DECRET", "reference": "R1", "title": "Prévention",
+        c.execute(regulatory_text.insert(), [{"id": "T1", "source": "JORF", "nature": "DECRET", "reference": "R1",
+                                              "title": "Prévention des risques professionnels",
                                               "published_at": date(2026, 10, 12), "url": "https://x", "themes": ["social"],
                                               "naf_scope": [], "collected_at": ts("2026-10-12")}])
     return eng
